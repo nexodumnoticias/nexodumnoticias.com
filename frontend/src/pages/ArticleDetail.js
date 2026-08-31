@@ -5,12 +5,25 @@ import api from "@/lib/api";
 import useSeo from "@/hooks/useSeo";
 import NewsCard, { CategoryBadge } from "@/components/NewsCard";
 import { CATEGORY_META, TYPE_LABELS, formatDate, formatTime } from "@/lib/constants";
+import { toYoutubeEmbed } from "@/lib/media";
 import { toast } from "sonner";
 
 function Block({ block }) {
   if (block.type === "subtitle") return <h2>{block.text}</h2>;
   if (block.type === "quote")
     return <blockquote className="border-l-4 border-nx-orange pl-5 my-8 font-serif text-xl md:text-2xl italic text-nx-dark leading-snug">{block.text}</blockquote>;
+  if (block.type === "image" && block.url)
+    return (
+      <figure className="my-8">
+        <img src={block.url} alt={block.alt || ""} className="w-full rounded-md" loading="lazy" />
+        {(block.caption || block.credit) && <figcaption className="mt-2 text-xs text-gray-500 italic">{block.caption}{block.credit ? ` · ${block.credit}` : ""}</figcaption>}
+      </figure>
+    );
+  if (block.type === "video") {
+    const embed = toYoutubeEmbed(block.url);
+    if (!embed) return null;
+    return <div className="my-8 aspect-video rounded-md overflow-hidden bg-black"><iframe className="w-full h-full" src={embed} title="video" allowFullScreen /></div>;
+  }
   if (block.type === "demo")
     return <div className="my-8 bg-nx-soft border border-gray-200 rounded-md p-4 text-sm text-gray-500 flex gap-2"><Info /> <span>{block.text}</span></div>;
   return <p>{block.text}</p>;
@@ -98,26 +111,37 @@ export default function ArticleDetail() {
 
       {/* main image */}
       <figure className="max-w-4xl mx-auto px-4 sm:px-6 mb-8">
-        {article.video ? (
+        {toYoutubeEmbed(article.video) ? (
           <div className="aspect-video rounded-md overflow-hidden bg-black">
-            <iframe className="w-full h-full" src={article.video} title={article.title} allowFullScreen data-testid="article-video" />
+            <iframe className="w-full h-full" src={toYoutubeEmbed(article.video)} title={article.title} allowFullScreen data-testid="article-video" />
           </div>
         ) : (
-          <img src={article.image} alt={article.title} className="w-full rounded-md" />
+          <img src={article.image} alt={article.image_alt || article.title} className="w-full rounded-md" />
         )}
-        {article.image_caption && <figcaption className="mt-2 text-xs text-gray-500 italic">{article.image_caption}</figcaption>}
+        {article.image_caption && <figcaption className="mt-2 text-xs text-gray-500 italic">{article.image_caption}{article.image_credit ? ` · ${article.image_credit}` : ""}</figcaption>}
       </figure>
 
       {/* body */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 nx-article-body" data-testid="article-body">
         {(article.content || []).map((b, i) => <Block key={i} block={b} />)}
 
-        {/* secondary image */}
-        {article.gallery && article.gallery[0] && (
-          <figure className="my-8">
-            <img src={article.gallery[0]} alt="" className="w-full rounded-md" />
-            <figcaption className="mt-2 text-xs text-gray-500 italic">Imagen secundaria · Contenido DEMO</figcaption>
-          </figure>
+        {/* gallery */}
+        {article.gallery && article.gallery.length > 0 && (
+          <div className="my-8" data-testid="article-gallery">
+            <h3 className="font-bold text-nx-dark mb-3">Galería</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {article.gallery.map((g, i) => {
+                const item = typeof g === "string" ? { url: g } : g;
+                if (!item.url) return null;
+                return (
+                  <figure key={i}>
+                    <img src={item.url} alt={item.alt || ""} className="w-full rounded-md aspect-video object-cover" loading="lazy" />
+                    {(item.caption || item.credit) && <figcaption className="mt-1.5 text-xs text-gray-500 italic">{item.caption}{item.credit ? ` · ${item.credit}` : ""}</figcaption>}
+                  </figure>
+                );
+              })}
+            </div>
+          </div>
         )}
 
         {/* sources */}

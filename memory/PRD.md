@@ -18,6 +18,19 @@ Portal web periodístico profesional e independiente "NEXODUM" (lema: "Historias
 - Lector: consume noticias por sección y notas individuales.
 - Redacción (admin/editor/periodista/colaborador): gestiona contenidos vía CMS.
 
+## Implemented — Iteración 2 (2026-06)
+- **Carga de imágenes** (Emergent Object Storage): subida desde la compu para imagen principal, bloques de imagen en el cuerpo, y galería; con texto alternativo, epígrafe y crédito/fuente. Servidas públicas en /api/media/{path}. Componente ImageUploader (Subir/URL).
+- **Flujo editorial**: estados draft → in_review → approved → published, más rejected y archived. Transiciones submit/approve/reject/return(con observaciones)/archive/publish/unpublish, con permisos por rol. Dashboard con filtros por estado y acciones contextuales; registra autor, editor responsable, creación, última edición y publicación.
+- **Gestión de redacción**: ABM de usuarios desde /admin/usuarios (solo manage_users) con roles admin/editor/journalist/contributor; guardas (no auto-eliminación, al menos un admin). Referencia visual de roles/permisos.
+- **Videos de YouTube**: cualquier URL (watch, youtu.be, shorts, live) se convierte en embed responsive (toYoutubeEmbed): video principal, bloques de video en el cuerpo y Multimedia. Solo reproducción embebida.
+- Testing: backend 33/33; flujos de admin (dashboard, usuarios, editor) y YouTube verificados.
+
+## Roles y permisos (actualizado)
+- admin: create, edit, review, approve, publish, unpublish, delete, archive, submit, upload, manage_users, manage_sections
+- editor: create, edit, review, approve, publish, unpublish, archive, submit, upload
+- journalist: create, edit, submit, upload
+- contributor: create, submit
+
 ## Implemented (2026-06)
 - Home portada periodística: hero + destacadas + bloques por categoría + Voces y Comunidades + NEXODUM Investiga + NEXODUM Multimedia + Opinión.
 - Rutas de sección funcionando: /actualidad /culturas /historias /sociedad /mundo /especiales (inmersiva) /multimedia (tabs) /opinion (diferenciada + disclaimer) /quienes-somos /contacto /buscar.

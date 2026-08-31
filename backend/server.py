@@ -5,11 +5,12 @@ import os
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-from fastapi import FastAPI, APIRouter, HTTPException, Request, Depends, Response, Query
+from fastapi import FastAPI, APIRouter, HTTPException, Request, Depends, Response, Query, UploadFile, File, Header
 from fastapi.responses import PlainTextResponse
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import logging
+import requests
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional, Any
 import uuid
@@ -28,13 +29,57 @@ JWT_ALGORITHM = "HS256"
 ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@nexodum.com')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'Nexodum2026!')
 
-# Role -> permissions architecture (prepared for future roles)
+# ---------------- Object storage ----------------
+STORAGE_BASE = (os.environ.get("INTEGRATION_PROXY_URL") or "").strip() or "https://integrations.emergentagent.com"
+STORAGE_URL = STORAGE_BASE.rstrip("/") + "/objstore/api/v1/storage"
+EMERGENT_KEY = os.environ.get("EMERGENT_LLM_KEY")
+APP_NAME = "nexodum"
+_storage_key = None
+MIME_TYPES = {"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png", "gif": "image/gif", "webp": "image/webp"}
+
+
+def init_storage(force: bool = False):
+    global _storage_key
+    if _storage_key and not force:
+        return _storage_key
+    resp = requests.post(f"{STORAGE_URL}/init", json={"emergent_key": EMERGENT_KEY}, timeout=30)
+    resp.raise_for_status()
+    _storage_key = resp.json()["storage_key"]
+    return _storage_key
+
+
+def put_object(path: str, data: bytes, content_type: str) -> dict:
+    key = init_storage()
+    resp = requests.put(f"{STORAGE_URL}/objects/{path}",
+                        headers={"X-Storage-Key": key, "Content-Type": content_type}, data=data, timeout=120)
+    if resp.status_code == 404:
+        key = init_storage(force=True)
+        resp = requests.put(f"{STORAGE_URL}/objects/{path}",
+                            headers={"X-Storage-Key": key, "Content-Type": content_type}, data=data, timeout=120)
+    resp.raise_for_status()
+    return resp.json()
+
+
+def get_object(path: str):
+    key = init_storage()
+    resp = requests.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": key}, timeout=60)
+    if resp.status_code == 404:
+        key = init_storage(force=True)
+        resp = requests.get(f"{STORAGE_URL}/objects/{path}", headers={"X-Storage-Key": key}, timeout=60)
+    resp.raise_for_status()
+    return resp.content, resp.headers.get("Content-Type", "application/octet-stream")
+
+
+# Role -> permissions architecture
 ROLE_PERMISSIONS = {
-    "admin": {"create", "edit", "review", "publish", "unpublish", "delete", "manage_users", "manage_sections"},
-    "editor": {"create", "edit", "review", "publish", "unpublish"},
-    "journalist": {"create", "edit"},          # drafts, publication subject to editorial approval
-    "contributor": {"create"},                  # submit drafts only
+    "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections"},
+    "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload"},
+    "journalist": {"create", "edit", "submit", "upload"},   # writes + sends to review
+    "contributor": {"create", "submit"},                     # submit drafts only
 }
+
+ROLE_LABELS = {"admin": "Administrador", "editor": "Editor", "journalist": "Periodista/Redactor", "contributor": "Colaborador"}
+ARTICLE_STATES = ["draft", "in_review", "approved", "published", "rejected", "archived"]
 
 app = FastAPI(title="NEXODUM API")
 api_router = APIRouter(prefix="/api")
@@ -63,7 +108,9 @@ def create_access_token(user_id: str, email: str, role: str) -> str:
 
 def public_user(u: dict) -> dict:
     return {"id": u.get("id"), "email": u.get("email"), "name": u.get("name"),
-            "role": u.get("role"), "permissions": sorted(ROLE_PERMISSIONS.get(u.get("role", ""), set()))}
+            "role": u.get("role"), "role_label": ROLE_LABELS.get(u.get("role", ""), u.get("role")),
+            "active": u.get("active", True),
+            "permissions": sorted(ROLE_PERMISSIONS.get(u.get("role", ""), set()))}
 
 
 async def get_current_user(request: Request) -> dict:
@@ -122,7 +169,9 @@ class ArticleIn(BaseModel):
     author_bio: str = ""
     image: str = ""
     image_caption: str = ""
-    gallery: List[str] = Field(default_factory=list)
+    image_alt: str = ""
+    image_credit: str = ""
+    gallery: List[Any] = Field(default_factory=list)
     video: str = ""
     sources: List[str] = Field(default_factory=list)
     tags: List[str] = Field(default_factory=list)
@@ -131,6 +180,15 @@ class ArticleIn(BaseModel):
     status: str = "draft"
     type: str = "noticia"
     is_demo: bool = False
+
+
+class UserIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    name: str
+    email: EmailStr
+    password: str = ""
+    role: str = "journalist"
+    active: bool = True
 
 
 class ContactIn(BaseModel):
@@ -283,10 +341,12 @@ async def admin_get(article_id: str, user: dict = Depends(get_current_user)):
 
 @api_router.post("/admin/articles")
 async def admin_create(payload: ArticleIn, user: dict = Depends(require_permission("create"))):
-    # journalists/contributors cannot publish directly
-    status = payload.status
-    if status == "published" and "publish" not in ROLE_PERMISSIONS.get(user["role"], set()):
-        status = "draft"
+    perms = ROLE_PERMISSIONS.get(user["role"], set())
+    status = payload.status if payload.status in ARTICLE_STATES else "draft"
+    if status == "published" and "publish" not in perms:
+        status = "in_review" if "submit" in perms else "draft"
+    if status == "approved" and "approve" not in perms:
+        status = "in_review" if "submit" in perms else "draft"
     now = datetime.now(timezone.utc).isoformat()
     doc = payload.model_dump()
     doc.update({
@@ -296,12 +356,16 @@ async def admin_create(payload: ArticleIn, user: dict = Depends(require_permissi
         "date": now,
         "created_at": now,
         "updated_at": now,
+        "published_at": now if status == "published" else None,
         "reading_time": compute_reading_time(payload.content),
         "author": payload.author or user.get("name", ""),
+        "author_id": user["id"],
+        "editor_responsable": "",
+        "editor_id": "",
+        "review_note": "",
         "voces": False,
         "investiga": payload.category == "especiales",
     })
-    # ensure unique slug
     if await db.articles.find_one({"slug": doc["slug"]}):
         doc["slug"] = f"{doc['slug']}-{str(uuid.uuid4())[:5]}"
     await db.articles.insert_one(doc)
@@ -314,31 +378,75 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
     existing = await db.articles.find_one({"id": article_id})
     if not existing:
         raise HTTPException(status_code=404, detail="Nota no encontrada")
-    status = payload.status
-    if status == "published" and existing.get("status") != "published" \
-            and "publish" not in ROLE_PERMISSIONS.get(user["role"], set()):
-        status = "draft"
+    perms = ROLE_PERMISSIONS.get(user["role"], set())
+    status = payload.status if payload.status in ARTICLE_STATES else existing.get("status", "draft")
+    was_published = existing.get("status") == "published"
+    if status == "published" and not was_published and "publish" not in perms:
+        status = existing.get("status", "draft")
+    if status == "approved" and existing.get("status") != "approved" and "approve" not in perms:
+        status = existing.get("status", "draft")
     update = payload.model_dump()
     update.update({
         "status": status,
         "updated_at": datetime.now(timezone.utc).isoformat(),
         "reading_time": compute_reading_time(payload.content),
     })
+    if status == "published" and not existing.get("published_at"):
+        update["published_at"] = datetime.now(timezone.utc).isoformat()
     await db.articles.update_one({"id": article_id}, {"$set": update})
     a = await db.articles.find_one({"id": article_id}, {"_id": 0})
     return a
 
 
+async def _transition(article_id: str, new_status: str, user: dict, note: str = "", set_editor: bool = False):
+    existing = await db.articles.find_one({"id": article_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Nota no encontrada")
+    upd = {"status": new_status, "updated_at": datetime.now(timezone.utc).isoformat(), "review_note": note}
+    if set_editor:
+        upd["editor_responsable"] = user.get("name", "")
+        upd["editor_id"] = user["id"]
+    if new_status == "published":
+        upd["published_at"] = existing.get("published_at") or datetime.now(timezone.utc).isoformat()
+    await db.articles.update_one({"id": article_id}, {"$set": upd})
+    return {"ok": True, "status": new_status}
+
+
+@api_router.post("/admin/articles/{article_id}/submit")
+async def admin_submit(article_id: str, user: dict = Depends(require_permission("submit"))):
+    return await _transition(article_id, "in_review", user)
+
+
+@api_router.post("/admin/articles/{article_id}/approve")
+async def admin_approve(article_id: str, user: dict = Depends(require_permission("approve"))):
+    return await _transition(article_id, "approved", user, set_editor=True)
+
+
+@api_router.post("/admin/articles/{article_id}/reject")
+async def admin_reject(article_id: str, body: dict = None, user: dict = Depends(require_permission("review"))):
+    note = (body or {}).get("note", "")
+    return await _transition(article_id, "rejected", user, note=note, set_editor=True)
+
+
+@api_router.post("/admin/articles/{article_id}/return")
+async def admin_return(article_id: str, body: dict = None, user: dict = Depends(require_permission("review"))):
+    note = (body or {}).get("note", "")
+    return await _transition(article_id, "draft", user, note=note, set_editor=True)
+
+
+@api_router.post("/admin/articles/{article_id}/archive")
+async def admin_archive(article_id: str, user: dict = Depends(require_permission("archive"))):
+    return await _transition(article_id, "archived", user)
+
+
 @api_router.post("/admin/articles/{article_id}/publish")
 async def admin_publish(article_id: str, user: dict = Depends(require_permission("publish"))):
-    await db.articles.update_one({"id": article_id}, {"$set": {"status": "published", "updated_at": datetime.now(timezone.utc).isoformat()}})
-    return {"ok": True}
+    return await _transition(article_id, "published", user, set_editor=True)
 
 
 @api_router.post("/admin/articles/{article_id}/unpublish")
 async def admin_unpublish(article_id: str, user: dict = Depends(require_permission("unpublish"))):
-    await db.articles.update_one({"id": article_id}, {"$set": {"status": "draft", "updated_at": datetime.now(timezone.utc).isoformat()}})
-    return {"ok": True}
+    return await _transition(article_id, "draft", user)
 
 
 @api_router.delete("/admin/articles/{article_id}")
@@ -360,8 +468,108 @@ async def admin_stats(user: dict = Depends(get_current_user)):
     total = await db.articles.count_documents({})
     published = await db.articles.count_documents({"status": "published"})
     drafts = await db.articles.count_documents({"status": "draft"})
+    in_review = await db.articles.count_documents({"status": "in_review"})
     contacts = await db.contacts.count_documents({})
-    return {"total": total, "published": published, "drafts": drafts, "contacts": contacts}
+    return {"total": total, "published": published, "drafts": drafts, "in_review": in_review, "contacts": contacts}
+
+
+# ---------------- Media upload ----------------
+@api_router.post("/admin/upload")
+async def upload_media(file: UploadFile = File(...), user: dict = Depends(require_permission("upload"))):
+    ext = (file.filename.rsplit(".", 1)[-1].lower() if "." in file.filename else "bin")
+    if ext not in MIME_TYPES:
+        raise HTTPException(status_code=400, detail="Formato no permitido. Usá JPG, PNG, WEBP o GIF.")
+    data = await file.read()
+    if len(data) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="La imagen supera el máximo de 8MB.")
+    content_type = MIME_TYPES[ext]
+    path = f"{APP_NAME}/uploads/{user['id']}/{uuid.uuid4()}.{ext}"
+    try:
+        result = put_object(path, data, content_type)
+    except Exception as e:
+        logger.error("Upload failed: %s", e)
+        raise HTTPException(status_code=502, detail="No se pudo subir la imagen. Intentá nuevamente.")
+    await db.files.insert_one({
+        "id": str(uuid.uuid4()), "storage_path": result["path"], "original_filename": file.filename,
+        "content_type": content_type, "size": result.get("size", len(data)), "is_deleted": False,
+        "uploaded_by": user["id"], "created_at": datetime.now(timezone.utc).isoformat(),
+    })
+    backend_url = os.environ.get("REACT_APP_BACKEND_URL", "")
+    return {"url": f"/api/media/{result['path']}", "path": result["path"]}
+
+
+@app.get("/api/media/{path:path}")
+async def serve_media(path: str):
+    record = await db.files.find_one({"storage_path": path, "is_deleted": False})
+    if not record:
+        raise HTTPException(status_code=404, detail="Archivo no encontrado")
+    try:
+        data, content_type = get_object(path)
+    except Exception:
+        raise HTTPException(status_code=404, detail="Archivo no encontrado")
+    return Response(content=data, media_type=record.get("content_type", content_type),
+                    headers={"Cache-Control": "public, max-age=31536000"})
+
+
+# ---------------- User management (admin) ----------------
+@api_router.get("/admin/roles")
+async def list_roles(user: dict = Depends(get_current_user)):
+    return {"roles": [{"key": k, "label": ROLE_LABELS[k], "permissions": sorted(v)} for k, v in ROLE_PERMISSIONS.items()]}
+
+
+@api_router.get("/admin/users")
+async def list_users(user: dict = Depends(require_permission("manage_users"))):
+    users = await db.users.find({}, {"_id": 0, "password_hash": 0}).sort("created_at", 1).to_list(500)
+    return {"items": [{**u, "role_label": ROLE_LABELS.get(u.get("role"), u.get("role")),
+                       "permissions": sorted(ROLE_PERMISSIONS.get(u.get("role", ""), set()))} for u in users]}
+
+
+@api_router.post("/admin/users")
+async def create_user(payload: UserIn, user: dict = Depends(require_permission("manage_users"))):
+    if payload.role not in ROLE_PERMISSIONS:
+        raise HTTPException(status_code=400, detail="Rol inválido")
+    if not payload.password or len(payload.password) < 6:
+        raise HTTPException(status_code=400, detail="La contraseña debe tener al menos 6 caracteres")
+    email = payload.email.lower().strip()
+    if await db.users.find_one({"email": email}):
+        raise HTTPException(status_code=400, detail="Ya existe un usuario con ese email")
+    doc = {"id": str(uuid.uuid4()), "email": email, "name": payload.name,
+           "password_hash": hash_password(payload.password), "role": payload.role,
+           "active": payload.active, "created_at": datetime.now(timezone.utc).isoformat()}
+    await db.users.insert_one(doc)
+    return public_user(doc)
+
+
+@api_router.put("/admin/users/{user_id}")
+async def update_user(user_id: str, payload: UserIn, user: dict = Depends(require_permission("manage_users"))):
+    existing = await db.users.find_one({"id": user_id})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    if payload.role not in ROLE_PERMISSIONS:
+        raise HTTPException(status_code=400, detail="Rol inválido")
+    upd = {"name": payload.name, "role": payload.role, "active": payload.active}
+    if payload.password:
+        if len(payload.password) < 6:
+            raise HTTPException(status_code=400, detail="La contraseña debe tener al menos 6 caracteres")
+        upd["password_hash"] = hash_password(payload.password)
+    await db.users.update_one({"id": user_id}, {"$set": upd})
+    u = await db.users.find_one({"id": user_id})
+    return public_user(u)
+
+
+@api_router.delete("/admin/users/{user_id}")
+async def delete_user(user_id: str, user: dict = Depends(require_permission("manage_users"))):
+    if user_id == user["id"]:
+        raise HTTPException(status_code=400, detail="No podés eliminar tu propio usuario")
+    target = await db.users.find_one({"id": user_id})
+    if target and target.get("role") == "admin":
+        admins = await db.users.count_documents({"role": "admin"})
+        if admins <= 1:
+            raise HTTPException(status_code=400, detail="Debe existir al menos un administrador")
+    res = await db.users.delete_one({"id": user_id})
+    if res.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    return {"ok": True}
 
 
 app.include_router(api_router)
@@ -378,6 +586,11 @@ app.add_middleware(
 # ---------------- Startup: indexes + seed ----------------
 @app.on_event("startup")
 async def startup():
+    try:
+        init_storage()
+        logger.info("Storage initialized")
+    except Exception as e:
+        logger.error("Storage init failed: %s", e)
     await db.users.create_index("email", unique=True)
     await db.users.create_index("id", unique=True)
     await db.articles.create_index("slug", unique=True)

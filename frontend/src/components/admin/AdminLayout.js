@@ -1,21 +1,23 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe } from "lucide-react";
+import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe, Users } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV = [
   { label: "Panel", path: "/admin", icon: LayoutDashboard, testid: "admin-nav-panel" },
   { label: "Nuevo artículo", path: "/admin/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
+  { label: "Redacción", path: "/admin/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
   { label: "Mensajes", path: "/admin/mensajes", icon: Mail, testid: "admin-nav-mensajes" },
 ];
 
 export default function AdminLayout({ children, title }) {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, can } = useAuth();
 
   const doLogout = async () => { await logout(); navigate("/admin/login"); };
+  const navItems = NAV.filter((n) => !n.perm || can(n.perm));
 
   return (
     <div className="min-h-screen flex bg-[#F4F5F7]" data-testid="admin-layout">
@@ -28,7 +30,7 @@ export default function AdminLayout({ children, title }) {
           </div>
         </div>
         <nav className="flex-1 p-3 space-y-1">
-          {NAV.map((n) => {
+          {navItems.map((n) => {
             const Icon = n.icon;
             const active = n.path === "/admin" ? location.pathname === "/admin" : location.pathname.startsWith(n.path);
             return (

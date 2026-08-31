@@ -20,6 +20,7 @@ import AdminLogin from "@/pages/admin/AdminLogin";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 import ArticleEditor from "@/pages/admin/ArticleEditor";
 import AdminContacts from "@/pages/admin/AdminContacts";
+import AdminUsers from "@/pages/admin/AdminUsers";
 
 const CATEGORIES = ["actualidad", "culturas", "historias", "sociedad", "mundo", "especiales"];
 
@@ -36,6 +37,7 @@ function App() {
             <Route path="/admin/nuevo" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
             <Route path="/admin/editar/:id" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
             <Route path="/admin/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
+            <Route path="/admin/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
             {/* Public site */}
             <Route element={<Layout />}>
