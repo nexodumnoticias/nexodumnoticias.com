@@ -12,10 +12,12 @@ function SocialRow({ className = "" }) {
     <div className={`flex items-center gap-3 ${className}`}>
       {SOCIALS.map((s) => {
         const Icon = SOCIAL_ICONS[s.key];
+        const hasUrl = !!s.url;
         return (
-          <a key={s.key} href="#" aria-label={s.name} data-testid={`social-${s.key}`}
+          <a key={s.key} href={hasUrl ? s.url : "#"} aria-label={s.name} data-testid={`social-${s.key}`}
+            target={hasUrl ? "_blank" : undefined} rel={hasUrl ? "noopener noreferrer" : undefined}
             className="text-slate-400 hover:text-nx-orange transition-colors"
-            onClick={(e) => e.preventDefault()}>
+            onClick={(e) => { if (!hasUrl) e.preventDefault(); }}>
             <Icon size={16} strokeWidth={1.8} />
           </a>
         );

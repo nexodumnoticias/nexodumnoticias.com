@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ShieldCheck, ScrollText, CheckCircle2, Users, MessageCircle, Scale } from "lucide-react";
+import { ShieldCheck, ScrollText, CheckCircle2, Users, MessageCircle, Scale, Mail, Youtube } from "lucide-react";
 import useSeo from "@/hooks/useSeo";
 import { LogoMark } from "@/components/Logo";
+import { CONTACT_INFO } from "@/lib/constants";
 
 const PRINCIPLES = [
   "Independencia editorial", "Rigor periodístico", "Verificación de información", "Pluralidad",
@@ -71,6 +72,29 @@ export default function QuienesSomos() {
               Contactá a la redacción
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Contacto institucional */}
+      <section className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-16" data-testid="institucional-contacto">
+        <h2 className="font-serif font-black text-2xl md:text-3xl text-nx-dark mb-8">Contacto institucional</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
+          <a href={`mailto:${CONTACT_INFO.email}`} data-testid="institucional-email"
+            className="group flex items-center gap-4 border border-gray-200 rounded-md p-5 hover:border-nx-orange transition-colors">
+            <span className="w-12 h-12 rounded-md flex items-center justify-center bg-nx-orange/10 shrink-0"><Mail className="text-nx-orange" size={22} /></span>
+            <div>
+              <p className="text-[11px] uppercase tracking-widest text-gray-400">Email</p>
+              <p className="font-bold text-nx-dark group-hover:text-nx-orange transition-colors break-all">{CONTACT_INFO.email}</p>
+            </div>
+          </a>
+          <a href={CONTACT_INFO.youtube} target="_blank" rel="noopener noreferrer" data-testid="institucional-youtube"
+            className="group flex items-center gap-4 border border-gray-200 rounded-md p-5 hover:border-nx-blue transition-colors">
+            <span className="w-12 h-12 rounded-md flex items-center justify-center bg-nx-blue/10 shrink-0"><Youtube className="text-nx-blue" size={22} /></span>
+            <div>
+              <p className="text-[11px] uppercase tracking-widest text-gray-400">Canal de YouTube</p>
+              <p className="font-bold text-nx-dark group-hover:text-nx-blue transition-colors">@NexodumNoticias</p>
+            </div>
+          </a>
         </div>
       </section>
     </div>

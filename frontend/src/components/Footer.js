@@ -28,9 +28,11 @@ export default function Footer() {
             <div className="flex items-center gap-4 mt-6">
               {SOCIALS.map((s) => {
                 const Icon = SOCIAL_ICONS[s.key];
+                const hasUrl = !!s.url;
                 return (
-                  <a key={s.key} href="#" aria-label={s.name} data-testid={`footer-social-${s.key}`}
-                    onClick={(e) => e.preventDefault()}
+                  <a key={s.key} href={hasUrl ? s.url : "#"} aria-label={s.name} data-testid={`footer-social-${s.key}`}
+                    target={hasUrl ? "_blank" : undefined} rel={hasUrl ? "noopener noreferrer" : undefined}
+                    onClick={(e) => { if (!hasUrl) e.preventDefault(); }}
                     className="text-slate-400 hover:text-nx-orange transition-colors">
                     <Icon size={20} strokeWidth={1.7} />
                   </a>

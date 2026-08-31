@@ -30,12 +30,17 @@ export const CATEGORY_META = {
     desc: "Columnas de opinión de nuestros columnistas e invitados." },
 };
 
+export const CONTACT_INFO = {
+  email: "nexodumnoticias@gmail.com",
+  youtube: "https://www.youtube.com/@NexodumNoticias",
+};
+
 export const SOCIALS = [
-  { name: "YouTube", key: "youtube" },
-  { name: "Instagram", key: "instagram" },
-  { name: "Facebook", key: "facebook" },
-  { name: "TikTok", key: "tiktok" },
-  { name: "X", key: "x" },
+  { name: "YouTube", key: "youtube", url: "https://www.youtube.com/@NexodumNoticias" },
+  { name: "Instagram", key: "instagram", url: "" },
+  { name: "Facebook", key: "facebook", url: "" },
+  { name: "TikTok", key: "tiktok", url: "" },
+  { name: "X", key: "x", url: "" },
 ];
 
 export const TYPE_LABELS = {
