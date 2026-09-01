@@ -1,0 +1,18 @@
+{
+  "summary": "Real-browser admin login E2E verified against external preview URL https://historias-conectan.preview.emergentagent.com/admin/login. Wrong-password path shows [data-testid=login-error] 'Email o contraseña incorrectos' and stays on /admin/login. Correct credentials (admin@nexodum.com / Martina2013) POST to https://historias-conectan.preview.emergentagent.com/api/auth/login -> 200, navigates to /admin, and [data-testid=admin-articles-table] renders (62 articles visible). Session persists after reload via nx_token in localStorage; GET /api/auth/me keeps user authenticated. Frontend correctly uses same-origin REACT_APP_BACKEND_URL. No Preview vs Production DB mismatch observed on this URL.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "User-reported 'Email o contraseña incorrectos' could not be reproduced on the external preview URL — likely user was hitting a stale/cached bundle, a different environment, or mistyping the password (note capitalization: Martina2013). Recommend asking user to hard-refresh and re-test, and confirm they are on the exact URL https://historias-conectan.preview.emergentagent.com/admin/login."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped)", "frontend": "100% (4/4 checks)"},
+  "test_credentials": "admin@nexodum.com / Martina2013 (verified working on external preview URL)",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Login flow fully green on external preview. Tested: (1) wrong password -> [data-testid=login-error] 'incorrectos' + stays on /admin/login; (2) correct login -> POST /api/auth/login 200 on host historias-conectan.preview.emergentagent.com, navigates to /admin, admin-articles-table visible; (3) reload keeps session (nx_token in localStorage, 244 chars). If user still sees error, it's likely client-side caching or typo — request browser console/network HAR from user.",
+  "rca of the issue": "No bug in code path. Backend + ingress + frontend integration verified end-to-end via real browser. User's 'incorrectos' error most likely due to: (a) cached old JS bundle pointing at wrong backend URL, (b) accessing production instead of preview URL, or (c) password typo (M capital, no spaces). Mitigation: ask user for hard-refresh (Ctrl+Shift+R), confirm exact URL, and share network response body of /api/auth/login if it recurs."
+}
