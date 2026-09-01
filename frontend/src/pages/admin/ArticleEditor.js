@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Plus, Trash2, Save, ArrowLeft, GripVertical, Send, CheckCircle2, Image as ImageIcon } from "lucide-react";
+import { Plus, Trash2, Save, ArrowLeft, GripVertical, Send, CheckCircle2, Image as ImageIcon, Eye } from "lucide-react";
 import api from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ImageUploader from "@/components/admin/ImageUploader";
+import ArticlePreview from "@/components/admin/ArticlePreview";
 import { CATEGORY_META, TYPE_LABELS } from "@/lib/constants";
 import { toYoutubeEmbed, ARTICLE_STATES } from "@/lib/media";
 import { toast } from "sonner";
@@ -43,6 +44,12 @@ export default function ArticleEditor() {
   const [sourcesInput, setSourcesInput] = useState("");
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(editing);
+  const [authors, setAuthors] = useState([]);
+  const [showPreview, setShowPreview] = useState(false);
+
+  useEffect(() => {
+    api.get("/authors").then((r) => setAuthors([...(r.data.authors || []), ...(r.data.columnists || [])])).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (editing) {
@@ -63,6 +70,14 @@ export default function ArticleEditor() {
   const addGallery = () => setForm((f) => ({ ...f, gallery: [...f.gallery, { url: "", alt: "", caption: "", credit: "" }] }));
   const setGallery = (i, k, v) => setForm((f) => { const g = [...f.gallery]; g[i] = { ...g[i], [k]: v }; return { ...f, gallery: g }; });
   const removeGallery = (i) => setForm((f) => ({ ...f, gallery: f.gallery.filter((_, idx) => idx !== i) }));
+
+  const pickAuthor = (val) => {
+    if (val === "__custom__") { set("author_id", ""); return; }
+    const a = authors.find((x) => x.id === val);
+    if (a) setForm((f) => ({ ...f, author_id: a.id, author: a.name, author_role: a.role || "", author_avatar: a.avatar || "", author_bio: a.bio || "" }));
+  };
+
+  const previewForm = { ...form, tags: tagsInput.split(",").map((t) => t.trim()).filter(Boolean), gallery: form.gallery.filter((g) => g.url) };
 
   const save = async (statusOverride) => {
     if (!form.title.trim()) { toast.error("El título es obligatorio"); return; }
@@ -197,6 +212,10 @@ export default function ArticleEditor() {
               className="w-full border border-gray-300 text-nx-dark font-bold py-2.5 rounded-md text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 disabled:opacity-50">
               <Save size={14} /> Guardar borrador
             </button>
+            <button onClick={() => setShowPreview(true)} type="button" data-testid="editor-preview"
+              className="w-full text-nx-blue font-bold py-2 rounded-md text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 hover:bg-nx-blue/5">
+              <Eye size={14} /> Vista previa
+            </button>
             <p className="text-[11px] text-gray-400">{can("publish") ? "Podés publicar directamente o enviar a revisión." : "Tu rol guarda y envía a revisión; la publicación queda a cargo de un editor."}</p>
           </div>
 
@@ -220,6 +239,15 @@ export default function ArticleEditor() {
           </div>
 
           <div className="border border-gray-200 rounded-lg p-5 bg-white space-y-4">
+            <div><Label>Seleccionar autor</Label>
+              <Select value={form.author_id || "__custom__"} onValueChange={pickAuthor}>
+                <SelectTrigger className="mt-1.5" data-testid="editor-author-select"><SelectValue placeholder="Elegí un autor" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="__custom__">Otro (personalizado)</SelectItem>
+                  {authors.map((a) => <SelectItem key={a.id} value={a.id}>{a.name}{a.role ? ` · ${a.role}` : ""}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
             <div><Label>Autor</Label><Input value={form.author} onChange={(e) => set("author", e.target.value)} data-testid="editor-author" className="mt-1.5" /></div>
             <div><Label>Rol del autor</Label><Input value={form.author_role} onChange={(e) => set("author_role", e.target.value)} className="mt-1.5" /></div>
             <ImageUploader value={form.author_avatar} onChange={(url) => set("author_avatar", url)} label="Foto del autor" testid="editor-author-avatar" compact />
@@ -227,6 +255,7 @@ export default function ArticleEditor() {
           </div>
         </aside>
       </div>
+      <ArticlePreview open={showPreview} onOpenChange={setShowPreview} form={previewForm} />
     </AdminLayout>
   );
 }
