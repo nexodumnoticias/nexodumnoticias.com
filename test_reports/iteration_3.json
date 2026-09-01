@@ -1,0 +1,26 @@
+{
+  "summary": "Iteration 3 backend verification of admin-seed idempotency fix for NEXODUM. Created /app/backend/tests/test_admin_seed_idempotency.py with 9 focused pytest cases covering: admin login OK / wrong-pw 401 / /api/auth/me with Bearer; admin.active=true; inactive user login rejected with 'inactivo' message; presence of db.settings.admin_reset_marker=Martina2013; the CORE idempotency test that changes admin password via PUT /api/admin/users/{id}, performs a real 'sudo supervisorctl restart backend', waits for /api/home, and asserts the new password still works AND the old password is rejected — proving startup no longer clobbers UI password changes; public /api/home and /api/articles?category=actualidad still return published content. All 9 tests PASS. Admin credentials restored to Martina2013 at end (final login = 200).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_admin_seed_idempotency.py",
+    "/app/test_reports/pytest/iter3.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py startup() correctly guards seeding: creates admin only if missing; only backfills active=True when unset; ADMIN_RESET_PASSWORD is one-shot via db.settings marker — idempotent and safe.",
+    "login() correctly returns 401 with 'Tu usuario está inactivo...' when active=False.",
+    "Minor: ADMIN_RESET_PASSWORD env var is still set to 'Martina2013' in backend/.env — since the marker matches, no-op on restart, but recommend clearing after the one-time reset to avoid future confusion.",
+    "Consider extracting seeding logic into its own module (server.py still ~625 lines)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin_seed_idempotency.py (new)"
+  ],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "not tested (backend-only per request)"},
+  "test_credentials": "admin@nexodum.com / Martina2013 — verified working post-tests (200).",
+  "seed_data_creation": "None persisted. Test creates+deletes a temp user 'test_inactive_user@nexodum.com'. Admin password toggled to 'NuevaClave123' during restart test then restored to 'Martina2013'.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Run: pytest /app/backend/tests/test_admin_seed_idempotency.py -v -o 'addopts=' (project pytest.ini enables xdist which parallelizes; the restart test must run serially so pass -o 'addopts=' to disable -n). /api/admin/users and /api/articles both return {items:[...]}. Reset marker lives in db.settings.admin_reset_marker.",
+  "rca of the issue": "Original bug: startup seed always upserted the admin user with password_hash=hash(ADMIN_PASSWORD env), overwriting any UI-set password on every reboot. Fix verified: seed is now create-only; a separate ADMIN_RESET_PASSWORD path applies at most once (tracked via db.settings marker). Reproduction of former bug is no longer possible: restart test proves the UI-set 'NuevaClave123' survived a full backend restart while the old 'Martina2013' was rejected (as expected during the test), and cleanup restored Martina2013."
+}

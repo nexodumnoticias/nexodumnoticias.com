@@ -221,6 +221,8 @@ async def login(payload: LoginRequest, response: Response):
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(payload.password, user.get("password_hash", "")):
         raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
+    if user.get("active") is False:
+        raise HTTPException(status_code=401, detail="Tu usuario está inactivo. Contactá al administrador.")
     token = create_access_token(user["id"], user["email"], user["role"])
     response.set_cookie("access_token", token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
     return {"token": token, "user": public_user(user)}
@@ -597,19 +599,30 @@ async def startup():
     await db.articles.create_index("id", unique=True)
     await db.articles.create_index("category")
 
-    # Seed admin (idempotent)
+    # Seed admin (create-only; NEVER overwrite an existing admin's password on startup)
     email = ADMIN_EMAIL.lower().strip()
     existing = await db.users.find_one({"email": email})
     if not existing:
         await db.users.insert_one({
             "id": str(uuid.uuid4()), "email": email, "password_hash": hash_password(ADMIN_PASSWORD),
-            "name": "Administrador NEXODUM", "role": "admin",
+            "name": "Administrador NEXODUM", "role": "admin", "active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
         })
-        logger.info("Admin seeded")
-    elif not verify_password(ADMIN_PASSWORD, existing.get("password_hash", "")):
-        await db.users.update_one({"email": email}, {"$set": {"password_hash": hash_password(ADMIN_PASSWORD)}})
-        logger.info("Admin password updated")
+        logger.info("Admin created")
+    elif existing.get("active") is None:
+        await db.users.update_one({"email": email}, {"$set": {"active": True}})
+
+    # Secure one-time admin password reset via env flag (server-side only, nothing in frontend).
+    # Applies once per distinct value; a later UI password change is NOT clobbered on reboot.
+    reset_pw = os.environ.get("ADMIN_RESET_PASSWORD", "").strip()
+    if reset_pw:
+        marker = await db.settings.find_one({"key": "admin_reset_marker"})
+        if not marker or marker.get("value") != reset_pw:
+            await db.users.update_one({"email": email},
+                                      {"$set": {"password_hash": hash_password(reset_pw), "active": True}})
+            await db.settings.update_one({"key": "admin_reset_marker"},
+                                         {"$set": {"key": "admin_reset_marker", "value": reset_pw}}, upsert=True)
+            logger.info("Admin password reset applied via ADMIN_RESET_PASSWORD")
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})
