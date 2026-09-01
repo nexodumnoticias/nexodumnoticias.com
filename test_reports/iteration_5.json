@@ -1,0 +1,17 @@
+{
+  "summary": "Real-browser verification against PRODUCTION domain https://nexodumnoticias.com after admin password sync to 'Martina2013'. All 4 requested flows PASSED: (1) Successful login with admin@nexodum.com/Martina2013 -> POST https://nexodumnoticias.com/api/auth/login returned 200, navigated to /admin, [data-testid=admin-articles-table] rendered (62 articles visible). (2) Wrong password -> /api/auth/login returned 401, [data-testid=login-error] shows 'Email o contraseña incorrectos', stayed on /admin/login. (3) Session persists on reload of /admin (no redirect to /admin/login). (4) /admin/usuarios renders [data-testid=users-table] with admin@nexodum.com present and Activo.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (skipped)", "frontend": "100% (4/4)"},
+  "test_credentials": "admin@nexodum.com / Martina2013 (PRODUCTION)",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Production admin password sync to 'Martina2013' verified end-to-end via real browser against https://nexodumnoticias.com. Login POST hits host nexodumnoticias.com and returns 200; dashboard and users management both load with correct data-testids. Preview and production are separate DBs — use production credentials when testing production URL.",
+  "production_url_exercised": "https://nexodumnoticias.com/admin/login and /admin and /admin/usuarios",
+  "rca of the issue": "User's original login failure was caused by the production DB having the older admin password while user was entering the preview-DB password. Fix (password sync via PUT /api/admin/users/{id} to 'Martina2013') is confirmed working in the real browser on production."
+}
