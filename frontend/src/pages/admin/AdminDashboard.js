@@ -86,7 +86,7 @@ export default function AdminDashboard() {
               className={`text-xs font-bold px-3 py-1.5 rounded-full border ${filter === f.key ? "bg-nx-dark text-white border-nx-dark" : "border-gray-200 text-gray-500"}`}>{f.label}</button>
           ))}
         </div>
-        <Link to="/admin/nuevo" data-testid="admin-new-article-btn" className="inline-flex items-center gap-2 nx-gradient-bg text-white font-bold px-4 py-2 rounded-md text-xs uppercase tracking-wider"><Plus size={15} /> Nuevo</Link>
+        <Link to="/redaccion-nexodum/nuevo" data-testid="admin-new-article-btn" className="inline-flex items-center gap-2 nx-gradient-bg text-white font-bold px-4 py-2 rounded-md text-xs uppercase tracking-wider"><Plus size={15} /> Nuevo</Link>
       </div>
 
       <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
@@ -115,7 +115,7 @@ export default function AdminDashboard() {
                           {can("publish") && a.status !== "published" && <IconBtn onClick={() => act(a.id, "publish")} title="Publicar" testid={`publish-${a.id}`}><Eye size={16} className="text-green-600" /></IconBtn>}
                           {can("unpublish") && a.status === "published" && <IconBtn onClick={() => act(a.id, "unpublish")} title="Despublicar" testid={`unpublish-${a.id}`}><EyeOff size={16} /></IconBtn>}
                           {can("archive") && a.status !== "archived" && <IconBtn onClick={() => act(a.id, "archive")} title="Archivar" testid={`archive-${a.id}`}><Archive size={15} /></IconBtn>}
-                          <Link to={`/admin/editar/${a.id}`} data-testid={`edit-${a.id}`} className="p-2 rounded hover:bg-gray-100 text-gray-500" title="Editar"><Pencil size={16} /></Link>
+                          <Link to={`/redaccion-nexodum/editar/${a.id}`} data-testid={`edit-${a.id}`} className="p-2 rounded hover:bg-gray-100 text-gray-500" title="Editar"><Pencil size={16} /></Link>
                           {can("delete") && (
                             <AlertDialog>
                               <AlertDialogTrigger asChild><button className="p-2 rounded hover:bg-red-50 text-red-500" data-testid={`delete-${a.id}`} title="Eliminar"><Trash2 size={16} /></button></AlertDialogTrigger>

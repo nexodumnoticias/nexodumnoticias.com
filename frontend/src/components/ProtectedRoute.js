@@ -7,6 +7,6 @@ export default function ProtectedRoute({ children }) {
   if (!ready || user === null) {
     return <div className="min-h-screen flex items-center justify-center bg-nx-soft"><div className="animate-pulse text-gray-400">Cargando…</div></div>;
   }
-  if (!user) return <Navigate to="/admin/login" replace />;
+  if (!user) return <Navigate to="/redaccion-nexodum/login" replace />;
   return children;
 }

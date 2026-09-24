@@ -92,7 +92,7 @@ export default function ArticleEditor() {
     try {
       if (editing) { await api.put(`/admin/articles/${id}`, payload); toast.success("Artículo actualizado"); }
       else { await api.post("/admin/articles", payload); toast.success("Artículo creado"); }
-      navigate("/admin");
+      navigate("/redaccion-nexodum");
     } catch (e) { toast.error(e.response?.data?.detail || "No se pudo guardar"); }
     finally { setSaving(false); }
   };
@@ -102,7 +102,7 @@ export default function ArticleEditor() {
 
   return (
     <AdminLayout title={editing ? "Editar artículo" : "Nuevo artículo"}>
-      <button onClick={() => navigate("/admin")} className="flex items-center gap-2 text-sm text-gray-500 mb-6 hover:text-nx-dark" data-testid="editor-back"><ArrowLeft size={16} /> Volver al panel</button>
+      <button onClick={() => navigate("/redaccion-nexodum")} className="flex items-center gap-2 text-sm text-gray-500 mb-6 hover:text-nx-dark" data-testid="editor-back"><ArrowLeft size={16} /> Volver al panel</button>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
         <div className="space-y-5" data-testid="article-editor-form">

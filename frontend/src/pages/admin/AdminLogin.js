@@ -17,14 +17,14 @@ export default function AdminLogin() {
   const location = useLocation();
   useSeo({ title: "Acceso redacción" });
 
-  useEffect(() => { if (ready && user) navigate("/admin", { replace: true }); }, [ready, user, navigate]);
+  useEffect(() => { if (ready && user) navigate("/redaccion-nexodum", { replace: true }); }, [ready, user, navigate]);
 
   const submit = async (e) => {
     e.preventDefault();
     setError(""); setLoading(true);
     try {
       await login(email, password);
-      navigate("/admin", { replace: true });
+      navigate("/redaccion-nexodum", { replace: true });
     } catch (err) {
       setError(formatApiErrorDetail(err.response?.data?.detail) || "No se pudo iniciar sesión.");
     } finally { setLoading(false); }

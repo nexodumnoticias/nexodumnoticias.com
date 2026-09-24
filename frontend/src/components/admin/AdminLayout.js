@@ -5,10 +5,10 @@ import { LogoMark } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV = [
-  { label: "Panel", path: "/admin", icon: LayoutDashboard, testid: "admin-nav-panel" },
-  { label: "Nuevo artículo", path: "/admin/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
-  { label: "Redacción", path: "/admin/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
-  { label: "Mensajes", path: "/admin/mensajes", icon: Mail, testid: "admin-nav-mensajes" },
+  { label: "Panel", path: "/redaccion-nexodum", icon: LayoutDashboard, testid: "admin-nav-panel" },
+  { label: "Nuevo artículo", path: "/redaccion-nexodum/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
+  { label: "Redacción", path: "/redaccion-nexodum/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
+  { label: "Mensajes", path: "/redaccion-nexodum/mensajes", icon: Mail, testid: "admin-nav-mensajes" },
 ];
 
 export default function AdminLayout({ children, title }) {
@@ -16,7 +16,7 @@ export default function AdminLayout({ children, title }) {
   const navigate = useNavigate();
   const { user, logout, can } = useAuth();
 
-  const doLogout = async () => { await logout(); navigate("/admin/login"); };
+  const doLogout = async () => { await logout(); navigate("/redaccion-nexodum/login"); };
   const navItems = NAV.filter((n) => !n.perm || can(n.perm));
 
   return (

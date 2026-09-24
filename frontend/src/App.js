@@ -32,12 +32,12 @@ function App() {
           <Toaster position="top-center" richColors />
           <Routes>
             {/* Admin (no public layout) */}
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route path="/admin" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
-            <Route path="/admin/nuevo" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
-            <Route path="/admin/editar/:id" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
-            <Route path="/admin/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
-            <Route path="/admin/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/login" element={<AdminLogin />} />
+            <Route path="/redaccion-nexodum" element={<ProtectedRoute><AdminDashboard /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/nuevo" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/editar/:id" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
             {/* Public site */}
             <Route element={<Layout />}>
