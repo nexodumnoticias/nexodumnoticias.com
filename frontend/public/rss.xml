@@ -3,10 +3,10 @@
   <channel>
     <title>NEXODUM Noticias</title>
     <link>https://nexodumnoticias.com</link>
-    <atom:link href="https://nexodumnoticias.com/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://nexodumnoticias.com/api/rss.xml" rel="self" type="application/rss+xml" />
     <description>Historias que nos conectan. Medio de comunicación independiente.</description>
     <language>es-AR</language>
-    <lastBuildDate>Thu, 24 Sep 2026 13:10:58 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Sep 2026 13:15:18 +0000</lastBuildDate>
     <item>
       <title>Comunidades que transforman sus ciudades desde el trabajo colectivo</title>
       <link>https://nexodumnoticias.com/actualidad/comunidades-que-transforman-sus-ciudades-desde-el-trabajo-colectivo</link>

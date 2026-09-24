@@ -1,0 +1,20 @@
+{
+  "summary": "Backend RSS feed testing (Preview). All 5 pytest cases PASS. Validated: (1) GET /rss.xml returns HTTP 200 with a well-formed RSS 2.0 document; channel title='NEXODUM Noticias', link='https://nexodumnoticias.com', language='es-AR'; items ordered newest->oldest; each item has title, link (permalink https://nexodumnoticias.com/<category>/<slug>), pubDate (RFC 822 parseable), description, author. (2) GET /api/rss.xml returns HTTP 200 with Content-Type application/rss+xml and identical valid structure. (3) AUTO-UPDATE: logged in as admin@nexodum.com, created an article 'Prueba RSS Feed QA <ts>' (content as List[dict] as required by ArticleIn), published it via POST /api/admin/articles/{id}/publish, confirmed title appears in both /api/rss.xml and /rss.xml, then unpublished + deleted and confirmed it disappears. (4) NO SIDE EFFECTS: /api/home still returns published articles, /api/articles?category=actualidad returns 200, admin login still works. Static snapshot /app/frontend/public/rss.xml is regenerated on publish/unpublish and via 10-min background loop.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": ["/app/backend/tests/test_rss_feed.py", "/app/test_reports/pytest/rss_results.xml"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "SITE_BASE is hardcoded to https://nexodumnoticias.com in backend/server.py (line 602). Consider moving to env var for flexibility across environments, though functionally correct since RSS must always advertise the production domain.",
+    "_rss_xml() sorts by 'date' desc in Mongo then re-sorts in Python by published_at||date — the DB sort is effectively redundant. Minor perf nit.",
+    "app.include_router(api_router) is called BEFORE app.add_middleware(CORSMiddleware, ...). In FastAPI middleware is applied to all routes regardless of registration order, so this works, but conventionally middleware is added first for readability.",
+    "regenerate_rss_file() writes to /app/frontend/public/rss.xml on every publish/unpublish; if the frontend build step runs later this file may be overwritten. Fine in preview (CRA serves /public at dev time)."
+  ],
+  "updated_files": ["/app/backend/tests/test_rss_feed.py"],
+  "success_rate": {"backend": "100% (5/5)", "frontend": "n/a (backend feature; admin/UI unchanged per requirements)"},
+  "test_credentials": "admin@nexodum.com / Martina2013 (preview)",
+  "seed_data_creation": "Test creates a 'Prueba RSS Feed QA <timestamp>' article, publishes, verifies, then unpublishes + deletes it (cleaned up automatically).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "RSS endpoints on preview: /rss.xml (root, via FastAPI) and /api/rss.xml (dynamic). Both dynamic; auto-updates on publish/unpublish confirmed. Production still runs old code and must be redeployed to expose RSS - do NOT test /rss.xml on nexodumnoticias.com yet. ArticleIn.content requires List[dict] (e.g. [{'type':'paragraph','text':'...'}]) - a string body returns 422."
+}

@@ -628,7 +628,7 @@ async def _rss_xml() -> str:
   <channel>
     <title>NEXODUM Noticias</title>
     <link>https://nexodumnoticias.com</link>
-    <atom:link href="{base}/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="{base}/api/rss.xml" rel="self" type="application/rss+xml" />
     <description>Historias que nos conectan. Medio de comunicación independiente.</description>
     <language>es-AR</language>
     <lastBuildDate>{dt(datetime.now(timezone.utc).isoformat())}</lastBuildDate>"""]
