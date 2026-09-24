@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NEXODUM Noticias</title>
+    <link>https://nexodumnoticias.com</link>
+    <atom:link href="https://nexodumnoticias.com/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Historias que nos conectan. Medio de comunicación independiente.</description>
+    <language>es-AR</language>
+    <lastBuildDate>Thu, 24 Sep 2026 13:10:58 +0000</lastBuildDate>
+    <item>
+      <title>Comunidades que transforman sus ciudades desde el trabajo colectivo</title>
+      <link>https://nexodumnoticias.com/actualidad/comunidades-que-transforman-sus-ciudades-desde-el-trabajo-colectivo</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/comunidades-que-transforman-sus-ciudades-desde-el-trabajo-colectivo</guid>
+      <pubDate>Mon, 31 Aug 2026 15:16:09 +0000</pubDate>
+      <description>Vecinos, organizaciones barriales e instituciones ensayan nuevas formas de resolver problemas comunes sin esperar respuestas externas.</description>
+      <author>Valentina Ríos</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>El desafío de convivir en sociedades cada vez más diversas</title>
+      <link>https://nexodumnoticias.com/actualidad/el-desafio-de-convivir-en-sociedades-cada-vez-mas-diversas</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/el-desafio-de-convivir-en-sociedades-cada-vez-mas-diversas</guid>
+      <pubDate>Sun, 30 Aug 2026 12:16:09 +0000</pubDate>
+      <description>La diversidad cultural crece en las grandes ciudades y plantea preguntas sobre cómo compartir el espacio público.</description>
+      <author>Martín Aguirre</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Instituciones y comunidades: nuevas formas de participación ciudadana</title>
+      <link>https://nexodumnoticias.com/actualidad/instituciones-y-comunidades-nuevas-formas-de-participacion-ciudadana</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/instituciones-y-comunidades-nuevas-formas-de-participacion-ciudadana</guid>
+      <pubDate>Sat, 29 Aug 2026 09:16:09 +0000</pubDate>
+      <description>Presupuestos participativos, consejos vecinales y consultas abiertas redefinen la relación entre el Estado y la gente.</description>
+      <author>Lucía Fernández</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Libertad de expresión y convivencia: los debates de una sociedad plural</title>
+      <link>https://nexodumnoticias.com/actualidad/libertad-de-expresion-y-convivencia-los-debates-de-una-sociedad-plural</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/libertad-de-expresion-y-convivencia-los-debates-de-una-sociedad-plural</guid>
+      <pubDate>Fri, 28 Aug 2026 06:16:09 +0000</pubDate>
+      <description>¿Dónde termina la libertad de uno y empieza el respeto por el otro? Especialistas analizan un debate abierto.</description>
+      <author>Diego Sosa</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Educación: el aula como primer espacio de encuentro entre culturas</title>
+      <link>https://nexodumnoticias.com/actualidad/educacion-el-aula-como-primer-espacio-de-encuentro-entre-culturas</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/educacion-el-aula-como-primer-espacio-de-encuentro-entre-culturas</guid>
+      <pubDate>Thu, 27 Aug 2026 03:16:09 +0000</pubDate>
+      <description>Docentes cuentan cómo la escuela se convierte en un laboratorio cotidiano de convivencia y diálogo.</description>
+      <author>Camila Ortega</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Libertad religiosa: cómo se garantiza la práctica de la fe en espacios públicos</title>
+      <link>https://nexodumnoticias.com/actualidad/libertad-religiosa-como-se-garantiza-la-practica-de-la-fe-en-espacios-publicos</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/libertad-religiosa-como-se-garantiza-la-practica-de-la-fe-en-espacios-publicos</guid>
+      <pubDate>Wed, 26 Aug 2026 00:16:09 +0000</pubDate>
+      <description>Un repaso por los marcos que regulan la vida religiosa en instituciones, escuelas y lugares de trabajo.</description>
+      <author>Federico Blanco</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Acontecimientos comunitarios que marcan la agenda local</title>
+      <link>https://nexodumnoticias.com/actualidad/acontecimientos-comunitarios-que-marcan-la-agenda-local</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/acontecimientos-comunitarios-que-marcan-la-agenda-local</guid>
+      <pubDate>Mon, 24 Aug 2026 21:16:09 +0000</pubDate>
+      <description>Ferias, encuentros y celebraciones que reúnen a miles de personas y fortalecen el tejido social.</description>
+      <author>Valentina Ríos</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Derechos y ciudadanía: qué significa hoy participar de la vida pública</title>
+      <link>https://nexodumnoticias.com/actualidad/derechos-y-ciudadania-que-significa-hoy-participar-de-la-vida-publica</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/derechos-y-ciudadania-que-significa-hoy-participar-de-la-vida-publica</guid>
+      <pubDate>Sun, 23 Aug 2026 18:16:09 +0000</pubDate>
+      <description>Más allá del voto, la participación ciudadana se expresa de formas nuevas y cotidianas.</description>
+      <author>Martín Aguirre</author>
+      <category>actualidad</category>
+    </item>
+    <item>
+      <title>Tradiciones que cruzaron fronteras y encontraron un nuevo hogar</title>
+      <link>https://nexodumnoticias.com/culturas/tradiciones-que-cruzaron-fronteras-y-encontraron-un-nuevo-hogar</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/tradiciones-que-cruzaron-fronteras-y-encontraron-un-nuevo-hogar</guid>
+      <pubDate>Sun, 23 Aug 2026 15:16:09 +0000</pubDate>
+      <description>Costumbres que viajaron con las personas migrantes y hoy forman parte del paisaje cultural de nuevas ciudades.</description>
+      <author>Lucía Fernández</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Una mesa, muchas culturas: la gastronomía como memoria colectiva</title>
+      <link>https://nexodumnoticias.com/culturas/una-mesa-muchas-culturas-la-gastronomia-como-memoria-colectiva</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/una-mesa-muchas-culturas-la-gastronomia-como-memoria-colectiva</guid>
+      <pubDate>Sat, 22 Aug 2026 12:16:09 +0000</pubDate>
+      <description>Recetas heredadas que guardan historias de familia, territorio y pertenencia.</description>
+      <author>Diego Sosa</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Cómo las nuevas generaciones mantienen vivas las tradiciones de sus familias</title>
+      <link>https://nexodumnoticias.com/culturas/como-las-nuevas-generaciones-mantienen-vivas-las-tradiciones-de-sus-familias</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/como-las-nuevas-generaciones-mantienen-vivas-las-tradiciones-de-sus-familias</guid>
+      <pubDate>Fri, 21 Aug 2026 09:16:09 +0000</pubDate>
+      <description>Jóvenes que reinterpretan las costumbres de sus abuelos sin dejar de mirar hacia adelante.</description>
+      <author>Camila Ortega</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Fiestas, música e identidad: cuando una comunidad comparte su historia</title>
+      <link>https://nexodumnoticias.com/culturas/fiestas-musica-e-identidad-cuando-una-comunidad-comparte-su-historia</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/fiestas-musica-e-identidad-cuando-una-comunidad-comparte-su-historia</guid>
+      <pubDate>Thu, 20 Aug 2026 06:16:09 +0000</pubDate>
+      <description>Las celebraciones populares como escenario donde una colectividad se muestra y se reconoce.</description>
+      <author>Federico Blanco</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Lenguas que resisten: el desafío de transmitir la palabra heredada</title>
+      <link>https://nexodumnoticias.com/culturas/lenguas-que-resisten-el-desafio-de-transmitir-la-palabra-heredada</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/lenguas-que-resisten-el-desafio-de-transmitir-la-palabra-heredada</guid>
+      <pubDate>Wed, 19 Aug 2026 03:16:09 +0000</pubDate>
+      <description>Comunidades que trabajan para que sus idiomas no se pierdan entre generación y generación.</description>
+      <author>Valentina Ríos</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Patrimonio vivo: oficios y saberes que se transmiten de mano en mano</title>
+      <link>https://nexodumnoticias.com/culturas/patrimonio-vivo-oficios-y-saberes-que-se-transmiten-de-mano-en-mano</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/patrimonio-vivo-oficios-y-saberes-que-se-transmiten-de-mano-en-mano</guid>
+      <pubDate>Tue, 18 Aug 2026 00:16:09 +0000</pubDate>
+      <description>Artesanos y portadores de tradiciones sostienen conocimientos que ningún manual reemplaza.</description>
+      <author>Martín Aguirre</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Inmigración e identidad: la doble pertenencia como forma de vida</title>
+      <link>https://nexodumnoticias.com/culturas/inmigracion-e-identidad-la-doble-pertenencia-como-forma-de-vida</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/inmigracion-e-identidad-la-doble-pertenencia-como-forma-de-vida</guid>
+      <pubDate>Sun, 16 Aug 2026 21:16:09 +0000</pubDate>
+      <description>Personas que habitan dos culturas a la vez y construyen desde ahí una identidad propia.</description>
+      <author>Lucía Fernández</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Pueblos y comunidades: la riqueza de un país que se cuenta en plural</title>
+      <link>https://nexodumnoticias.com/culturas/pueblos-y-comunidades-la-riqueza-de-un-pais-que-se-cuenta-en-plural</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/culturas/pueblos-y-comunidades-la-riqueza-de-un-pais-que-se-cuenta-en-plural</guid>
+      <pubDate>Sat, 15 Aug 2026 18:16:09 +0000</pubDate>
+      <description>Un recorrido por la diversidad de comunidades que conviven y aportan a la vida cultural.</description>
+      <author>Diego Sosa</author>
+      <category>culturas</category>
+    </item>
+    <item>
+      <title>Llegó con una valija y convirtió una nueva ciudad en su hogar</title>
+      <link>https://nexodumnoticias.com/historias/llego-con-una-valija-y-convirtio-una-nueva-ciudad-en-su-hogar</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/llego-con-una-valija-y-convirtio-una-nueva-ciudad-en-su-hogar</guid>
+      <pubDate>Sat, 15 Aug 2026 15:16:09 +0000</pubDate>
+      <description>El relato de quien dejó todo atrás y encontró, en un lugar desconocido, una vida por construir.</description>
+      <author>Camila Ortega</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Dos generaciones, dos países y una misma historia familiar</title>
+      <link>https://nexodumnoticias.com/historias/dos-generaciones-dos-paises-y-una-misma-historia-familiar</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/dos-generaciones-dos-paises-y-una-misma-historia-familiar</guid>
+      <pubDate>Fri, 14 Aug 2026 12:16:09 +0000</pubDate>
+      <description>Padres e hijos que comparten un apellido, una lengua y dos maneras distintas de mirar el mundo.</description>
+      <author>Federico Blanco</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Las personas detrás de las comunidades que construyen puentes</title>
+      <link>https://nexodumnoticias.com/historias/las-personas-detras-de-las-comunidades-que-construyen-puentes</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/las-personas-detras-de-las-comunidades-que-construyen-puentes</guid>
+      <pubDate>Thu, 13 Aug 2026 09:16:09 +0000</pubDate>
+      <description>Referentes anónimos que sostienen el trabajo diario que casi nunca aparece en los titulares.</description>
+      <author>Valentina Ríos</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Una tradición heredada que continúa viva después de décadas</title>
+      <link>https://nexodumnoticias.com/historias/una-tradicion-heredada-que-continua-viva-despues-de-decadas</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/una-tradicion-heredada-que-continua-viva-despues-de-decadas</guid>
+      <pubDate>Wed, 12 Aug 2026 06:16:09 +0000</pubDate>
+      <description>La historia de una costumbre familiar que sobrevivió a mudanzas, distancias y olvidos.</description>
+      <author>Martín Aguirre</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>El encuentro entre culturas que empezó con un plato de comida</title>
+      <link>https://nexodumnoticias.com/historias/el-encuentro-entre-culturas-que-empezo-con-un-plato-de-comida</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/el-encuentro-entre-culturas-que-empezo-con-un-plato-de-comida</guid>
+      <pubDate>Tue, 11 Aug 2026 03:16:09 +0000</pubDate>
+      <description>Cómo una vecindad diversa terminó tejiendo lazos que ninguno de sus protagonistas imaginaba.</description>
+      <author>Lucía Fernández</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>La maestra que aprendió los idiomas de sus alumnos</title>
+      <link>https://nexodumnoticias.com/historias/la-maestra-que-aprendio-los-idiomas-de-sus-alumnos</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/la-maestra-que-aprendio-los-idiomas-de-sus-alumnos</guid>
+      <pubDate>Mon, 10 Aug 2026 00:16:09 +0000</pubDate>
+      <description>Una educadora decidió que, para enseñar, primero tenía que entender de dónde venían.</description>
+      <author>Diego Sosa</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Volver al lugar de origen: el viaje que ordena una historia</title>
+      <link>https://nexodumnoticias.com/historias/volver-al-lugar-de-origen-el-viaje-que-ordena-una-historia</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/volver-al-lugar-de-origen-el-viaje-que-ordena-una-historia</guid>
+      <pubDate>Sat, 08 Aug 2026 21:16:09 +0000</pubDate>
+      <description>Después de años lejos, una familia regresa para reencontrarse con su pasado.</description>
+      <author>Camila Ortega</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Personas anónimas, historias que merecen ser contadas</title>
+      <link>https://nexodumnoticias.com/historias/personas-anonimas-historias-que-merecen-ser-contadas</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/historias/personas-anonimas-historias-que-merecen-ser-contadas</guid>
+      <pubDate>Fri, 07 Aug 2026 18:16:09 +0000</pubDate>
+      <description>Vidas comunes que, miradas de cerca, revelan lo extraordinario de lo cotidiano.</description>
+      <author>Federico Blanco</author>
+      <category>historias</category>
+    </item>
+    <item>
+      <title>Convivir con las diferencias: uno de los grandes desafíos de nuestro tiempo</title>
+      <link>https://nexodumnoticias.com/sociedad/convivir-con-las-diferencias-uno-de-los-grandes-desafios-de-nuestro-tiempo</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/convivir-con-las-diferencias-uno-de-los-grandes-desafios-de-nuestro-tiempo</guid>
+      <pubDate>Fri, 07 Aug 2026 15:16:09 +0000</pubDate>
+      <description>La convivencia en sociedades diversas exige acuerdos, escucha y una idea compartida de respeto.</description>
+      <author>Valentina Ríos</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Libertad religiosa: qué significa vivir la propia fe en una sociedad diversa</title>
+      <link>https://nexodumnoticias.com/sociedad/libertad-religiosa-que-significa-vivir-la-propia-fe-en-una-sociedad-diversa</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/libertad-religiosa-que-significa-vivir-la-propia-fe-en-una-sociedad-diversa</guid>
+      <pubDate>Thu, 06 Aug 2026 12:16:09 +0000</pubDate>
+      <description>Creyentes y no creyentes reflexionan sobre cómo compartir un espacio común sin renunciar a las convicciones.</description>
+      <author>Martín Aguirre</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Discriminación silenciosa: cuando el prejuicio forma parte de la vida cotidiana</title>
+      <link>https://nexodumnoticias.com/sociedad/discriminacion-silenciosa-cuando-el-prejuicio-forma-parte-de-la-vida-cotidiana</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/discriminacion-silenciosa-cuando-el-prejuicio-forma-parte-de-la-vida-cotidiana</guid>
+      <pubDate>Wed, 05 Aug 2026 09:16:09 +0000</pubDate>
+      <description>No siempre se expresa con violencia: a veces la discriminación se cuela en gestos, chistes y silencios.</description>
+      <author>Lucía Fernández</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Diálogo frente al conflicto: experiencias que buscan reconstruir vínculos</title>
+      <link>https://nexodumnoticias.com/sociedad/dialogo-frente-al-conflicto-experiencias-que-buscan-reconstruir-vinculos</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/dialogo-frente-al-conflicto-experiencias-que-buscan-reconstruir-vinculos</guid>
+      <pubDate>Tue, 04 Aug 2026 06:16:09 +0000</pubDate>
+      <description>Iniciativas que apuestan al encuentro allí donde parecía imposible tender un puente.</description>
+      <author>Diego Sosa</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Integración e inclusión: cómo se construye una sociedad para todos</title>
+      <link>https://nexodumnoticias.com/sociedad/integracion-e-inclusion-como-se-construye-una-sociedad-para-todos</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/integracion-e-inclusion-como-se-construye-una-sociedad-para-todos</guid>
+      <pubDate>Mon, 03 Aug 2026 03:16:09 +0000</pubDate>
+      <description>El desafío de incluir sin borrar las diferencias que hacen única a cada persona.</description>
+      <author>Camila Ortega</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Educación y equidad: la escuela como herramienta contra la desigualdad</title>
+      <link>https://nexodumnoticias.com/sociedad/educacion-y-equidad-la-escuela-como-herramienta-contra-la-desigualdad</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/educacion-y-equidad-la-escuela-como-herramienta-contra-la-desigualdad</guid>
+      <pubDate>Sun, 02 Aug 2026 00:16:09 +0000</pubDate>
+      <description>Especialistas analizan el papel de la educación para reducir brechas sociales.</description>
+      <author>Federico Blanco</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Migración y derechos: los desafíos de recibir y ser recibido</title>
+      <link>https://nexodumnoticias.com/sociedad/migracion-y-derechos-los-desafios-de-recibir-y-ser-recibido</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/migracion-y-derechos-los-desafios-de-recibir-y-ser-recibido</guid>
+      <pubDate>Fri, 31 Jul 2026 21:16:09 +0000</pubDate>
+      <description>Qué significa garantizar derechos en contextos de movilidad humana creciente.</description>
+      <author>Valentina Ríos</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Problemáticas comunitarias: cuando el barrio se organiza para responder</title>
+      <link>https://nexodumnoticias.com/sociedad/problematicas-comunitarias-cuando-el-barrio-se-organiza-para-responder</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/sociedad/problematicas-comunitarias-cuando-el-barrio-se-organiza-para-responder</guid>
+      <pubDate>Thu, 30 Jul 2026 18:16:09 +0000</pubDate>
+      <description>Vecinos que enfrentan juntos desafíos que las respuestas individuales no alcanzan a resolver.</description>
+      <author>Martín Aguirre</author>
+      <category>sociedad</category>
+    </item>
+    <item>
+      <title>Por qué los conflictos religiosos rara vez tienen una sola causa</title>
+      <link>https://nexodumnoticias.com/mundo/por-que-los-conflictos-religiosos-rara-vez-tienen-una-sola-causa</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/por-que-los-conflictos-religiosos-rara-vez-tienen-una-sola-causa</guid>
+      <pubDate>Thu, 30 Jul 2026 15:16:09 +0000</pubDate>
+      <description>Historia, territorio, economía y poder suelen entrelazarse detrás de tensiones que parecen solo religiosas.</description>
+      <author>Lucía Fernández</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Diásporas: comunidades que mantienen su identidad lejos de su territorio de origen</title>
+      <link>https://nexodumnoticias.com/mundo/diasporas-comunidades-que-mantienen-su-identidad-lejos-de-su-territorio-de-orige</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/diasporas-comunidades-que-mantienen-su-identidad-lejos-de-su-territorio-de-orige</guid>
+      <pubDate>Wed, 29 Jul 2026 12:16:09 +0000</pubDate>
+      <description>Cómo se sostienen la lengua, la memoria y las tradiciones a miles de kilómetros de casa.</description>
+      <author>Diego Sosa</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Religión, territorio e identidad: claves para comprender algunos conflictos contemporáneos</title>
+      <link>https://nexodumnoticias.com/mundo/religion-territorio-e-identidad-claves-para-comprender-algunos-conflictos-contem</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/religion-territorio-e-identidad-claves-para-comprender-algunos-conflictos-contem</guid>
+      <pubDate>Tue, 28 Jul 2026 09:16:09 +0000</pubDate>
+      <description>Una guía explicativa para entender tensiones que atraviesan generaciones y fronteras.</description>
+      <author>Camila Ortega</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Qué ocurre con las comunidades civiles cuando comienza una guerra</title>
+      <link>https://nexodumnoticias.com/mundo/que-ocurre-con-las-comunidades-civiles-cuando-comienza-una-guerra</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/que-ocurre-con-las-comunidades-civiles-cuando-comienza-una-guerra</guid>
+      <pubDate>Mon, 27 Jul 2026 06:16:09 +0000</pubDate>
+      <description>Un texto explicativo sobre las consecuencias humanitarias que enfrentan las poblaciones civiles.</description>
+      <author>Federico Blanco</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Migraciones globales: por qué las personas se van y qué buscan al llegar</title>
+      <link>https://nexodumnoticias.com/mundo/migraciones-globales-por-que-las-personas-se-van-y-que-buscan-al-llegar</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/migraciones-globales-por-que-las-personas-se-van-y-que-buscan-al-llegar</guid>
+      <pubDate>Sun, 26 Jul 2026 03:16:09 +0000</pubDate>
+      <description>Las causas estructurales que explican los grandes movimientos de población en el mundo.</description>
+      <author>Valentina Ríos</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Crisis humanitarias: cómo se organiza la ayuda cuando todo colapsa</title>
+      <link>https://nexodumnoticias.com/mundo/crisis-humanitarias-como-se-organiza-la-ayuda-cuando-todo-colapsa</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/crisis-humanitarias-como-se-organiza-la-ayuda-cuando-todo-colapsa</guid>
+      <pubDate>Sat, 25 Jul 2026 00:16:09 +0000</pubDate>
+      <description>Una mirada explicativa al trabajo de organizaciones que asisten a poblaciones afectadas.</description>
+      <author>Martín Aguirre</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Persecución y libertad de creencias: un problema que persiste en el mundo</title>
+      <link>https://nexodumnoticias.com/mundo/persecucion-y-libertad-de-creencias-un-problema-que-persiste-en-el-mundo</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/persecucion-y-libertad-de-creencias-un-problema-que-persiste-en-el-mundo</guid>
+      <pubDate>Thu, 23 Jul 2026 21:16:09 +0000</pubDate>
+      <description>Contexto histórico sobre las tensiones en torno a la libertad religiosa a escala global.</description>
+      <author>Lucía Fernández</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Relaciones entre comunidades: experiencias internacionales de convivencia</title>
+      <link>https://nexodumnoticias.com/mundo/relaciones-entre-comunidades-experiencias-internacionales-de-convivencia</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/mundo/relaciones-entre-comunidades-experiencias-internacionales-de-convivencia</guid>
+      <pubDate>Wed, 22 Jul 2026 18:16:09 +0000</pubDate>
+      <description>Casos que muestran que la coexistencia entre culturas distintas es posible y necesaria.</description>
+      <author>Diego Sosa</author>
+      <category>mundo</category>
+    </item>
+    <item>
+      <title>Informe especial: las rutas invisibles de la migración regional</title>
+      <link>https://nexodumnoticias.com/especiales/informe-especial-las-rutas-invisibles-de-la-migracion-regional</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/informe-especial-las-rutas-invisibles-de-la-migracion-regional</guid>
+      <pubDate>Wed, 22 Jul 2026 15:16:09 +0000</pubDate>
+      <description>Una investigación de profundidad sobre los caminos, riesgos y esperanzas de quienes migran.</description>
+      <author>Camila Ortega</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Cronología: décadas de convivencia entre colectividades</title>
+      <link>https://nexodumnoticias.com/especiales/cronologia-decadas-de-convivencia-entre-colectividades</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/cronologia-decadas-de-convivencia-entre-colectividades</guid>
+      <pubDate>Tue, 21 Jul 2026 12:16:09 +0000</pubDate>
+      <description>Una línea de tiempo que reconstruye cómo se fue tejiendo la diversidad cultural.</description>
+      <author>Federico Blanco</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Documental: voces de una generación entre dos mundos</title>
+      <link>https://nexodumnoticias.com/especiales/documental-voces-de-una-generacion-entre-dos-mundos</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/documental-voces-de-una-generacion-entre-dos-mundos</guid>
+      <pubDate>Mon, 20 Jul 2026 09:16:09 +0000</pubDate>
+      <description>Un trabajo audiovisual sobre jóvenes que crecen entre la cultura heredada y la del lugar donde viven.</description>
+      <author>Valentina Ríos</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Análisis: cómo se financia y sostiene el trabajo comunitario</title>
+      <link>https://nexodumnoticias.com/especiales/analisis-como-se-financia-y-sostiene-el-trabajo-comunitario</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/analisis-como-se-financia-y-sostiene-el-trabajo-comunitario</guid>
+      <pubDate>Sun, 19 Jul 2026 06:16:09 +0000</pubDate>
+      <description>Un recorrido por los recursos, límites y desafíos de las organizaciones sociales.</description>
+      <author>Martín Aguirre</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Cobertura especial: la memoria como derecho colectivo</title>
+      <link>https://nexodumnoticias.com/especiales/cobertura-especial-la-memoria-como-derecho-colectivo</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/cobertura-especial-la-memoria-como-derecho-colectivo</guid>
+      <pubDate>Sat, 18 Jul 2026 03:16:09 +0000</pubDate>
+      <description>Un especial multimedia sobre iniciativas que preservan la memoria de comunidades enteras.</description>
+      <author>Lucía Fernández</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Entrevista extensa: una vida dedicada al diálogo entre culturas</title>
+      <link>https://nexodumnoticias.com/especiales/entrevista-extensa-una-vida-dedicada-al-dialogo-entre-culturas</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/entrevista-extensa-una-vida-dedicada-al-dialogo-entre-culturas</guid>
+      <pubDate>Fri, 17 Jul 2026 00:16:09 +0000</pubDate>
+      <description>Conversación en profundidad con un referente del trabajo intercultural.</description>
+      <author>Diego Sosa</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Informe: educación intercultural, avances y deudas pendientes</title>
+      <link>https://nexodumnoticias.com/especiales/informe-educacion-intercultural-avances-y-deudas-pendientes</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/informe-educacion-intercultural-avances-y-deudas-pendientes</guid>
+      <pubDate>Wed, 15 Jul 2026 21:16:09 +0000</pubDate>
+      <description>Datos y testimonios sobre cómo la escuela aborda la diversidad.</description>
+      <author>Camila Ortega</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Especial: el largo camino hacia la inclusión efectiva</title>
+      <link>https://nexodumnoticias.com/especiales/especial-el-largo-camino-hacia-la-inclusion-efectiva</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/especiales/especial-el-largo-camino-hacia-la-inclusion-efectiva</guid>
+      <pubDate>Tue, 14 Jul 2026 18:16:09 +0000</pubDate>
+      <description>Un trabajo periodístico sobre las barreras que aún enfrentan muchas comunidades.</description>
+      <author>Federico Blanco</author>
+      <category>especiales</category>
+    </item>
+    <item>
+      <title>Video: recorrido por una feria de colectividades</title>
+      <link>https://nexodumnoticias.com/multimedia/video-recorrido-por-una-feria-de-colectividades</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/multimedia/video-recorrido-por-una-feria-de-colectividades</guid>
+      <pubDate>Tue, 14 Jul 2026 15:16:09 +0000</pubDate>
+      <description>Imágenes de un encuentro que reúne gastronomía, música y tradiciones de distintas comunidades.</description>
+      <author>Valentina Ríos</author>
+      <category>multimedia</category>
+    </item>
+    <item>
+      <title>Entrevista audiovisual: la palabra de una referente comunitaria</title>
+      <link>https://nexodumnoticias.com/multimedia/entrevista-audiovisual-la-palabra-de-una-referente-comunitaria</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/multimedia/entrevista-audiovisual-la-palabra-de-una-referente-comunitaria</guid>
+      <pubDate>Mon, 13 Jul 2026 12:16:09 +0000</pubDate>
+      <description>Una conversación filmada sobre el trabajo diario de construir comunidad.</description>
+      <author>Martín Aguirre</author>
+      <category>multimedia</category>
+    </item>
+  </channel>
+</rss>

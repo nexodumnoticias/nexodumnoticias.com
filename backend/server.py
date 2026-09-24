@@ -7,10 +7,13 @@ load_dotenv(ROOT_DIR / '.env')
 
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Depends, Response, Query, UploadFile, File, Header
 from fastapi.responses import PlainTextResponse
+from xml.sax.saxutils import escape as xml_escape
+from email.utils import format_datetime
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import logging
 import requests
+import asyncio
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional, Any
 import uuid
@@ -443,12 +446,16 @@ async def admin_archive(article_id: str, user: dict = Depends(require_permission
 
 @api_router.post("/admin/articles/{article_id}/publish")
 async def admin_publish(article_id: str, user: dict = Depends(require_permission("publish"))):
-    return await _transition(article_id, "published", user, set_editor=True)
+    res = await _transition(article_id, "published", user, set_editor=True)
+    await regenerate_rss_file()
+    return res
 
 
 @api_router.post("/admin/articles/{article_id}/unpublish")
 async def admin_unpublish(article_id: str, user: dict = Depends(require_permission("unpublish"))):
-    return await _transition(article_id, "draft", user)
+    res = await _transition(article_id, "draft", user)
+    await regenerate_rss_file()
+    return res
 
 
 @api_router.delete("/admin/articles/{article_id}")
@@ -574,6 +581,12 @@ async def delete_user(user_id: str, user: dict = Depends(require_permission("man
     return {"ok": True}
 
 
+@api_router.get("/rss.xml")
+async def rss_feed_api():
+    xml = await _rss_xml()
+    return Response(content=xml, media_type="application/rss+xml", headers={"Cache-Control": "public, max-age=300"})
+
+
 app.include_router(api_router)
 
 app.add_middleware(
@@ -586,6 +599,62 @@ app.add_middleware(
 
 
 # ---------------- Startup: indexes + seed ----------------
+SITE_BASE = "https://nexodumnoticias.com"
+RSS_PUBLIC_FILE = "/app/frontend/public/rss.xml"
+
+
+async def regenerate_rss_file():
+    try:
+        xml = await _rss_xml()
+        with open(RSS_PUBLIC_FILE, "w", encoding="utf-8") as f:
+            f.write(xml)
+    except Exception as e:
+        logger.error("RSS regenerate failed: %s", e)
+
+
+async def _rss_xml() -> str:
+    base = SITE_BASE
+    items = await db.articles.find({"status": "published"}, {"_id": 0}).sort("date", -1).limit(50).to_list(50)
+    items.sort(key=lambda a: (a.get("published_at") or a.get("date") or ""), reverse=True)
+
+    def dt(iso):
+        try:
+            return format_datetime(datetime.fromisoformat(iso.replace("Z", "+00:00")))
+        except Exception:
+            return ""
+
+    body = [f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>NEXODUM Noticias</title>
+    <link>https://nexodumnoticias.com</link>
+    <atom:link href="{base}/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Historias que nos conectan. Medio de comunicación independiente.</description>
+    <language>es-AR</language>
+    <lastBuildDate>{dt(datetime.now(timezone.utc).isoformat())}</lastBuildDate>"""]
+    for a in items:
+        link = f"{base}/{a.get('category','')}/{a.get('slug','')}"
+        author = a.get("author") or "Redacción NEXODUM"
+        desc = a.get("excerpt") or a.get("subtitle") or ""
+        body.append(f"""    <item>
+      <title>{xml_escape(a.get('title',''))}</title>
+      <link>{xml_escape(link)}</link>
+      <guid isPermaLink="true">{xml_escape(link)}</guid>
+      <pubDate>{dt(a.get('published_at') or a.get('date',''))}</pubDate>
+      <description>{xml_escape(desc)}</description>
+      <author>{xml_escape(author)}</author>
+      <category>{xml_escape(a.get('category',''))}</category>
+    </item>""")
+    body.append("  </channel>\n</rss>")
+    return "\n".join(body)
+
+
+@app.get("/rss.xml")
+async def rss_feed_root():
+    xml = await _rss_xml()
+    return Response(content=xml, media_type="application/rss+xml", headers={"Cache-Control": "public, max-age=300"})
+
+
 @app.on_event("startup")
 async def startup():
     try:
@@ -623,6 +692,15 @@ async def startup():
             await db.settings.update_one({"key": "admin_reset_marker"},
                                          {"$set": {"key": "admin_reset_marker", "value": reset_pw}}, upsert=True)
             logger.info("Admin password reset applied via ADMIN_RESET_PASSWORD")
+
+    # Keep the public static RSS fresh (served at domain root by the frontend)
+    await regenerate_rss_file()
+
+    async def rss_loop():
+        while True:
+            await asyncio.sleep(600)
+            await regenerate_rss_file()
+    asyncio.create_task(rss_loop())
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})
