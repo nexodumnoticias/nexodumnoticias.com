@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import api, { formatApiErrorDetail } from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 
 export default function TvSettings() {
   const [f, setF] = useState(null);
@@ -28,6 +29,12 @@ export default function TvSettings() {
         {revealed && <p className="mt-1 font-mono text-xs bg-gray-50 p-2 rounded break-all" data-testid="tv-settings-revealed">{revealed}</p>}
       </div>
       <div><Label>Canal de YouTube</Label><Input className="mt-1.5" value={f.youtube_channel_url} onChange={(e) => set("youtube_channel_url", e.target.value)} placeholder="https://www.youtube.com/@nexodum" data-testid="tv-settings-youtube" /></div>
+      <div><Label>ID del canal de YouTube (empieza con UC…)</Label><Input className="mt-1.5" value={f.youtube_channel_id || ""} onChange={(e) => set("youtube_channel_id", e.target.value.trim())} placeholder="UCxxxxxxxxxxxxxxxxxxxxxx" data-testid="tv-settings-channel-id" />
+        <p className="text-xs text-gray-500 mt-1">Con la señal 24/7 activa, /en-vivo muestra la transmisión continua del canal; si el servidor deja de reportar, vuelve solo al reproductor de respaldo.</p></div>
+      <label className="flex items-center justify-between gap-4 border rounded-md p-3">
+        <span><span className="text-sm font-medium">Señal 24/7 por servidor de emisión</span><span className="block text-xs text-gray-500">Activar recién cuando el servidor esté instalado y transmitiendo.</span></span>
+        <Switch checked={!!f.playout_enabled} onCheckedChange={(v) => set("playout_enabled", v)} data-testid="tv-settings-playout-enabled" />
+      </label>
       <div><Label>URL HLS por defecto (para un CDN/servidor propio en el futuro)</Label><Input className="mt-1.5" value={f.default_hls_url} onChange={(e) => set("default_hls_url", e.target.value)} placeholder="https://…/live.m3u8" data-testid="tv-settings-hls" /></div>
       <div><Label>Idiomas de emisión (separados por coma)</Label><Input className="mt-1.5" value={(f.languages || []).join(", ")} onChange={(e) => set("languages", e.target.value.split(",").map((s) => s.trim()).filter(Boolean))} data-testid="tv-settings-languages" /></div>
       <button onClick={save} className="bg-nx-orange text-white px-5 py-2.5 rounded-md text-sm font-semibold" data-testid="tv-settings-save">Guardar configuración</button>

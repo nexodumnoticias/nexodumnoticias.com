@@ -10,6 +10,7 @@ import TvApprovals from "@/components/admin/tv/TvApprovals";
 import TvSettings from "@/components/admin/tv/TvSettings";
 import TvAudit from "@/components/admin/tv/TvAudit";
 import TvInfra from "@/components/admin/tv/TvInfra";
+import TvPlayout from "@/components/admin/tv/TvPlayout";
 
 const TABS = [
   ["control", "Control de emisión", TvControl, "tv_view"],
@@ -19,6 +20,7 @@ const TABS = [
   ["aprobaciones", "Aprobaciones", TvApprovals, "tv_manage"],
   ["configuracion", "Configuración técnica", TvSettings, "tv_admin"],
   ["registro", "Registro", TvAudit, "tv_manage"],
+  ["emision", "Emisión 24/7", TvPlayout, "tv_manage"],
   ["infraestructura", "Infraestructura 24/7", TvInfra, "tv_view"],
 ];
 

@@ -1,0 +1,27 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.15.3
+    restart: unless-stopped
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "1935:1935"      # RTMP para OBS
+      - "8890:8890/udp"  # SRT para OBS (recomendado en redes inestables)
+      - "8888:8888"      # HLS de monitoreo / respaldo (opcional)
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+  engine:
+    build: .
+    restart: unless-stopped
+    depends_on: [mediamtx]
+    env_file: .env
+    environment:
+      - MEDIAMTX_API=http://mediamtx:9997
+      - LIVE_INPUT_URL=rtmp://mediamtx:1935/live/studio
+      - PROGRAM_URL=rtmp://mediamtx:1935/program
+    volumes:
+      - cache:/var/lib/nexodum/cache
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+volumes:
+  cache:

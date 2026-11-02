@@ -72,7 +72,7 @@ export function YouTubeFrame({ src, title, onFail, testid = "tv-player-youtube" 
 export default function TvPlayer({ data, onFailChange }) {
   const [failed, setFailed] = useState(false);
   const src = currentSource(data);
-  const key = data ? `${data.state}|${src?.id || src?.url || ""}|${data.slot?.starts_at || ""}|${data.state === "recorded" ? data.ends_at : ""}` : "none";
+  const key = !data ? "none" : data.channel ? `channel|${src?.url}` : `${data.state}|${src?.id || src?.url || ""}|${data.slot?.starts_at || ""}|${data.state === "recorded" ? data.ends_at : ""}`;
   useEffect(() => { setFailed(false); }, [key]);
   useEffect(() => { if (onFailChange) onFailChange(failed); }, [failed, onFailChange]);
 

@@ -80,8 +80,8 @@ export default function TvSlots() {
           <div><Label>Video a emitir</Label><Pick value={form.video_id} onChange={(v) => set("video_id", v)} options={videos.map((v) => [v.id, `${v.title}${v.status !== "approved" ? " (sin aprobar)" : ""}`])} placeholder="Elegí un video" testid="tv-slot-video" /></div>
         ) : (<>
           <div className="grid grid-cols-3 gap-3">
-            <div><Label>Señal</Label><Pick value={form.live_source_type} onChange={(v) => set("live_source_type", v || "youtube")} options={[["youtube", "YouTube Live"], ["hls", "HLS (.m3u8)"]]} testid="tv-slot-live-source" /></div>
-            <div className="col-span-2"><Label>URL de la señal</Label><Input className="mt-1.5" value={form.live_url} onChange={(e) => set("live_url", e.target.value)} placeholder="https://www.youtube.com/live/…" data-testid="tv-slot-live-url" /></div>
+            <div><Label>Señal</Label><Pick value={form.live_source_type} onChange={(v) => set("live_source_type", v || "youtube")} options={[["youtube", "YouTube Live"], ["hls", "HLS (.m3u8)"], ["playout", "OBS → Servidor 24/7"]]} testid="tv-slot-live-source" /></div>
+            {form.live_source_type !== "playout" && <div className="col-span-2"><Label>URL de la señal</Label><Input className="mt-1.5" value={form.live_url} onChange={(e) => set("live_url", e.target.value)} placeholder="https://www.youtube.com/live/…" data-testid="tv-slot-live-url" /></div>}
           </div>
           <div><Label>Fuente original (si es retransmisión autorizada)</Label><Input className="mt-1.5" value={form.origin} onChange={(e) => set("origin", e.target.value)} data-testid="tv-slot-origin" /></div>
         </>)}

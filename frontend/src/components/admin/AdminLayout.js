@@ -9,7 +9,7 @@ const NAV = [
   { label: "Nuevo artículo", path: "/redaccion-nexodum/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
   { label: "NEXODUM TV", path: "/redaccion-nexodum/tv", icon: Tv, testid: "admin-nav-tv", perm: "tv_view" },
   { label: "Redacción", path: "/redaccion-nexodum/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
-  { label: "Mensajes", path: "/redaccion-nexodum/mensajes", icon: Mail, testid: "admin-nav-mensajes" },
+  { label: "Mensajes", path: "/redaccion-nexodum/mensajes", icon: Mail, testid: "admin-nav-mensajes", perm: "read_contacts" },
 ];
 
 export default function AdminLayout({ children, title }) {

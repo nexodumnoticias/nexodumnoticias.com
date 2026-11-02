@@ -16,6 +16,7 @@ import requests
 import asyncio
 from pydantic import BaseModel, Field, EmailStr, ConfigDict
 from typing import List, Optional, Any
+import re
 import uuid
 import jwt
 import bcrypt
@@ -76,9 +77,9 @@ def get_object(path: str):
 
 # Role -> permissions architecture
 ROLE_PERMISSIONS = {
-    "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections",
+    "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections", "read_contacts",
               "tv_admin", "tv_manage", "tv_prepare", "tv_view"},
-    "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload",
+    "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload", "read_contacts",
                "tv_manage", "tv_prepare", "tv_view"},
     "producer": {"create", "submit", "upload", "tv_prepare", "tv_view"},
     "journalist": {"create", "edit", "submit", "upload", "tv_view"},
@@ -122,11 +123,11 @@ def public_user(u: dict) -> dict:
 
 
 async def get_current_user(request: Request) -> dict:
-    token = request.cookies.get("access_token")
-    if not token:
-        auth = request.headers.get("Authorization", "")
-        if auth.startswith("Bearer "):
-            token = auth[7:]
+    auth = request.headers.get("Authorization", "")
+    token = auth[7:] if auth.startswith("Bearer ") else None
+    # Anti-CSRF: la cookie solo se acepta en lecturas; las acciones exigen el header Bearer
+    if not token and request.method in ("GET", "HEAD"):
+        token = request.cookies.get("access_token")
     if not token:
         raise HTTPException(status_code=401, detail="No autenticado")
     try:
@@ -223,16 +224,28 @@ def article_out(a: dict) -> dict:
 
 
 # ---------------- Auth routes ----------------
+LOGIN_MAX_FAILS = 8
+LOGIN_WINDOW_MIN = 15
+
+
 @api_router.post("/auth/login")
-async def login(payload: LoginRequest, response: Response):
+async def login(payload: LoginRequest, request: Request, response: Response):
     email = payload.email.lower().strip()
+    ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
+    key = f"{email}|{ip}"
+    since = (datetime.now(timezone.utc) - timedelta(minutes=LOGIN_WINDOW_MIN)).isoformat()
+    if await db.login_attempts.count_documents({"key": key, "at": {"$gte": since}}) >= LOGIN_MAX_FAILS:
+        raise HTTPException(status_code=429, detail=f"Demasiados intentos fallidos. Esperá {LOGIN_WINDOW_MIN} minutos e intentá de nuevo.")
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(payload.password, user.get("password_hash", "")):
+        await db.login_attempts.insert_one({"key": key, "at": datetime.now(timezone.utc).isoformat(), "created": datetime.now(timezone.utc)})
+        logger.warning("Login fallido para %s desde %s", email, ip)
         raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
+    await db.login_attempts.delete_many({"key": key})
     if user.get("active") is False:
         raise HTTPException(status_code=401, detail="Tu usuario está inactivo. Contactá al administrador.")
     token = create_access_token(user["id"], user["email"], user["role"])
-    response.set_cookie("access_token", token, httponly=True, secure=True, samesite="none", max_age=43200, path="/")
+    response.set_cookie("access_token", token, httponly=True, secure=True, samesite="strict", max_age=43200, path="/")
     return {"token": token, "user": public_user(user)}
 
 
@@ -290,9 +303,10 @@ async def list_articles(category: Optional[str] = None, type: Optional[str] = No
     if featured is not None:
         query["featured"] = featured
     if q:
-        query["$or"] = [{"title": {"$regex": q, "$options": "i"}},
-                        {"subtitle": {"$regex": q, "$options": "i"}},
-                        {"tags": {"$regex": q, "$options": "i"}}]
+        qs = re.escape(q[:100])
+        query["$or"] = [{"title": {"$regex": qs, "$options": "i"}},
+                        {"subtitle": {"$regex": qs, "$options": "i"}},
+                        {"tags": {"$regex": qs, "$options": "i"}}]
     total = await db.articles.count_documents(query)
     items = await db.articles.find(query, {"_id": 0}).sort("date", -1).skip(skip).limit(limit).to_list(limit)
     return {"total": total, "items": items}
@@ -333,6 +347,8 @@ async def get_authors():
 async def admin_list(user: dict = Depends(get_current_user),
                      status: Optional[str] = None, category: Optional[str] = None):
     query: dict = {}
+    if "review" not in ROLE_PERMISSIONS.get(user.get("role", ""), set()):
+        query["author_id"] = user["id"]
     if status:
         query["status"] = status
     if category:
@@ -346,6 +362,8 @@ async def admin_get(article_id: str, user: dict = Depends(get_current_user)):
     a = await db.articles.find_one({"id": article_id}, {"_id": 0})
     if not a:
         raise HTTPException(status_code=404, detail="Nota no encontrada")
+    if "review" not in ROLE_PERMISSIONS.get(user.get("role", ""), set()) and a.get("author_id") != user["id"]:
+        raise HTTPException(status_code=403, detail="No tenés permisos para ver esta nota")
     return a
 
 
@@ -472,7 +490,7 @@ async def admin_delete(article_id: str, user: dict = Depends(require_permission(
 
 
 @api_router.get("/admin/contacts")
-async def admin_contacts(user: dict = Depends(get_current_user)):
+async def admin_contacts(user: dict = Depends(require_permission("read_contacts"))):
     items = await db.contacts.find({}, {"_id": 0}).sort("created_at", -1).to_list(1000)
     return {"items": items}
 
@@ -483,7 +501,7 @@ async def admin_stats(user: dict = Depends(get_current_user)):
     published = await db.articles.count_documents({"status": "published"})
     drafts = await db.articles.count_documents({"status": "draft"})
     in_review = await db.articles.count_documents({"status": "in_review"})
-    contacts = await db.contacts.count_documents({})
+    contacts = await db.contacts.count_documents({}) if "read_contacts" in ROLE_PERMISSIONS.get(user.get("role", ""), set()) else 0
     return {"total": total, "published": published, "drafts": drafts, "in_review": in_review, "contacts": contacts}
 
 
@@ -595,10 +613,11 @@ async def rss_feed_api():
 app.include_router(api_router)
 app.include_router(build_tv_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger))
 
+_cors_origins = [o.strip() for o in os.environ['CORS_ORIGINS'].split(',') if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_credentials="*" not in _cors_origins,
+    allow_origins=_cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -669,6 +688,8 @@ async def startup():
     except Exception as e:
         logger.error("Storage init failed: %s", e)
     await db.users.create_index("email", unique=True)
+    await db.login_attempts.create_index("key")
+    await db.login_attempts.create_index("created", expireAfterSeconds=3600)
     await db.users.create_index("id", unique=True)
     await db.articles.create_index("slug", unique=True)
     await db.articles.create_index("id", unique=True)
@@ -712,6 +733,7 @@ async def startup():
     await db.tv_videos.create_index("id", unique=True)
     await db.tv_programs.create_index("id", unique=True)
     await db.tv_upload_chunks.create_index([("upload_id", 1), ("index", 1)])
+    await db.tv_playout_log.create_index("created", expireAfterSeconds=30 * 86400)
     await seed_tv(db)
 
     # Seed demo articles (only if empty)

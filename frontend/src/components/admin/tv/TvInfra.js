@@ -1,10 +1,10 @@
 import React from "react";
 
 const STEPS = [
-  ["Qué funciona hoy (sin costo)", "Grilla y continuidad calculadas por el reloj del servidor: todos los espectadores ven el mismo contenido en el mismo segundo. Las transmisiones en directo se hacen desde OBS hacia YouTube Live y se muestran embebidas en /en-vivo. Esto es una programación sincronizada, no una señal continua: cada navegador reproduce el video en la posición correspondiente."],
-  ["Señal continua real 24/7 (opción gratuita)", "Un equipo propio encendido permanentemente (PC o mini-PC en la redacción) con OBS o FFmpeg emitiendo la playlist a YouTube Live las 24 h. Requiere conexión estable (≥ 6 Mbps de subida para 1080p) y un corte de energía/conexión interrumpe la señal."],
-  ["Señal continua profesional (requiere aprobación de gasto)", "Servidor en la nube (VPS) con software de playout (p. ej. ffplayout u OBS headless) que emite 24/7 a YouTube Live y/o genera HLS propio; opcionalmente un CDN de video (Cloudflare Stream, Mux, AWS IVS) para no depender de YouTube. Costos estimados variables según audiencia; no se contrató nada."],
-  ["Preparado para crecer", "Campo HLS ya disponible para conectar un CDN propio, subtítulos .vtt por video, idiomas de emisión, fuente original de retransmisiones y registro de auditoría. La API pública (/api/tv/now, /api/tv/schedule, /api/tv/videos) servirá para apps móviles y TV conectada."],
+  ["Respaldo web (activo hoy, sin costo)", "Grilla y continuidad calculadas por el reloj del servidor: todos los espectadores ven lo mismo en el mismo segundo. Es una programación sincronizada en cada navegador, no una señal continua. Sigue funcionando como respaldo automático si el servidor de emisión se detiene."],
+  ["Servidor de emisión 24/7 (preparado, falta contratar)", "Un VPS con el motor NEXODUM TV (carpeta /playout: FFmpeg + MediaMTX en Docker) lee esta grilla, emite los videos propios y la placa institucional a YouTube Live por RTMPS las 24 h, aunque la computadora de la redacción esté apagada. Reconexión automática, salto al siguiente video ante fallas, caché local y modo autónomo si el panel no responde."],
+  ["Directos desde OBS", "OBS transmite al servidor (rtmp://SERVIDOR:1935/live/studio con usuario y clave). Solo cuando el Administrador autoriza «OBS → Servidor 24/7» la señal sale al aire; al cortarse OBS vuelve sola la programación. Una única transmisión continua en YouTube."],
+  ["Costos y requisitos", "720p30 a 3 Mbps ≈ 1 TB/mes de subida. Un VPS de 2 vCPU / 4 GB alcanza (ver informe de implementación con precios). YouTube Live: gratis, requiere canal verificado con transmisiones en vivo habilitadas."],
 ];
 
 export default function TvInfra() {

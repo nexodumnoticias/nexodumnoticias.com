@@ -1,0 +1,44 @@
+# MediaMTX — ingesta de OBS y copia de monitoreo del programa (NEXODUM TV)
+logLevel: info
+
+api: yes
+apiAddress: :9997
+
+rtmp: yes
+rtmpAddress: :1935
+srt: yes
+srtAddress: :8890
+hls: yes
+hlsAddress: :8888
+rtsp: no
+webrtc: no
+
+authMethod: internal
+authInternalUsers:
+  # Servicios internos del propio servidor (motor de emisión): leer, API y publicar el monitor
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1', '172.16.0.0/12']
+    permissions:
+      - action: read
+      - action: api
+      - action: publish
+        path: program
+  # Estudio / OBS: solo puede publicar en live/studio (usuario y clave en .env)
+  - user: obs
+    pass: sha256:__OBS_PASSWORD_SHA256__
+    ips: []
+    permissions:
+      - action: publish
+        path: live/studio
+  # Señal de monitoreo pública (respaldo HLS opcional): solo lectura del programa
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: read
+        path: program
+
+paths:
+  live/studio:
+  program:

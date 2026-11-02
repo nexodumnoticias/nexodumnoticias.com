@@ -3,6 +3,9 @@ import os
 import re
 import uuid
 import asyncio
+import hashlib
+import hmac
+import secrets
 import requests
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
@@ -87,6 +90,8 @@ class SettingsIn(BaseModel):
     stream_key: Optional[str] = None
     youtube_channel_url: str = ""
     default_hls_url: str = ""
+    youtube_channel_id: str = ""
+    playout_enabled: bool = False
     languages: List[str] = Field(default_factory=lambda: ["es"])
     subtitles_enabled: bool = False
 
@@ -177,7 +182,7 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         s = await db.tv_settings.find_one({"key": "channel"}, {"_id": 0})
         if not s:
             s = {"key": "channel", "live": {"active": False}, "breaking": {"active": False},
-                 "rtmp_server": "rtmp://a.rtmp.youtube.com/live2", "stream_key": "", "youtube_channel_url": "",
+                 "rtmp_server": "rtmps://a.rtmps.youtube.com:443/live2", "stream_key": "", "youtube_channel_url": "",
                  "default_hls_url": "", "languages": ["es"], "subtitles_enabled": False}
             await db.tv_settings.insert_one(dict(s))
         return s
@@ -212,6 +217,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
                 raise HTTPException(status_code=400, detail="Tipo de bloque inválido")
             if not 0 <= int(data["weekday"]) <= 6:
                 raise HTTPException(status_code=400, detail="Día inválido")
+            if data["kind"] == "live" and data["live_source_type"] not in ("youtube", "hls", "playout"):
+                raise HTTPException(status_code=400, detail="Fuente de directo inválida")
             if data["kind"] == "vod" and not data["video_id"]:
                 raise HTTPException(status_code=400, detail="Elegí el video a emitir en este bloque")
             if data["duration_min"] < 1 or data["duration_min"] > 24 * 60:
@@ -324,9 +331,9 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
     # -------- live signal + breaking (admin only) --------
     async def set_signal(field, active, payload: Optional[SignalIn], user):
         if active:
-            if payload.source_type not in ("youtube", "hls"):
-                raise HTTPException(status_code=400, detail="Fuente inválida (YouTube Live o HLS)")
-            if not payload.url.strip():
+            if payload.source_type not in ("youtube", "hls", "playout"):
+                raise HTTPException(status_code=400, detail="Fuente inválida (YouTube Live, HLS o servidor de emisión)")
+            if payload.source_type != "playout" and not payload.url.strip():
                 raise HTTPException(status_code=400, detail="Indicá la URL de la señal")
             value = {**payload.model_dump(), "active": True, "started_at": iso(now_utc()), "by": user.get("name", "")}
         else:
@@ -361,7 +368,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
     @router.get("/admin/tv/settings")
     async def read_settings(user: dict = Depends(need("tv_admin"))):
         s = await get_settings()
-        return {**s, "stream_key": mask(s.get("stream_key", "")), "has_stream_key": bool(s.get("stream_key"))}
+        out = {k: v for k, v in s.items() if k != "playout_token_hash"}
+        return {**out, "stream_key": mask(s.get("stream_key", "")), "has_stream_key": bool(s.get("stream_key"))}
 
     @router.post("/admin/tv/settings/reveal-key")
     async def reveal_key(user: dict = Depends(need("tv_admin"))):
@@ -380,6 +388,26 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         return await read_settings(user)
 
     # -------- public: channel state --------
+    async def playout_online(s=None):
+        """Último latido del servidor de emisión si está activo y reportó hace menos de 60 s."""
+        s = s or await get_settings()
+        if not s.get("playout_enabled"):
+            return None
+        hb = await db.tv_playout.find_one({"key": "heartbeat"}, {"_id": 0})
+        if not hb or not hb.get("output_ok"):
+            return None
+        if (now_utc() - datetime.fromisoformat(hb["at"])).total_seconds() > 60:
+            return None
+        return hb
+
+    async def playout_auth(request: Request):
+        token = request.headers.get("X-Playout-Token", "")
+        s = await get_settings()
+        expected = s.get("playout_token_hash", "")
+        if not token or not expected or not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), expected):
+            raise HTTPException(status_code=401, detail="Token de emisión inválido")
+        return s
+
     async def approved_map(coll):
         items = await db[coll].find({"status": "approved"}, {"_id": 0}).to_list(5000)
         return {i["id"]: i for i in items}
@@ -392,11 +420,15 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
     def signal_public(sig):
         return {k: sig.get(k) for k in ("source_type", "url", "title", "message", "origin", "started_at")}
 
-    async def compute_now():
+    async def compute_now(playout: bool = False, exclude=()):
+        """Estado del canal. playout=True: vista del servidor de emisión (solo archivos propios)."""
         now = now_utc().astimezone(TZ)
         s = await get_settings()
         programs = await approved_map("tv_programs")
         videos = await approved_map("tv_videos")
+        if playout:
+            videos = {k: v for k, v in videos.items() if v.get("source_type") == "file" and k not in exclude}
+        online = await playout_online(s)
         slots = list((await approved_map("tv_slots")).values())
 
         def slot_view(slot, st, en):
@@ -418,16 +450,38 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         base = {"server_now": iso(now), "timezone": "America/Argentina/Buenos_Aires", "next": nxt, "upcoming": upcoming,
                 "live_active": bool(s.get("live", {}).get("active"))}
 
-        if s.get("breaking", {}).get("active"):
-            return {**base, "state": "breaking", "label": "ÚLTIMO MOMENTO · EN DIRECTO", "signal": signal_public(s["breaking"]),
+        if not playout and online and s.get("youtube_channel_id"):
+            hb = online
+            mode = hb.get("mode", "recorded")
+            labels = {"live": "EN DIRECTO", "breaking": "ÚLTIMO MOMENTO · EN DIRECTO", "recorded": "PROGRAMACIÓN GRABADA", "slate": "NEXODUM TV"}
+            sig = {"source_type": "youtube", "url": f"https://www.youtube.com/embed/live_stream?channel={s['youtube_channel_id']}",
+                   "title": hb.get("title") or "NEXODUM TV", "origin": hb.get("origin", ""), "started_at": hb.get("since"),
+                   "message": s.get("breaking", {}).get("message", "") if mode == "breaking" else ""}
+            state = mode if mode in ("live", "breaking") else ("recorded" if mode == "recorded" else "off_air")
+            return {**base, "state": state, "label": labels.get(mode, "NEXODUM TV"), "signal": sig, "channel": True,
                     "ends_at": None, "offset_sec": 0}
-        if s.get("live", {}).get("active"):
-            return {**base, "state": "live", "label": "EN DIRECTO", "signal": signal_public(s["live"]), "ends_at": None, "offset_sec": 0}
+
+        def usable(sig):
+            if not sig.get("active"):
+                return False
+            if sig.get("source_type") == "playout":
+                return playout
+            return not playout or sig.get("source_type") == "hls"
+
+        for field, state, label in (("breaking", "breaking", "ÚLTIMO MOMENTO · EN DIRECTO"), ("live", "live", "EN DIRECTO")):
+            sig = s.get(field, {})
+            if usable(sig):
+                return {**base, "state": state, "label": label, "signal": signal_public(sig), "ends_at": None, "offset_sec": 0}
         if current:
             st, en, sl = current
             view = slot_view(sl, st, en)
             if sl["kind"] == "live":
-                if sl.get("live_url"):
+                src_type = sl.get("live_source_type", "youtube")
+                if src_type == "playout" and playout:
+                    sig = {"source_type": "playout", "url": "", "title": view["title"], "origin": sl.get("origin", ""), "started_at": iso(st)}
+                    return {**base, "state": "live", "label": "EN DIRECTO", "signal": sig, "slot": view,
+                            "ends_at": iso(en), "offset_sec": 0}
+                if src_type != "playout" and sl.get("live_url") and (not playout or src_type == "hls"):
                     sig = {"source_type": sl.get("live_source_type", "youtube"), "url": sl["live_url"],
                            "title": view["title"], "origin": sl.get("origin", ""), "started_at": iso(st)}
                     return {**base, "state": "live", "label": "EN DIRECTO", "signal": sig, "slot": view,
@@ -461,6 +515,59 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
     @router.get("/tv/now")
     async def tv_now():
         return await compute_now()
+
+    # -------- servidor de emisión 24/7 (playout) --------
+    @router.get("/tv/playout/plan")
+    async def playout_plan(exclude: str = "", s: dict = Depends(playout_auth)):
+        excl = {x for x in exclude.split(",") if x}
+        now_state = await compute_now(playout=True, exclude=excl)
+        videos = await db.tv_videos.find({"status": "approved", "source_type": "file"}, {"_id": 0}).to_list(2000)
+        continuity = sorted([v for v in videos if v.get("in_continuity") and v.get("duration_sec", 0) > 0],
+                            key=lambda v: (v.get("continuity_order", 0), v.get("created_at", "")))
+        slots = await db.tv_slots.find({"status": "approved", "kind": "vod"}, {"_id": 0}).to_list(2000)
+        now = now_utc().astimezone(TZ)
+        soon = {sl["video_id"] for sl in slots if any(True for _ in slot_occurrences(sl, now, now + timedelta(hours=12)))}
+        by_id = {v["id"]: v for v in videos}
+        prefetch = [video_public(by_id[i]) for i in soon if i in by_id] + [video_public(v) for v in continuity]
+        return {
+            "now": now_state,
+            "continuity": [video_public(v) for v in continuity if v["id"] not in excl],
+            "continuity_anchor": iso(CONTINUITY_ANCHOR),
+            "prefetch": list({v["id"]: v for v in prefetch}.values()),
+            "output": {"rtmp_url": s.get("rtmp_server", ""), "stream_key": s.get("stream_key", "")},
+            "enabled": bool(s.get("playout_enabled")),
+        }
+
+    @router.post("/tv/playout/heartbeat")
+    async def playout_heartbeat(body: dict, s: dict = Depends(playout_auth)):
+        keys = ("mode", "title", "video_id", "origin", "since", "output_ok", "output_restarts", "live_input_ready",
+                "failed_ids", "uptime_sec", "version", "cache_files", "api_ok", "last_error", "uplink_ok", "uplink_configured")
+        hb = {k: body.get(k) for k in keys}
+        hb.update({"key": "heartbeat", "at": iso(now_utc())})
+        prev = await db.tv_playout.find_one({"key": "heartbeat"}, {"_id": 0})
+        await db.tv_playout.update_one({"key": "heartbeat"}, {"$set": hb}, upsert=True)
+        if not prev or prev.get("mode") != hb["mode"] or prev.get("video_id") != hb["video_id"]:
+            await db.tv_playout_log.insert_one({**{k: hb[k] for k in ("at", "mode", "title", "video_id", "last_error")},
+                                                "created": now_utc()})
+        return {"ok": True}
+
+    @router.post("/admin/tv/playout/token")
+    async def playout_new_token(user: dict = Depends(need("tv_admin"))):
+        token = secrets.token_urlsafe(32)
+        await get_settings()
+        await db.tv_settings.update_one({"key": "channel"}, {"$set": {
+            "playout_token_hash": hashlib.sha256(token.encode()).hexdigest(), "playout_token_at": iso(now_utc())}})
+        await audit(user, "generar token del servidor de emisión", "settings")
+        return {"token": token}
+
+    @router.get("/admin/tv/playout/status")
+    async def playout_status(user: dict = Depends(need("tv_manage"))):
+        s = await get_settings()
+        hb = await db.tv_playout.find_one({"key": "heartbeat"}, {"_id": 0})
+        online = await playout_online(s)
+        log = await db.tv_playout_log.find({}, {"_id": 0, "created": 0}).sort("at", -1).to_list(30)
+        return {"enabled": bool(s.get("playout_enabled")), "online": bool(online), "heartbeat": hb, "log": log,
+                "has_token": bool(s.get("playout_token_hash")), "token_at": s.get("playout_token_at")}
 
     @router.get("/tv/schedule")
     async def tv_schedule():
