@@ -50,3 +50,15 @@ admin@nexodum.com / Nexodum2026! (ver /app/memory/test_credentials.md)
 - P2: Subida de imágenes con object storage (hoy se cargan por URL).
 - P2: Envío por email de contactos y correcciones (Resend/SendGrid).
 - P2: Flujo de aprobación editorial (cola de revisión para periodistas/colaboradores).
+
+## NEXODUM TV — Iteración TV (2026-11) — SOLO PREVIEW, no publicado
+- Backend `/app/backend/tv.py` (router factory): programas, videos (YouTube con verificación oEmbed / MP4-WEBM subida por partes a Object Storage, streaming con Range), grilla semanal (hora AR) + fecha única, continuidad 24/7 sincronizada por reloj del servidor, señal en vivo (YouTube Live/HLS), Último momento, config técnica (clave de emisión enmascarada), auditoría, aprobaciones.
+- Prioridad: breaking > live > grilla aprobada > continuidad > FUERA DEL AIRE.
+- Roles nuevos: producer; perms tv_admin/tv_manage/tv_prepare/tv_view. No-admin → cambios quedan "pending".
+- Público `/en-vivo`; CMS `/redaccion-nexodum/tv`. Header "EN VIVO · NEXODUM TV" enlaza a /en-vivo.
+- Fix "Video unavailable": el ID aqz-KE-bpKQ es válido e insertable (oEmbed 200); el error venía del bloqueo anti-bot de YouTube al navegador de capturas (IP de datacenter). Se agregó referrerPolicy + origin + enablejsapi, detección de errores con IFrame API → placa FUERA DEL AIRE y aviso en el panel; video DEMO propio MP4 (señal de prueba 2 min) en continuidad #0, verificado sincronizado entre 2 espectadores (<0,3 s).
+- Testing: iteration_7 (backend 63/63, frontend OK).
+## Backlog TV
+- P1: Señal continua real 24/7 (playout OBS/FFmpeg → YouTube Live) — requiere infraestructura; no contratado.
+- P2: Saltar automáticamente al siguiente video de continuidad si uno falla; subtítulos .vtt en reproductor; limpieza de subidas abandonadas.
+- P2: Perfiles de autor, newsletter.

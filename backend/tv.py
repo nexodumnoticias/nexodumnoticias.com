@@ -3,6 +3,7 @@ import os
 import re
 import uuid
 import asyncio
+import requests
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from typing import List, Optional
@@ -133,6 +134,25 @@ def slot_occurrences(slot: dict, frm: datetime, to: datetime):
         day += timedelta(days=1)
 
 
+YT_ID_RE = re.compile(r"(?:v=|youtu\.be/|/shorts/|/live/|/embed/|/v/)([\w-]{11})")
+
+
+def check_youtube_embeddable(url: str):
+    """Verifica vía oEmbed que el video exista y permita inserción en sitios externos."""
+    m = YT_ID_RE.search(url or "") or re.fullmatch(r"([\w-]{11})", (url or "").strip())
+    if not m:
+        raise HTTPException(status_code=400, detail="URL de YouTube inválida")
+    try:
+        r = requests.get("https://www.youtube.com/oembed",
+                         params={"url": f"https://www.youtube.com/watch?v={m.group(1)}", "format": "json"}, timeout=8)
+    except requests.RequestException:
+        return
+    if r.status_code in (401, 403):
+        raise HTTPException(status_code=400, detail="El propietario de este video de YouTube no permite insertarlo en otros sitios. Elegí otro video.")
+    if r.status_code in (400, 404):
+        raise HTTPException(status_code=400, detail="El video de YouTube no existe, es privado o fue eliminado.")
+
+
 def build_tv_router(db, get_current_user, role_permissions, put_object, get_object, logger):
     router = APIRouter(prefix="/api")
     CACHE_DIR.mkdir(exist_ok=True)
@@ -184,6 +204,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
                 raise HTTPException(status_code=400, detail="Para usar el video en continuidad indicá su duración")
             if data["origin"] and not data["origin_authorized"]:
                 raise HTTPException(status_code=400, detail="Confirmá la autorización de la fuente original para retransmitir")
+            if data["source_type"] == "youtube":
+                check_youtube_embeddable(data["url"])
         if kind == "slots":
             parse_hhmm(data["start"])
             if data["kind"] not in ("vod", "live"):
@@ -253,6 +275,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
                 raise HTTPException(status_code=404, detail=f"No se encontró el {LABELS[kind]}")
             if existing.get("status") == "approved":
                 return {"ok": True, "status": "approved"}
+            if "tv_manage" not in perms(user) and existing.get("created_by") != user["id"]:
+                raise HTTPException(status_code=403, detail="Solo podés enviar tus propias propuestas")
             await db[coll].update_one({"id": item_id}, {"$set": {"status": "pending", "updated_at": iso(now_utc())}})
             await audit(user, "enviar a aprobación", kind, item_id)
             return {"ok": True, "status": "pending"}
@@ -391,7 +415,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         current = next(((st, en, sl) for st, en, sl in occ if st <= now < en), None)
         upcoming = [slot_view(sl, st, en) for st, en, sl in occ if st > now][:6]
         nxt = upcoming[0] if upcoming else None
-        base = {"server_now": iso(now), "timezone": "America/Argentina/Buenos_Aires", "next": nxt, "upcoming": upcoming}
+        base = {"server_now": iso(now), "timezone": "America/Argentina/Buenos_Aires", "next": nxt, "upcoming": upcoming,
+                "live_active": bool(s.get("live", {}).get("active"))}
 
         if s.get("breaking", {}).get("active"):
             return {**base, "state": "breaking", "label": "ÚLTIMO MOMENTO · EN DIRECTO", "signal": signal_public(s["breaking"]),

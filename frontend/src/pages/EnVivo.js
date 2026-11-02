@@ -78,6 +78,8 @@ function Programs() {
 export default function EnVivo() {
   useSeo({ title: "NEXODUM TV — En vivo", description: "NEXODUM TV: señal en directo, programación y videoteca. Historias que nos conectan." });
   const { data } = useTvNow();
+  const [failed, setFailed] = useState(false);
+  const shown = data && failed ? { ...data, state: "off_air", label: "FUERA DEL AIRE", signal: null, video: null, continuity: false } : data;
   return (
     <div className="bg-nx-dark min-h-screen" data-testid="en-vivo-page">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
@@ -89,8 +91,8 @@ export default function EnVivo() {
         </div>
         <div className="grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8">
-            <TvPlayer data={data} />
-            {data && <NowInfo d={data} />}
+            <TvPlayer data={data} onFailChange={setFailed} />
+            {shown && <NowInfo d={shown} />}
           </div>
           <div className="lg:col-span-4">{data && <NextUp d={data} />}
             <p className="mt-4 flex gap-2 text-xs text-slate-500"><Info size={14} className="shrink-0 mt-0.5" />

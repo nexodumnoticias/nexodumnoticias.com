@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import api from "@/lib/api";
+import { YouTubeFrame } from "@/components/tv/TvPlayer";
 import { GENRES, fmtDuration, youtubeThumb, youtubeSrc, mediaSrc } from "@/lib/tv";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 
 function VodPlayer({ v }) {
   if (v.source_type === "file")
     return <video src={mediaSrc(v.url)} controls autoPlay playsInline className="w-full h-full bg-black" data-testid="tv-vod-file" />;
-  return <iframe src={youtubeSrc(v.url).replace("mute=1", "mute=0")} title={v.title} className="w-full h-full"
-    allow="autoplay; encrypted-media; fullscreen" allowFullScreen data-testid="tv-vod-youtube" />;
+  return <YouTubeFrame src={youtubeSrc(v.url).replace("mute=1", "mute=0")} title={v.title} testid="tv-vod-youtube" />;
 }
 
 export default function TvLibrary() {

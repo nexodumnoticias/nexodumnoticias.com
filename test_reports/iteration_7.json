@@ -1,0 +1,44 @@
+{
+  "summary": "Tested NEXODUM TV end to end, backend and frontend, plus a regression of the news site. Backend: the new /app/backend/tests/test_tv.py has 16 tests and all pass. The full backend suite passes 63/63 after I fixed old regression tests. They had a stale admin password and expected the old role and permission counts, which changed because of the new producer role and the tv_* permissions. Covered: /tv/now state priority (breaking > live > approved vod slot > continuity), synchronized continuity offsets, the draft/pending/approved/rejected workflow for admin, editor, producer and contributor, slot and video validation, live and breaking start/stop with a 403 for editor and producer, stream key masking, reveal and the no-overwrite rule, audit log, pending list, chunked upload with Range 206, and the public schedule, videos and programs endpoints. Frontend: the /en-vivo page, the header EN VIVO link, the CMS TV tabs, creating a program, video and slot through the dialogs, the approvals tab, the live start/stop UI, the editor's restricted view, and settings reveal all work. Regression: home, article page, CMS dashboard and /api/rss.xml are OK. Test data was cleaned up, live and breaking were stopped, and the stream key was put back to empty. The DEMO continuity video was kept.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/admin/tv/{kind}/{id}/submit", "issue": "There is no ownership check. A producer can submit any user's draft or rejected item for approval, but update_item does check ownership."},
+      {"endpoint": "PUT /api/admin/tv/{kind}/{id} (non-admin)", "issue": "When a non-admin edits a rejected item, it stays 'rejected' instead of going back to draft or pending. This is acceptable, but the status pill can confuse users."},
+      {"endpoint": "/api/admin/tv/upload/*", "issue": "Chunks of abandoned uploads, and tv_uploads documents that never complete, are never cleaned up because there is no TTL. Uploaded TV files have no delete endpoint. While testing I left one 300 KB TEST_clip.mp4 in storage and db.files, kind tv_video, under nexodum/tv/<admin_id>/."},
+      {"endpoint": "Auth (pre-existing, not TV)", "issue": "There is no brute-force lockout on /api/auth/login: 14 or more wrong logins in a row were accepted with 401 each time and never locked. CORS_ORIGINS='*' is used with allow_credentials=True, so the response echoes '*' together with credentials=true."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TvLibrary VOD modal", "issue": "Pressing Escape does not close the modal once the YouTube iframe autoplays, because the iframe takes keyboard focus. The X button and clicking outside the modal do close it.", "selector": "[data-testid=tv-vod-dialog]", "priority": "LOW"},
+      {"component": "TvControl live panel", "issue": "The panel is marked active only when state==='live' && !slot. If breaking and live are both active, the Live panel shows the start form instead of Stop, so the admin can't stop the underlying live signal until breaking ends.", "selector": "[data-testid=tv-live-stop]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "CMS TV > Grilla > Nuevo bloque dialog", "issues": ["Uses the browser's native <input type=time> and <input type=date>. In headless Chromium they render in US format (08:00 PM, mm/dd/yyyy), not the Argentine 24h dd/mm/yyyy format. Consider a shadcn Calendar/Popover and a 24h time input."]},
+      {"screen": "CMS TV > Control", "issues": ["'A continuación' shows only the time (e.g. '12:10 h'). When the next occurrence is the same slot next week, nothing tells the user it is 7 days away. Add the day, as the public page already does."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_tv.py", "/app/test_reports/pytest/pytest_tv.xml", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Optional: add an ownership check to /submit for users without tv_manage.",
+    "Optional: add a TTL or cleanup for tv_uploads and tv_upload_chunks, and a delete endpoint for TV video files.",
+    "Optional: replace the native time and date inputs in the slot dialog with 24h / shadcn calendar components.",
+    "Optional: show the Live stop control even while breaking is active.",
+    "Pre-existing: add a login brute-force lockout and use explicit CORS origins when allow_credentials=True."
+  ],
+  "critical_code_review_comments": [
+    "tv.py compute_now loads all approved programs, videos and slots on every /tv/now call. That is fine for an MVP, but consider caching if the endpoint is polled by many viewers.",
+    "upload_complete joins up to 300 MB of chunks in memory before put_object. That is acceptable, but memory-heavy.",
+    "tv_media writes the whole file to a local cache on first request. There is no eviction, so disk use grows."
+  ],
+  "updated_files": ["/app/backend/tests/test_tv.py (new)", "/app/backend/tests/backend_test.py (admin password, permission count 12->16)", "/app/backend/tests/test_iteration2.py (admin password, roles 4->5 including producer)"],
+  "success_rate": {"backend": "100% (63/63)", "frontend": "~95% (all flows OK; minor UX items)"},
+  "test_credentials": "admin@nexodum.com / Martina2013; editor@nexodum.com / editor123. Temporary producer and contributor users created by test_tv.py are deleted in teardown.",
+  "seed_data_creation": "None left behind except one 300 KB uploaded test file (TEST_clip.mp4) in storage, which has no delete endpoint.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run pytest /app/backend/tests/test_tv.py. It creates a vod slot at the current AR time and checks the live/breaking priority, then cleans up in session teardown, stopping live and breaking. The off_air state was not tested at runtime: it needs the DEMO continuity video disabled, and the main agent asked to keep it. Code review shows it falls back correctly. The YouTube player shows 'Video unavailable' in headless browsers, which is expected.",
+  "rca of the issue": ""
+}

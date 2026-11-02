@@ -13,7 +13,7 @@ if not BASE:
 
 API = f"{BASE}/api"
 ADMIN_EMAIL = "admin@nexodum.com"
-ADMIN_PASSWORD = "Nexodum2026!"
+ADMIN_PASSWORD = "Martina2013"
 
 
 # ---------- Fixtures ----------
@@ -29,7 +29,7 @@ def token(s):
     data = r.json()
     assert "token" in data and "user" in data
     assert data["user"]["role"] == "admin"
-    assert len(data["user"]["permissions"]) == 12
+    assert len(data["user"]["permissions"]) == 16
     for p in ["manage_users", "upload", "approve", "archive"]:
         assert p in data["user"]["permissions"]
     return data["token"]
@@ -108,7 +108,7 @@ class TestAuth:
         d = r.json()
         assert d["email"] == ADMIN_EMAIL
         assert d["role"] == "admin"
-        assert len(d["permissions"]) == 12
+        assert len(d["permissions"]) == 16
 
 
 # ---------- Admin protected ----------

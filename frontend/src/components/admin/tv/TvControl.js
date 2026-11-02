@@ -52,15 +52,17 @@ function SignalForm({ kind, active, onDone }) {
 export default function TvControl() {
   const { can } = useAuth();
   const { data, reload } = useTvNow(15000);
+  const [failed, setFailed] = useState(false);
   const title = data?.signal?.title || data?.video?.title;
   return (
     <div className="grid xl:grid-cols-12 gap-6" data-testid="tv-control">
       <div className="xl:col-span-7 space-y-4">
         <div className="bg-nx-dark rounded-lg overflow-hidden">
-          <TvPlayer data={data} />
+          <TvPlayer data={data} onFailChange={setFailed} />
           <div className="p-4 flex items-center gap-3 flex-wrap">
-            {data && <StateBadge state={data.state} label={data.label} />}
+            {data && <StateBadge state={failed ? "off_air" : data.state} label={failed ? "FUERA DEL AIRE" : data.label} />}
             <p className="text-white text-sm font-semibold" data-testid="tv-control-now-title">{title || "Sin señal"}</p>
+            {failed && <p className="w-full text-xs text-amber-300" data-testid="tv-control-playback-error">Este navegador no pudo reproducir «{title}». Verificá que el video sea público y permita inserción; el público ve la placa «Fuera del aire».</p>}
             <a href="/en-vivo" target="_blank" rel="noreferrer" className="ml-auto text-xs text-slate-300 hover:text-white flex items-center gap-1" data-testid="tv-control-open-public"><ExternalLink size={13} />Ver /en-vivo</a>
           </div>
         </div>
@@ -69,7 +71,7 @@ export default function TvControl() {
       </div>
       <div className="xl:col-span-5 space-y-4">
         {can("tv_admin") ? (<>
-          <SignalForm kind="live" active={data?.state === "live" && !data?.slot} onDone={reload} />
+          <SignalForm kind="live" active={!!data?.live_active} onDone={reload} />
           <SignalForm kind="breaking" active={data?.state === "breaking"} onDone={reload} />
         </>) : (
           <div className="bg-white border rounded-lg p-5 text-sm text-gray-600" data-testid="tv-control-no-admin">

@@ -14,7 +14,7 @@ if not BASE:
                 BASE = line.split("=", 1)[1].strip().rstrip("/")
 API = f"{BASE}/api"
 
-ADMIN = {"email": "admin@nexodum.com", "password": "Nexodum2026!"}
+ADMIN = {"email": "admin@nexodum.com", "password": "Martina2013"}
 
 
 def _login(email, password):
@@ -35,9 +35,9 @@ class TestRolesAndUsers:
         r = requests.get(f"{API}/admin/roles", headers=admin_headers, timeout=15)
         assert r.status_code == 200
         roles = r.json()["roles"]
-        assert len(roles) == 4
+        assert len(roles) == 5
         keys = {x["key"] for x in roles}
-        assert keys == {"admin", "editor", "journalist", "contributor"}
+        assert keys == {"admin", "editor", "producer", "journalist", "contributor"}
 
     def test_user_crud(self, admin_headers):
         # Clean up if exists

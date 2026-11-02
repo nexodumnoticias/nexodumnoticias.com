@@ -22,7 +22,8 @@ export function youtubeSrc(url, start = 0) {
   const e = toYoutubeEmbed(url);
   if (!e) return "";
   const sep = e.includes("?") ? "&" : "?";
-  return `${e}${sep}autoplay=1&mute=1&playsinline=1&rel=0&modestbranding=1${start > 0 ? `&start=${Math.floor(start)}` : ""}`;
+  const origin = encodeURIComponent(window.location.origin);
+  return `${e}${sep}autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1&origin=${origin}${start > 0 ? `&start=${Math.floor(start)}` : ""}`;
 }
 
 export function youtubeThumb(url) {
