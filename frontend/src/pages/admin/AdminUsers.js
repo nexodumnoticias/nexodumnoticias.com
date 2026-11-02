@@ -16,7 +16,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-const ROLE_COLORS = { admin: "bg-red-100 text-red-700", editor: "bg-blue-100 text-blue-700", journalist: "bg-orange-100 text-orange-700", contributor: "bg-gray-100 text-gray-600" };
+const ROLE_COLORS = { admin: "bg-red-100 text-red-700", editor: "bg-blue-100 text-blue-700", producer: "bg-violet-100 text-violet-700", journalist: "bg-orange-100 text-orange-700", contributor: "bg-gray-100 text-gray-600" };
 const emptyUser = { name: "", email: "", password: "", role: "journalist", active: true };
 
 export default function AdminUsers() {

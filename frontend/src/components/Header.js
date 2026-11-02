@@ -46,10 +46,10 @@ export default function Header() {
       <div className="hidden lg:block border-b border-white/5">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-9">
           <div className="flex items-center gap-2.5 text-[11px] tracking-wider text-slate-400 uppercase">
-            <span className="flex items-center gap-1.5 text-slate-300">
+            <Link to="/en-vivo" data-testid="header-en-vivo-link" className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
               <span className="nx-live-dot inline-block w-2 h-2 rounded-full bg-red-500" />
-              <span className="font-semibold">EN VIVO</span>
-            </span>
+              <span className="font-semibold">EN VIVO · NEXODUM TV</span>
+            </Link>
             <span className="text-slate-600">·</span>
             <span>Medio de comunicación independiente</span>
           </div>

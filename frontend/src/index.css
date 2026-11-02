@@ -87,3 +87,5 @@ code {
   * { @apply border-border; }
   body { @apply bg-background text-foreground; }
 }
+
+.nx-tv-grain { background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 3px 3px; }

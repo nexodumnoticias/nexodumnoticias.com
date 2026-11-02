@@ -1,12 +1,13 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe, Users } from "lucide-react";
+import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe, Users, Tv } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 
 const NAV = [
   { label: "Panel", path: "/redaccion-nexodum", icon: LayoutDashboard, testid: "admin-nav-panel" },
   { label: "Nuevo artículo", path: "/redaccion-nexodum/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
+  { label: "NEXODUM TV", path: "/redaccion-nexodum/tv", icon: Tv, testid: "admin-nav-tv", perm: "tv_view" },
   { label: "Redacción", path: "/redaccion-nexodum/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
   { label: "Mensajes", path: "/redaccion-nexodum/mensajes", icon: Mail, testid: "admin-nav-mensajes" },
 ];
@@ -32,7 +33,7 @@ export default function AdminLayout({ children, title }) {
         <nav className="flex-1 p-3 space-y-1">
           {navItems.map((n) => {
             const Icon = n.icon;
-            const active = n.path === "/admin" ? location.pathname === "/admin" : location.pathname.startsWith(n.path);
+            const active = n.path === "/redaccion-nexodum" ? location.pathname === n.path : location.pathname.startsWith(n.path);
             return (
               <Link key={n.path} to={n.path} data-testid={n.testid}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium transition-colors ${active ? "bg-nx-orange text-white" : "text-slate-300 hover:bg-white/5"}`}>

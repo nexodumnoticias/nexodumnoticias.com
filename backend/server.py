@@ -21,6 +21,7 @@ import jwt
 import bcrypt
 from datetime import datetime, timezone, timedelta
 
+from tv import build_tv_router, seed_tv
 from seed_data import generate_articles, AUTHORS, OPINION_AUTHORS, slugify
 
 mongo_url = os.environ['MONGO_URL']
@@ -75,13 +76,17 @@ def get_object(path: str):
 
 # Role -> permissions architecture
 ROLE_PERMISSIONS = {
-    "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections"},
-    "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload"},
-    "journalist": {"create", "edit", "submit", "upload"},   # writes + sends to review
-    "contributor": {"create", "submit"},                     # submit drafts only
+    "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections",
+              "tv_admin", "tv_manage", "tv_prepare", "tv_view"},
+    "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload",
+               "tv_manage", "tv_prepare", "tv_view"},
+    "producer": {"create", "submit", "upload", "tv_prepare", "tv_view"},
+    "journalist": {"create", "edit", "submit", "upload", "tv_view"},
+    "contributor": {"create", "submit", "tv_view"},
 }
 
-ROLE_LABELS = {"admin": "Administrador", "editor": "Editor", "journalist": "Periodista/Redactor", "contributor": "Colaborador"}
+ROLE_LABELS = {"admin": "Administrador", "editor": "Editor", "producer": "Productor audiovisual",
+               "journalist": "Periodista/Redactor", "contributor": "Colaborador"}
 ARTICLE_STATES = ["draft", "in_review", "approved", "published", "rejected", "archived"]
 
 app = FastAPI(title="NEXODUM API")
@@ -588,6 +593,7 @@ async def rss_feed_api():
 
 
 app.include_router(api_router)
+app.include_router(build_tv_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger))
 
 app.add_middleware(
     CORSMiddleware,
@@ -701,6 +707,12 @@ async def startup():
             await asyncio.sleep(600)
             await regenerate_rss_file()
     asyncio.create_task(rss_loop())
+
+    await db.tv_slots.create_index("id", unique=True)
+    await db.tv_videos.create_index("id", unique=True)
+    await db.tv_programs.create_index("id", unique=True)
+    await db.tv_upload_chunks.create_index([("upload_id", 1), ("index", 1)])
+    await seed_tv(db)
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})

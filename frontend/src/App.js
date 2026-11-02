@@ -5,6 +5,8 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import Layout from "@/components/Layout";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import EnVivo from "@/pages/EnVivo";
+import TvAdmin from "@/pages/admin/TvAdmin";
 
 import Home from "@/pages/Home";
 import CategoryPage from "@/pages/CategoryPage";
@@ -37,6 +39,7 @@ function App() {
             <Route path="/redaccion-nexodum/nuevo" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/editar/:id" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/tv" element={<ProtectedRoute><TvAdmin /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
             {/* Public site */}
@@ -48,6 +51,7 @@ function App() {
                   <Route path={`/${c}/:slug`} element={<ArticleDetail />} />
                 </React.Fragment>
               ))}
+              <Route path="/en-vivo" element={<EnVivo />} />
               <Route path="/multimedia" element={<Multimedia />} />
               <Route path="/multimedia/:slug" element={<ArticleDetail />} />
               <Route path="/opinion" element={<Opinion />} />
