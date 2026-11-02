@@ -9,7 +9,7 @@ import { useTvNow, useCountdown, fmtTime, fmtDay, GENRES } from "@/lib/tv";
 import useSeo from "@/hooks/useSeo";
 
 function NowInfo({ d }) {
-  const title = d.state === "live" || d.state === "breaking" ? d.signal?.title : d.video?.title;
+  const title = d.channel || d.state === "live" || d.state === "breaking" ? d.signal?.title : d.video?.title;
   const origin = d.signal?.origin || d.video?.origin;
   return (
     <div className="mt-5" data-testid="tv-now-info">

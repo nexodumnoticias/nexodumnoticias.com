@@ -51,7 +51,7 @@ export default function TvSlots() {
             {sorted.map((s) => (
               <tr key={s.id} className="border-t" data-testid={`tv-slot-row-${s.id}`}>
                 <td className="px-4 py-3"><p className="font-semibold">{s.date ? s.date : WEEKDAYS[s.weekday]}</p><p className="text-xs font-mono text-gray-500">{s.start} · {s.duration_min} min</p></td>
-                <td className="px-4 py-3"><p className="font-semibold text-nx-dark">{s.title || pName(s.program_id) || "Sin título"}</p><p className="text-xs text-gray-400">{s.kind === "vod" ? vName(s.video_id) : s.live_url}{s.origin ? ` · Fuente: ${s.origin}` : ""}</p></td>
+                <td className="px-4 py-3"><p className="font-semibold text-nx-dark">{s.title || pName(s.program_id) || "Sin título"}</p><p className="text-xs text-gray-400">{s.kind === "vod" ? vName(s.video_id) : s.live_source_type === "playout" ? "OBS → Servidor 24/7" : s.live_url}{s.origin ? ` · Fuente: ${s.origin}` : ""}</p></td>
                 <td className="px-4 py-3">{s.kind === "live" ? <span className="inline-flex items-center gap-1 text-red-600 font-semibold"><Radio size={13} />Directo</span> : <span className="inline-flex items-center gap-1 text-gray-600"><Film size={13} />Grabado</span>}</td>
                 <td className="px-4 py-3"><StatusPill status={s.status} note={s.review_note} /></td>
                 <td className="px-4 py-3"><TvItemActions item={s} onEdit={openEdit} onAction={action} prefix="tv-slot" /></td>

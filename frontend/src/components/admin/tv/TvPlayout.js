@@ -49,7 +49,7 @@ export default function TvPlayout() {
         <Stat label="Último latido" value={ago === null ? "Nunca" : `hace ${ago} s`} ok={ago !== null && ago < 60} testid="tv-playout-heartbeat" />
         <Stat label="Reconexiones" value={hb.output_restarts ?? "—"} testid="tv-playout-restarts" />
         <Stat label="Videos en caché" value={hb.cache_files ?? "—"} testid="tv-playout-cache" />
-        <Stat label="Conexión con el panel" value={hb.api_ok === false ? "Modo autónomo" : hb.api_ok ? "Sincronizado" : "—"} ok={hb.api_ok} testid="tv-playout-api" />
+        <Stat label="Conexión con el panel" value={hb.api_ok === false ? "Modo autónomo" : hb.api_ok ? "Sincronizado" : "—"} ok={hb.api_ok ?? undefined} testid="tv-playout-api" />
       </div>
       {hb.last_error && <p className="text-xs bg-amber-50 border border-amber-200 text-amber-800 rounded-md p-3" data-testid="tv-playout-error">Último aviso: {hb.last_error}</p>}
 

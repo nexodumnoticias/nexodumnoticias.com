@@ -73,7 +73,7 @@ export default function TvControl() {
       <div className="xl:col-span-5 space-y-4">
         {can("tv_admin") ? (<>
           <SignalForm kind="live" active={!!data?.live_active} onDone={reload} />
-          <SignalForm kind="breaking" active={data?.state === "breaking"} onDone={reload} />
+          <SignalForm kind="breaking" active={!!data?.breaking_active} onDone={reload} />
         </>) : (
           <div className="bg-white border rounded-lg p-5 text-sm text-gray-600" data-testid="tv-control-no-admin">
             Solo el Administrador puede autorizar la salida al aire e interrumpir la programación. Podés preparar programas, videos y bloques de grilla para su aprobación.

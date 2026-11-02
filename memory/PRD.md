@@ -62,3 +62,11 @@ admin@nexodum.com / Nexodum2026! (ver /app/memory/test_credentials.md)
 - P1: Señal continua real 24/7 (playout OBS/FFmpeg → YouTube Live) — requiere infraestructura; no contratado.
 - P2: Saltar automáticamente al siguiente video de continuidad si uno falla; subtítulos .vtt en reproductor; limpieza de subidas abandonadas.
 - P2: Perfiles de autor, newsletter.
+
+## Iteración 24/7 + Seguridad (2026-11) — SOLO PREVIEW
+- `/app/playout/`: motor de emisión independiente (engine.py + MediaMTX, Docker Compose, install.sh, README, tests/local_e2e.sh). Alimentador ffmpeg → bus UDP → señal de programa (MediaMTX) → enlace RTMPS a YouTube. Prioridad: directo autorizado (OBS → servidor) > grilla > continuidad (solo archivos propios) > placa. Reconexión, salto de videos fallidos, caché, modo autónomo.
+- Backend: /api/tv/playout/plan|heartbeat (X-Playout-Token, hash sha256), /api/admin/tv/playout/token|status; ajustes youtube_channel_id + playout_enabled; /tv/now en "modo canal" (embed live_stream?channel=) con respaldo automático si el latido tiene >60 s; breaking_active.
+- Frontend: pestaña "Emisión 24/7"; fuente "OBS → Servidor 24/7" en directo/último momento/grilla; ID canal + switch en Configuración.
+- Seguridad: anti-CSRF (cookie SameSite=Strict, acciones solo con Bearer), CORS sin credenciales con "*", permiso read_contacts (admin/editor), artículos acotados al autor para roles sin review, bloqueo de login (8 email+IP / 20 email en 15 min), regex escapado, heartbeat validado.
+- Informe: /app/memory/NEXODUM_TV_24-7_INFORME.md. Tests: iteration_8 (68/68 backend, frontend OK).
+- Pendiente: contratar VPS (≈ €5–6/mes) con aprobación, prueba real 48–72 h, subida >300 MB, alertas de caída.

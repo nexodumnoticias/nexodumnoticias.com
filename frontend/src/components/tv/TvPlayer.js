@@ -5,6 +5,7 @@ import { mediaSrc, youtubeSrc } from "@/lib/tv";
 
 function currentSource(d) {
   if (!d) return null;
+  if (d.channel) return d.signal;
   if (d.state === "live" || d.state === "breaking") return d.signal;
   if (d.state === "recorded") return d.video;
   return null;

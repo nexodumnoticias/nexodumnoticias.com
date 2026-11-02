@@ -1,0 +1,43 @@
+{
+  "summary": "Iteration 8: tested the security hardening and the NEXODUM TV 24/7 playout feature, backend and frontend. Backend: the new tests/test_security_playout.py passes 14/14. The full suite passes 68/68 when test_admin_seed_idempotency.py is left out; that file changes the admin password and restarts the backend, so it breaks a parallel run. Verified: admin and editor login; bcrypt $2b$ hashes; the httpOnly+Secure cookie; a 429 on the 9th failed attempt for a throwaway email; POST/PUT/DELETE authenticated only by cookie return 401 while a GET with the cookie returns 200; Origin evil.com gets no Allow-Credentials:true; /admin/contacts returns 403 for journalist, contributor and producer and 200 for admin and editor; article scoping by author_id, including a 403 for another author's article; the regex search is escaped. Playout: token is admin-only (403 for editor); the plan returns 401 without or with a bad token; the plan shape, file-only videos, and the exclude param; heartbeat and status; the settings response hides the hash; channel mode (live and recorded) and its fallback when the heartbeat is stale, output_ok is false, or playout is disabled; a 'playout' live source is ignored publicly but live in the plan. Frontend: the Emisión 24/7 tab, its status cards, the regenerate-token confirm dialog and token display; the channel ID and 24/7 switch in Configuración; the source buttons that hide the URL field and show the hint; the slot dialog option; the Infraestructura text; the editor and journalist restrictions; the Mensajes link hidden for the journalist; the admin dashboard, users and messages pages. Found 2 bugs (one fixed by me, one for E1) and a lockout bypass.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/auth/login (lockout)", "issue": "The lockout key uses the FIRST X-Forwarded-For entry, which the client controls. Reproduced: 9 wrong logins with X-Forwarded-For 10.0.0.1..9 all returned 401 and never 429, so a client can bypass brute-force protection by rotating the header. Real client IPs also change (the preview egress used 2 IPs), which spreads attempts across keys. Fix: take the right-most, proxy-appended XFF entry or request.client, and/or add a per-email global cap (e.g. 20 per 15 min, any IP) with a delay."},
+      {"endpoint": "GET /api/tv/now (channel mode) + breaking", "issue": "When the channel is online, /tv/now returns the heartbeat mode only. A web breaking signal (youtube or hls) started by the admin is ignored until the playout server itself reports mode 'breaking'. Expected by design only if the playout engine relays it. Document this, or make breaking with source youtube/hls take priority over channel mode."},
+      {"endpoint": "POST /api/tv/playout/heartbeat", "issue": "body: dict has no validation, so types are not checked and output_ok='false' (a string) counts as truthy. Use a Pydantic model."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "TvPlayer / EnVivo (channel mode, state recorded)", "issue": "FIXED BY TESTER. currentSource() returned d.video for state 'recorded', but channel-mode responses only carry d.signal. In the main 24/7 case the public player and the CMS preview showed the 'FUERA DEL AIRE' slate, and the h1 read 'NEXODUM TV — Fuera del aire'. Fix: `if (d.channel) return d.signal;` in TvPlayer.currentSource, and EnVivo's title uses signal.title when d.channel. Verified: the YouTube frame now renders; it then shows the 'no disponible' reason only because the test channel UCtest123 is fake and headless Chromium cannot play YouTube.", "selector": "[data-testid=tv-player]", "priority": "HIGH"},
+      {"component": "TvControl breaking panel", "issue": "Starting ÚLTIMO MOMENTO with source 'OBS → Servidor 24/7' succeeds (toast 'Al aire'), but the panel keeps showing the start form with no Stop button. Cause: active={data?.state === 'breaking'}, and public /tv/now ignores playout-source signals when the channel is not online. The admin cannot stop the breaking signal from the UI (verified; I stopped it via the API). Fix: expose breaking_active in /tv/now (live_active already exists) and use it for the panel.", "selector": "[data-testid=tv-breaking-stop]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Emisión 24/7 status cards", "issues": ["'Conexión con el panel' shows a red '—' when api_ok is null; the heartbeat stores null for missing keys, so ok becomes null instead of undefined. It should be neutral grey.", "Live slots with source playout show an empty subtitle in the grid list, because it prints s.live_url. Show 'OBS → Servidor 24/7' instead."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_security_playout.py", "/app/backend/tests/helpers_channel_mode.py", "/app/test_reports/pytest/pytest_security_playout.xml", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Expose breaking_active in /tv/now and use it for the TvControl breaking panel; right now a playout-source breaking signal cannot be stopped from the UI.",
+    "Harden the login lockout against X-Forwarded-For spoofing: use the right-most or trusted proxy IP and add a per-email cap.",
+    "Review the tester fix in TvPlayer.js and EnVivo.js (channel mode uses d.signal).",
+    "Optional: decide whether a web youtube/hls breaking signal should override channel mode.",
+    "Optional: add a Pydantic model for the heartbeat body; show api_ok null as neutral grey; show the source label for playout live slots in the grid list.",
+    "Optional: make test_admin_seed_idempotency.py opt-in (env flag); it restarts the backend and changes the admin password, which breaks parallel suite runs."
+  ],
+  "critical_code_review_comments": [
+    "The preview ingress rewrites the access_token cookie to SameSite=None (the app sets Strict), so CSRF protection relies entirely on the Bearer-only rule for mutations. That rule is implemented and verified.",
+    "CORS_ORIGINS='*' now sets allow_credentials=False. That is correct, but production should list explicit origins.",
+    "Regenerating the playout token immediately invalidates the running server. A confirm dialog exists. During testing the token was regenerated several times: E1 must generate a new one for the local playout engine."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py (permission count 16->17 for read_contacts)", "/app/backend/tests/test_security_playout.py (new)", "/app/backend/tests/helpers_channel_mode.py (new helper)", "/app/frontend/src/components/tv/TvPlayer.js", "/app/frontend/src/pages/EnVivo.js"],
+  "success_rate": {"backend": "100% (68/68 excluding seed-idempotency file)", "frontend": "~85% (2 bugs, 1 fixed)"},
+  "test_credentials": "admin@nexodum.com / Martina2013, editor@nexodum.com / editor123 (from /app/memory/test_credentials.md)",
+  "seed_data_creation": "None kept. Test users and articles were deleted. Settings were restored: playout_enabled=false, youtube_channel_id='', rtmp_server kept. Live and breaking are stopped. The playout heartbeat and log entries ('TEST hb') remain. The playout token was regenerated.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: pytest tests/ --ignore=tests/test_admin_seed_idempotency.py. The lockout test sends a fixed X-Forwarded-For header because the preview egress IP rotates. Use helpers_channel_mode.py on|off to toggle channel mode for UI checks. Headless Chromium cannot play YouTube, so the YouTube player always ends on the 'no disponible' slate.",
+  "rca of the issue": "Channel-mode slate: compute_now returns {state:'recorded', signal, channel:true} without 'video'; TvPlayer.currentSource picked d.video for recorded -> null -> OffAirSlate. Breaking stop: SignalForm(breaking) active is derived from the public state, which filters out playout-source signals when the channel is offline."
+}

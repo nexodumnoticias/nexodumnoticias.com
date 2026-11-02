@@ -84,6 +84,26 @@ class SignalIn(BaseModel):
     origin: str = ""
 
 
+class HeartbeatIn(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    mode: str = Field("slate", pattern="^(live|breaking|recorded|slate)$")
+    title: Optional[str] = Field(None, max_length=300)
+    video_id: Optional[str] = Field(None, max_length=64)
+    origin: str = Field("", max_length=300)
+    since: Optional[str] = Field(None, max_length=40)
+    output_ok: bool = False
+    uplink_ok: bool = False
+    uplink_configured: bool = False
+    output_restarts: int = 0
+    live_input_ready: bool = False
+    failed_ids: List[str] = Field(default_factory=list, max_length=200)
+    uptime_sec: int = 0
+    version: str = Field("", max_length=20)
+    cache_files: int = 0
+    api_ok: bool = False
+    last_error: str = Field("", max_length=500)
+
+
 class SettingsIn(BaseModel):
     model_config = ConfigDict(extra="ignore")
     rtmp_server: str = ""
@@ -450,7 +470,9 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         base = {"server_now": iso(now), "timezone": "America/Argentina/Buenos_Aires", "next": nxt, "upcoming": upcoming,
                 "live_active": bool(s.get("live", {}).get("active"))}
 
-        if not playout and online and s.get("youtube_channel_id"):
+        web_override = any(s.get(f, {}).get("active") and s[f].get("source_type") in ("youtube", "hls") for f in ("breaking", "live"))
+        base["breaking_active"] = bool(s.get("breaking", {}).get("active"))
+        if not playout and online and s.get("youtube_channel_id") and not web_override:
             hb = online
             mode = hb.get("mode", "recorded")
             labels = {"live": "EN DIRECTO", "breaking": "ÚLTIMO MOMENTO · EN DIRECTO", "recorded": "PROGRAMACIÓN GRABADA", "slate": "NEXODUM TV"}
@@ -539,10 +561,8 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         }
 
     @router.post("/tv/playout/heartbeat")
-    async def playout_heartbeat(body: dict, s: dict = Depends(playout_auth)):
-        keys = ("mode", "title", "video_id", "origin", "since", "output_ok", "output_restarts", "live_input_ready",
-                "failed_ids", "uptime_sec", "version", "cache_files", "api_ok", "last_error", "uplink_ok", "uplink_configured")
-        hb = {k: body.get(k) for k in keys}
+    async def playout_heartbeat(body: HeartbeatIn, s: dict = Depends(playout_auth)):
+        hb = body.model_dump()
         hb.update({"key": "heartbeat", "at": iso(now_utc())})
         prev = await db.tv_playout.find_one({"key": "heartbeat"}, {"_id": 0})
         await db.tv_playout.update_one({"key": "heartbeat"}, {"$set": hb}, upsert=True)

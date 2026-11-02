@@ -225,6 +225,7 @@ def article_out(a: dict) -> dict:
 
 # ---------------- Auth routes ----------------
 LOGIN_MAX_FAILS = 8
+LOGIN_MAX_FAILS_EMAIL = 20
 LOGIN_WINDOW_MIN = 15
 
 
@@ -234,14 +235,16 @@ async def login(payload: LoginRequest, request: Request, response: Response):
     ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
     key = f"{email}|{ip}"
     since = (datetime.now(timezone.utc) - timedelta(minutes=LOGIN_WINDOW_MIN)).isoformat()
-    if await db.login_attempts.count_documents({"key": key, "at": {"$gte": since}}) >= LOGIN_MAX_FAILS:
+    per_ip = await db.login_attempts.count_documents({"key": key, "at": {"$gte": since}})
+    per_email = await db.login_attempts.count_documents({"email": email, "at": {"$gte": since}})
+    if per_ip >= LOGIN_MAX_FAILS or per_email >= LOGIN_MAX_FAILS_EMAIL:
         raise HTTPException(status_code=429, detail=f"Demasiados intentos fallidos. Esperá {LOGIN_WINDOW_MIN} minutos e intentá de nuevo.")
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(payload.password, user.get("password_hash", "")):
-        await db.login_attempts.insert_one({"key": key, "at": datetime.now(timezone.utc).isoformat(), "created": datetime.now(timezone.utc)})
+        await db.login_attempts.insert_one({"key": key, "email": email, "at": datetime.now(timezone.utc).isoformat(), "created": datetime.now(timezone.utc)})
         logger.warning("Login fallido para %s desde %s", email, ip)
         raise HTTPException(status_code=401, detail="Email o contraseña incorrectos")
-    await db.login_attempts.delete_many({"key": key})
+    await db.login_attempts.delete_many({"email": email})
     if user.get("active") is False:
         raise HTTPException(status_code=401, detail="Tu usuario está inactivo. Contactá al administrador.")
     token = create_access_token(user["id"], user["email"], user["role"])

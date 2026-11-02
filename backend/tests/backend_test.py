@@ -29,7 +29,7 @@ def token(s):
     data = r.json()
     assert "token" in data and "user" in data
     assert data["user"]["role"] == "admin"
-    assert len(data["user"]["permissions"]) == 16
+    assert len(data["user"]["permissions"]) == 17  # +read_contacts (iteration 8)
     for p in ["manage_users", "upload", "approve", "archive"]:
         assert p in data["user"]["permissions"]
     return data["token"]
@@ -108,7 +108,7 @@ class TestAuth:
         d = r.json()
         assert d["email"] == ADMIN_EMAIL
         assert d["role"] == "admin"
-        assert len(d["permissions"]) == 16
+        assert len(d["permissions"]) == 17
 
 
 # ---------- Admin protected ----------
