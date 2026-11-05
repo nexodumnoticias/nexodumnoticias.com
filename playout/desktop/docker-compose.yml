@@ -1,0 +1,25 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:1.15.3
+    restart: unless-stopped
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    ports:
+      - "127.0.0.1:1935:1935"   # OBS en esta misma computadora
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+  engine:
+    build: .
+    restart: unless-stopped
+    depends_on: [mediamtx]
+    env_file: .env
+    environment:
+      - MEDIAMTX_API=http://mediamtx:9997
+      - LIVE_INPUT_URL=rtmp://mediamtx:1935/live/studio
+      - PROGRAM_URL=rtmp://mediamtx:1935/program
+    volumes:
+      - cache:/var/lib/nexodum/cache
+    logging: { driver: json-file, options: { max-size: "10m", max-file: "5" } }
+
+volumes:
+  cache:

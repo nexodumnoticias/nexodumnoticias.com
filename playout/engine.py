@@ -15,11 +15,13 @@ import signal
 import subprocess
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
+UA = f"NEXODUM-TV-Playout/{VERSION} (+https://nexodumnoticias.com)"
 API = os.environ["NEXODUM_API"].rstrip("/")            # ej. https://nexodumnoticias.com/api
 TOKEN = os.environ["PLAYOUT_TOKEN"]
 FFMPEG = os.environ.get("FFMPEG_BIN", "ffmpeg")
@@ -51,7 +53,7 @@ def now_utc():
 
 
 def api(method, path, body=None, timeout=10):
-    req = urllib.request.Request(f"{API}{path}", method=method, headers={"X-Playout-Token": TOKEN, "Content-Type": "application/json"},
+    req = urllib.request.Request(f"{API}{path}", method=method, headers={"X-Playout-Token": TOKEN, "Content-Type": "application/json", "User-Agent": UA},
                                  data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode())
@@ -86,7 +88,8 @@ class Cache:
         try:
             full = url if url.startswith("http") else API.rsplit("/api", 1)[0] + url
             tmp = p + ".part"
-            with urllib.request.urlopen(full, timeout=60) as r, open(tmp, "wb") as f:
+            req = urllib.request.Request(full, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as r, open(tmp, "wb") as f:
                 shutil.copyfileobj(r, f, 1024 * 1024)
             os.replace(tmp, p)
             log.info("Cache: descargado %s", url)
@@ -288,6 +291,7 @@ class Engine:
         self.since = now_utc().isoformat()
         self.boot = time.monotonic()
         self.stop_flag = False
+        self.revoked = False
 
     def failed_ids(self):
         t = time.monotonic()
@@ -302,7 +306,20 @@ class Engine:
             self.plan = api("GET", f"/tv/playout/plan?{q}")
             self.plan_fetched = time.monotonic()
             self.api_ok = True
+            self.revoked = False
+            if self.last_error.startswith("API:"):
+                self.last_error = ""
             self.cache.prefetch(self.plan.get("prefetch", []))
+        except urllib.error.HTTPError as e:
+            self.api_ok = False
+            if e.code == 401:
+                # Token anulado: esta instalación fue reemplazada (p. ej. migración a otra computadora)
+                if not self.revoked:
+                    log.error("Token anulado desde el panel: se detiene la emisión de esta computadora")
+                self.revoked = True
+            else:
+                self.last_error = f"API: HTTP {e.code}"
+                log.warning("No se pudo leer la programación: HTTP %s", e.code)
         except Exception as e:  # noqa: BLE001
             self.api_ok = False
             self.last_error = f"API: {e}"
@@ -345,6 +362,11 @@ class Engine:
 
     def tick(self):
         self.refresh()
+        if self.revoked:
+            self.feed.stop()
+            self.uplink.check("")
+            self.program.check("")
+            return
         self.program.check(PROGRAM_URL)
         if self.program.flowing():
             self.uplink.check(self.output_url())
@@ -380,6 +402,9 @@ class Engine:
 
     def heartbeat(self):
         while not self.stop_flag:
+            if self.revoked:
+                time.sleep(15)
+                continue
             info = self.feed.info or {}
             body = {"mode": info.get("mode", "slate"), "title": info.get("title"), "video_id": info.get("video_id"),
                     "origin": info.get("origin", ""), "since": self.since, "output_ok": self.program.ok() and (self.uplink.ok() or not self.uplink.url),

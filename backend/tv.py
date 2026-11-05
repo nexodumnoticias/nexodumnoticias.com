@@ -4,6 +4,8 @@ import re
 import uuid
 import asyncio
 import hashlib
+import io
+import zipfile
 import hmac
 import secrets
 import requests
@@ -579,6 +581,34 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
             "playout_token_hash": hashlib.sha256(token.encode()).hexdigest(), "playout_token_at": iso(now_utc())}})
         await audit(user, "generar token del servidor de emisión", "settings")
         return {"token": token}
+
+    @router.post("/admin/tv/playout/kit")
+    async def playout_kit(request: Request, user: dict = Depends(need("tv_admin"))):
+        """Paquete listo para instalar en la computadora de emisión (incluye un token nuevo)."""
+        root = Path(__file__).resolve().parent.parent / "playout"
+        if not (root / "engine.py").exists():
+            raise HTTPException(status_code=404, detail="Los archivos del servidor de emisión no están disponibles en este entorno")
+        token = secrets.token_urlsafe(32)
+        await get_settings()
+        await db.tv_settings.update_one({"key": "channel"}, {"$set": {
+            "playout_token_hash": hashlib.sha256(token.encode()).hexdigest(), "playout_token_at": iso(now_utc())}})
+        proto = request.headers.get("x-forwarded-proto", "https").split(",")[0].strip()
+        host = request.headers.get("x-forwarded-host") or request.headers.get("host")
+        env = (f"NEXODUM_API={proto}://{host}/api\nPLAYOUT_TOKEN={token}\nOUTPUT_URL=\nOBS_PASSWORD=\n"
+               "VIDEO_BITRATE=3000k\nX264_PRESET=veryfast\nCACHE_MAX_GB=15\n")
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            for name in ("engine.py", "Dockerfile", "mediamtx.yml.template"):
+                z.write(root / name, f"NEXODUM-TV/{name}")
+            for f in (root / "desktop").iterdir():
+                data = f.read_bytes()
+                if f.suffix in (".bat", ".ps1", ".txt"):
+                    data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+                z.writestr(f"NEXODUM-TV/{f.name}", data)
+            z.writestr("NEXODUM-TV/.env", env)
+        await audit(user, "descargar kit del servidor de emisión (token renovado)", "settings")
+        return Response(buf.getvalue(), media_type="application/zip",
+                        headers={"Content-Disposition": 'attachment; filename="NEXODUM-TV-emision.zip"'})
 
     @router.get("/admin/tv/playout/status")
     async def playout_status(user: dict = Depends(need("tv_manage"))):

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { Server, KeyRound, Copy, RefreshCw } from "lucide-react";
+import { Server, KeyRound, Copy, RefreshCw, Download } from "lucide-react";
 import { toast } from "sonner";
 import api, { formatApiErrorDetail } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -26,6 +26,18 @@ export default function TvPlayout() {
     if (st?.has_token && !window.confirm("El token actual dejará de funcionar y habrá que actualizar el servidor. ¿Continuar?")) return;
     try { const { data } = await api.post("/admin/tv/playout/token"); setToken(data.token); load(); }
     catch (e) { toast.error(formatApiErrorDetail(e.response?.data?.detail)); }
+  };
+  const downloadKit = async () => {
+    if (st?.has_token && !window.confirm("Se genera un token nuevo: una instalación anterior dejará de conectarse. ¿Continuar?")) return;
+    try {
+      const { data } = await api.post("/admin/tv/playout/kit", null, { responseType: "blob" });
+      const url = URL.createObjectURL(data);
+      const a = document.createElement("a");
+      a.href = url; a.download = "NEXODUM-TV-emision.zip"; a.click();
+      URL.revokeObjectURL(url);
+      toast.success("Kit descargado. Descomprimilo y ejecutá INICIAR-WINDOWS.bat");
+      load();
+    } catch (e) { toast.error("No se pudo generar el kit"); }
   };
   if (!st) return <p className="text-sm text-gray-400">Cargando…</p>;
   const hb = st.heartbeat || {};
@@ -63,7 +75,11 @@ export default function TvPlayout() {
               <button onClick={() => { navigator.clipboard.writeText(token); toast.success("Copiado"); }} className="p-2 border rounded" data-testid="tv-playout-token-copy"><Copy size={14} /></button>
             </div>
           )}
-          <button onClick={newToken} className="px-4 py-2 text-sm rounded-md bg-nx-dark text-white font-semibold" data-testid="tv-playout-token-generate">{st.has_token ? "Regenerar token" : "Generar token"}</button>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={downloadKit} className="px-4 py-2 text-sm rounded-md bg-nx-orange text-white font-semibold inline-flex items-center gap-2" data-testid="tv-playout-kit-download"><Download size={14} />Descargar kit para la computadora de emisión</button>
+            <button onClick={newToken} className="px-4 py-2 text-sm rounded-md bg-nx-dark text-white font-semibold" data-testid="tv-playout-token-generate">{st.has_token ? "Regenerar token" : "Generar token"}</button>
+          </div>
+          <p className="text-xs text-gray-500">El kit ya incluye la dirección del panel y un token nuevo. Al ejecutarlo solo pide la clave de transmisión de YouTube, que queda guardada únicamente en esa computadora.</p>
           <p className="text-xs text-gray-500">Activá la señal 24/7 y cargá el ID del canal de YouTube en «Configuración técnica».</p>
         </div>
       )}

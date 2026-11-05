@@ -1,0 +1,31 @@
+NEXODUM TV — Servidor de emisión 24/7 en esta computadora
+==========================================================
+
+ANTES DE INSTALAR (no modifica nada)
+  Windows: doble clic en COMPROBAR-COMPATIBILIDAD.bat
+  Mac/Linux: bash comprobar-mac-linux.sh
+  Se genera "informe-compatibilidad.txt". Si dice NO COMPATIBLE, enviá ese informe.
+
+INSTALAR Y EMITIR
+1. Instalá y abrí Docker Desktop (gratis para empresas chicas):
+   https://www.docker.com/products/docker-desktop/
+   En Settings > General activá "Start Docker Desktop when you sign in".
+2. Windows: doble clic en INICIAR-WINDOWS.bat
+   Mac/Linux: bash iniciar-mac-linux.sh
+3. Pegá la clave de transmisión de YouTube Studio cuando la pida.
+   Queda solo en esta computadora (archivo .env). No compartas este archivo.
+El kit no cambia contraseñas, usuarios ni políticas del equipo.
+Durante la prueba mantené la computadora encendida, sin suspenderse y con Internet.
+
+DETENER
+  Windows: DETENER-WINDOWS.bat     Mac/Linux: docker compose down
+
+PASAR A OTRA COMPUTADORA (por ejemplo, de la del trabajo a la personal)
+1. En la computadora nueva: comprobá compatibilidad (ver arriba).
+2. En el panel: NEXODUM TV > Emisión 24/7 > "Descargar kit" (genera un token nuevo).
+3. En la computadora nueva: instalá Docker Desktop y ejecutá INICIAR con el kit nuevo.
+4. En la computadora anterior: ejecutá DETENER-WINDOWS.bat y borrá la carpeta (contiene la clave).
+   Aunque te olvides, al generar el kit nuevo la instalación anterior deja de emitir sola
+   (su token queda anulado), así YouTube nunca recibe dos señales a la vez.
+
+Ver avisos: docker compose logs -f engine

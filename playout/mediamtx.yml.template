@@ -42,3 +42,4 @@ authInternalUsers:
 paths:
   live/studio:
   program:
+    overridePublisher: no
