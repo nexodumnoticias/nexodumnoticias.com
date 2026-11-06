@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe, Users, Tv } from "lucide-react";
+import { LayoutDashboard, FilePlus2, Mail, LogOut, Globe, Users, Tv, Youtube } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
 
@@ -8,6 +8,7 @@ const NAV = [
   { label: "Panel", path: "/redaccion-nexodum", icon: LayoutDashboard, testid: "admin-nav-panel" },
   { label: "Nuevo artículo", path: "/redaccion-nexodum/nuevo", icon: FilePlus2, testid: "admin-nav-nuevo" },
   { label: "NEXODUM TV", path: "/redaccion-nexodum/tv", icon: Tv, testid: "admin-nav-tv", perm: "tv_view" },
+  { label: "YouTube", path: "/redaccion-nexodum/youtube", icon: Youtube, testid: "admin-nav-youtube", perm: "youtube_admin" },
   { label: "Redacción", path: "/redaccion-nexodum/usuarios", icon: Users, testid: "admin-nav-usuarios", perm: "manage_users" },
   { label: "Mensajes", path: "/redaccion-nexodum/mensajes", icon: Mail, testid: "admin-nav-mensajes", perm: "read_contacts" },
 ];

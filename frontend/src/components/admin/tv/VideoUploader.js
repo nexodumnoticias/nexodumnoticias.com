@@ -6,12 +6,15 @@ import { Progress } from "@/components/ui/progress";
 
 const CHUNK = 4 * 1024 * 1024;
 
-function readDuration(file) {
+function readMeta(file) {
   return new Promise((resolve) => {
     const v = document.createElement("video");
     v.preload = "metadata";
-    v.onloadedmetadata = () => { resolve(Math.round(v.duration) || 0); URL.revokeObjectURL(v.src); };
-    v.onerror = () => resolve(0);
+    v.onloadedmetadata = () => {
+      resolve({ duration: Math.round(v.duration) || 0, width: v.videoWidth || 0, height: v.videoHeight || 0 });
+      URL.revokeObjectURL(v.src);
+    };
+    v.onerror = () => resolve({ duration: 0, width: 0, height: 0 });
     v.src = URL.createObjectURL(file);
   });
 }
@@ -25,7 +28,7 @@ export default function VideoUploader({ onUploaded }) {
     if (!file) return;
     try {
       setProgress(0);
-      const duration = await readDuration(file);
+      const meta = await readMeta(file);
       const { data } = await api.post("/admin/tv/upload/init", { filename: file.name, size: file.size });
       const total = Math.ceil(file.size / CHUNK);
       for (let i = 0; i < total; i += 1) {
@@ -38,7 +41,7 @@ export default function VideoUploader({ onUploaded }) {
       }
       const res = await api.post("/admin/tv/upload/complete", { upload_id: data.upload_id });
       setProgress(100);
-      onUploaded({ url: res.data.url, duration });
+      onUploaded({ url: res.data.url, path: res.data.path, ...meta, size: file.size, filename: file.name });
       toast.success("Video subido");
     } catch (e) {
       toast.error(formatApiErrorDetail(e.response?.data?.detail) || "No se pudo subir el video");

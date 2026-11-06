@@ -6,7 +6,16 @@
     <atom:link href="https://nexodumnoticias.com/api/rss.xml" rel="self" type="application/rss+xml" />
     <description>Historias que nos conectan. Medio de comunicación independiente.</description>
     <language>es-AR</language>
-    <lastBuildDate>Thu, 05 Nov 2026 16:20:38 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 06 Nov 2026 13:02:59 +0000</lastBuildDate>
+    <item>
+      <title>PRUEBA YT — Nota con video propio</title>
+      <link>https://nexodumnoticias.com/actualidad/prueba-yt-nota-con-video-propio</link>
+      <guid isPermaLink="true">https://nexodumnoticias.com/actualidad/prueba-yt-nota-con-video-propio</guid>
+      <pubDate>Fri, 06 Nov 2026 13:02:20 +0000</pubDate>
+      <description>Prueba de publicación automática.</description>
+      <author>Martina Pérez</author>
+      <category>actualidad</category>
+    </item>
     <item>
       <title>Comunidades que transforman sus ciudades desde el trabajo colectivo</title>
       <link>https://nexodumnoticias.com/actualidad/comunidades-que-transforman-sus-ciudades-desde-el-trabajo-colectivo</link>
@@ -446,15 +455,6 @@
       <pubDate>Tue, 14 Jul 2026 15:16:09 +0000</pubDate>
       <description>Imágenes de un encuentro que reúne gastronomía, música y tradiciones de distintas comunidades.</description>
       <author>Valentina Ríos</author>
-      <category>multimedia</category>
-    </item>
-    <item>
-      <title>Entrevista audiovisual: la palabra de una referente comunitaria</title>
-      <link>https://nexodumnoticias.com/multimedia/entrevista-audiovisual-la-palabra-de-una-referente-comunitaria</link>
-      <guid isPermaLink="true">https://nexodumnoticias.com/multimedia/entrevista-audiovisual-la-palabra-de-una-referente-comunitaria</guid>
-      <pubDate>Mon, 13 Jul 2026 12:16:09 +0000</pubDate>
-      <description>Una conversación filmada sobre el trabajo diario de construir comunidad.</description>
-      <author>Martín Aguirre</author>
       <category>multimedia</category>
     </item>
   </channel>

@@ -194,6 +194,13 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
             return user
         return checker
 
+    def need_any(*wanted):
+        async def checker(user: dict = Depends(get_current_user)) -> dict:
+            if not perms(user) & set(wanted):
+                raise HTTPException(status_code=403, detail="No tenés permisos para subir videos")
+            return user
+        return checker
+
     async def audit(user, action, target_type="", target_id="", detail=""):
         await db.tv_audit.insert_one({
             "id": str(uuid.uuid4()), "at": iso(now_utc()), "user_id": user["id"], "user_name": user.get("name", ""),
@@ -654,7 +661,7 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
 
     # -------- chunked video upload + range streaming --------
     @router.post("/admin/tv/upload/init")
-    async def upload_init(body: dict, user: dict = Depends(need("tv_prepare"))):
+    async def upload_init(body: dict, user: dict = Depends(need_any("tv_prepare", "upload"))):
         name = str(body.get("filename", ""))
         size = int(body.get("size", 0))
         ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
@@ -669,7 +676,7 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
 
     @router.post("/admin/tv/upload/chunk")
     async def upload_chunk(upload_id: str = Form(...), index: int = Form(...), file: UploadFile = File(...),
-                           user: dict = Depends(need("tv_prepare"))):
+                           user: dict = Depends(need_any("tv_prepare", "upload"))):
         up = await db.tv_uploads.find_one({"id": upload_id, "user_id": user["id"]})
         if not up:
             raise HTTPException(status_code=404, detail="Subida no encontrada")
@@ -683,7 +690,7 @@ def build_tv_router(db, get_current_user, role_permissions, put_object, get_obje
         return {"ok": True, "next_index": index + 1}
 
     @router.post("/admin/tv/upload/complete")
-    async def upload_complete(body: dict, user: dict = Depends(need("tv_prepare"))):
+    async def upload_complete(body: dict, user: dict = Depends(need_any("tv_prepare", "upload"))):
         upload_id = str(body.get("upload_id", ""))
         up = await db.tv_uploads.find_one({"id": upload_id, "user_id": user["id"]})
         if not up:

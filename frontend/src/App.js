@@ -7,6 +7,7 @@ import Layout from "@/components/Layout";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import EnVivo from "@/pages/EnVivo";
 import TvAdmin from "@/pages/admin/TvAdmin";
+import AdminYouTube from "@/pages/admin/AdminYouTube";
 
 import Home from "@/pages/Home";
 import CategoryPage from "@/pages/CategoryPage";
@@ -40,6 +41,7 @@ function App() {
             <Route path="/redaccion-nexodum/editar/:id" element={<ProtectedRoute><ArticleEditor /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/tv" element={<ProtectedRoute><TvAdmin /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/youtube" element={<ProtectedRoute><AdminYouTube /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
             {/* Public site */}

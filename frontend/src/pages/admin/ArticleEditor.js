@@ -6,6 +6,7 @@ import { useAuth } from "@/context/AuthContext";
 import AdminLayout from "@/components/admin/AdminLayout";
 import ImageUploader from "@/components/admin/ImageUploader";
 import ArticlePreview from "@/components/admin/ArticlePreview";
+import ArticleVideoFile from "@/components/admin/ArticleVideoFile";
 import { CATEGORY_META, TYPE_LABELS } from "@/lib/constants";
 import { toYoutubeEmbed, ARTICLE_STATES } from "@/lib/media";
 import { toast } from "sonner";
@@ -27,6 +28,7 @@ const emptyArticle = {
   title: "", subtitle: "", excerpt: "", content: [{ type: "paragraph", text: "" }],
   category: "actualidad", subcategory: "", author: "", author_role: "", author_avatar: "", author_bio: "",
   image: "", image_caption: "", image_alt: "", image_credit: "", gallery: [], video: "", sources: [], tags: [],
+  video_file: {}, video_rights: false, video_rights_holder: "", video_credit: "",
   featured: false, breaking: false, status: "draft", type: "noticia", is_demo: false,
 };
 
@@ -128,6 +130,8 @@ export default function ArticleEditor() {
               <div className="aspect-video rounded-md overflow-hidden bg-black"><iframe className="w-full h-full" src={toYoutubeEmbed(form.video)} title="preview" allowFullScreen /></div>
             )}
           </div>
+
+          <ArticleVideoFile form={form} set={set} />
 
           {/* Body blocks */}
           <div className="border border-gray-200 rounded-lg p-5 bg-white">

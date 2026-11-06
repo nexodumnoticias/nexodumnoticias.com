@@ -23,6 +23,7 @@ import bcrypt
 from datetime import datetime, timezone, timedelta
 
 from tv import build_tv_router, seed_tv
+from youtube import build_youtube_router
 from seed_data import generate_articles, AUTHORS, OPINION_AUTHORS, slugify
 
 mongo_url = os.environ['MONGO_URL']
@@ -78,7 +79,7 @@ def get_object(path: str):
 # Role -> permissions architecture
 ROLE_PERMISSIONS = {
     "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections", "read_contacts",
-              "tv_admin", "tv_manage", "tv_prepare", "tv_view"},
+              "tv_admin", "tv_manage", "tv_prepare", "tv_view", "youtube_admin"},
     "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload", "read_contacts",
                "tv_manage", "tv_prepare", "tv_view"},
     "producer": {"create", "submit", "upload", "tv_prepare", "tv_view"},
@@ -152,6 +153,9 @@ def require_permission(perm: str):
     return checker
 
 
+yt_router, yt_on_published, yt_startup = build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, logger)
+
+
 # ---------------- Models ----------------
 class LoginRequest(BaseModel):
     email: EmailStr
@@ -182,6 +186,10 @@ class ArticleIn(BaseModel):
     image_credit: str = ""
     gallery: List[Any] = Field(default_factory=list)
     video: str = ""
+    video_file: dict = Field(default_factory=dict)
+    video_rights: bool = False
+    video_rights_holder: str = ""
+    video_credit: str = ""
     sources: List[str] = Field(default_factory=list)
     tags: List[str] = Field(default_factory=list)
     featured: bool = False
@@ -216,6 +224,23 @@ class ContactIn(BaseModel):
 def compute_reading_time(content: List[dict]) -> int:
     words = sum(len(b.get("text", "").split()) for b in content)
     return max(2, round(words / 180) + 2)
+
+
+async def clean_video_file(vf: dict) -> dict:
+    """Video propio de la nota: solo archivos subidos al almacenamiento del sitio."""
+    path = str((vf or {}).get("path") or "").strip()
+    if not path:
+        return {}
+    if not await db.files.find_one({"storage_path": path, "is_deleted": False, "kind": "tv_video"}):
+        raise HTTPException(status_code=400, detail="El archivo de video no existe en el almacenamiento del sitio")
+
+    def num(k):
+        try:
+            return max(0, int(float(vf.get(k) or 0)))
+        except (TypeError, ValueError):
+            return 0
+    return {"path": path, "url": f"/api/tv/media/{path}", "duration": num("duration"), "width": num("width"),
+            "height": num("height"), "size": num("size"), "filename": str(vf.get("filename") or "")[:200]}
 
 
 def article_out(a: dict) -> dict:
@@ -380,6 +405,7 @@ async def admin_create(payload: ArticleIn, user: dict = Depends(require_permissi
         status = "in_review" if "submit" in perms else "draft"
     now = datetime.now(timezone.utc).isoformat()
     doc = payload.model_dump()
+    doc["video_file"] = await clean_video_file(payload.video_file)
     doc.update({
         "id": str(uuid.uuid4()),
         "slug": slugify(payload.title) or str(uuid.uuid4())[:8],
@@ -401,6 +427,8 @@ async def admin_create(payload: ArticleIn, user: dict = Depends(require_permissi
         doc["slug"] = f"{doc['slug']}-{str(uuid.uuid4())[:5]}"
     await db.articles.insert_one(doc)
     doc.pop("_id", None)
+    if status == "published":
+        await yt_on_published(doc["id"])
     return doc
 
 
@@ -417,6 +445,7 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
     if status == "approved" and existing.get("status") != "approved" and "approve" not in perms:
         status = existing.get("status", "draft")
     update = payload.model_dump()
+    update["video_file"] = await clean_video_file(payload.video_file)
     update.update({
         "status": status,
         "updated_at": datetime.now(timezone.utc).isoformat(),
@@ -426,6 +455,8 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
         update["published_at"] = datetime.now(timezone.utc).isoformat()
     await db.articles.update_one({"id": article_id}, {"$set": update})
     a = await db.articles.find_one({"id": article_id}, {"_id": 0})
+    if status == "published":
+        await yt_on_published(article_id)
     return a
 
 
@@ -440,6 +471,8 @@ async def _transition(article_id: str, new_status: str, user: dict, note: str = 
     if new_status == "published":
         upd["published_at"] = existing.get("published_at") or datetime.now(timezone.utc).isoformat()
     await db.articles.update_one({"id": article_id}, {"$set": upd})
+    if new_status == "published":
+        await yt_on_published(article_id)
     return {"ok": True, "status": new_status}
 
 
@@ -615,6 +648,7 @@ async def rss_feed_api():
 
 app.include_router(api_router)
 app.include_router(build_tv_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger))
+app.include_router(yt_router)
 
 _cors_origins = [o.strip() for o in os.environ['CORS_ORIGINS'].split(',') if o.strip()]
 app.add_middleware(
@@ -738,6 +772,7 @@ async def startup():
     await db.tv_upload_chunks.create_index([("upload_id", 1), ("index", 1)])
     await db.tv_playout_log.create_index("created", expireAfterSeconds=30 * 86400)
     await seed_tv(db)
+    await yt_startup()
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})

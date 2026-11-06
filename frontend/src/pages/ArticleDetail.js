@@ -7,6 +7,7 @@ import NewsCard, { CategoryBadge } from "@/components/NewsCard";
 import { CATEGORY_META, TYPE_LABELS, formatDate, formatTime } from "@/lib/constants";
 import { toYoutubeEmbed } from "@/lib/media";
 import { toast } from "sonner";
+import { mediaSrc } from "@/lib/tv";
 
 function Block({ block }) {
   if (block.type === "subtitle") return <h2>{block.text}</h2>;
@@ -115,6 +116,9 @@ export default function ArticleDetail() {
           <div className="aspect-video rounded-md overflow-hidden bg-black">
             <iframe className="w-full h-full" src={toYoutubeEmbed(article.video)} title={article.title} allowFullScreen data-testid="article-video" />
           </div>
+        ) : article.video_file?.url ? (
+          <video src={mediaSrc(article.video_file.url)} poster={article.image || undefined} controls playsInline preload="metadata"
+            className={`rounded-md bg-black ${article.video_file.height > article.video_file.width ? "max-h-[80vh] mx-auto" : "w-full"}`} data-testid="article-video-file" />
         ) : (
           <img src={article.image} alt={article.image_alt || article.title} className="w-full rounded-md" />
         )}
