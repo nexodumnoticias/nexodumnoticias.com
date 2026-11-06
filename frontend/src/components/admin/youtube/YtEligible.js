@@ -33,7 +33,7 @@ export default function YtEligible({ status, reload, tick }) {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border text-xs font-semibold disabled:opacity-40" data-testid={`yt-test-upload-${a.id}`}>
                   <FlaskConical size={13} />Prueba privada
                 </button>)}
-                <button type="button" disabled={!connected || !status.settings.test_ok} onClick={() => act(`/admin/youtube/publish/${a.id}`, "Publicación en cola")}
+                <button type="button" disabled={!connected} onClick={() => act(`/admin/youtube/publish/${a.id}`, "Publicación en cola")}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-red-600 text-white text-xs font-semibold disabled:opacity-40" data-testid={`yt-publish-${a.id}`}>
                   <UploadCloud size={13} />Publicar en YouTube
                 </button>

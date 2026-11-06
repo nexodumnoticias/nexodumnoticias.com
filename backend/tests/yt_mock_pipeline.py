@@ -94,12 +94,12 @@ async def main():
     await on_pub("a1")
     assert await db.yt_jobs.count_documents({}) == 0, "no debe encolar sin publicación automática"
     await db.yt_settings.update_one({"key": "main"}, {"$set": {"key": "main", "auto_publish": True, "default_privacy": "unlisted",
-                                                               "shorts_auto": True, "add_to_tv": True, "test_ok": True}}, upsert=True)
+                                                               "shorts_auto": True, "add_to_tv": True, "test_ok": False}}, upsert=True)
     await on_pub("a1")
     await on_pub("a1")
     assert await db.yt_jobs.count_documents({}) == 1, "duplicado"
     job = await db.yt_jobs.find_one({}, {"_id": 0})
-    assert job["is_short"] and job["title"].endswith("#Shorts") and job["privacy"] == "unlisted", job
+    assert job["is_short"] and job["title"].endswith("#Shorts") and job["privacy"] == "private" and job["first_validation"], job
     assert "Martina Pérez" in job["description"] and "nexodumnoticias.com/actualidad/puerto-zarate" in job["description"]
     # Acceder al worker interno: process via closure del router no expuesta -> usar endpoint lógico duplicando el ciclo
     process = None
@@ -129,7 +129,13 @@ async def main():
     assert a["youtube"]["video_id"] == "VID123"
     tv = await db.tv_videos.find_one({"id": j["tv_video_id"]})
     assert tv and tv["status"] == "pending" and not tv["in_continuity"], tv
-    assert state["meta"]["status"]["privacyStatus"] == "unlisted"
+    assert state["meta"]["status"]["privacyStatus"] == "private"
+    s = await db.yt_settings.find_one({"key": "main"})
+    assert s["test_ok"], "la primera publicación verificada debe validar el entorno"
+    await db.articles.insert_one({**art, "id": "a2", "slug": "otra", "video_file": {**art["video_file"], "path": "p/v2.mp4"}})
+    await on_pub("a2")
+    j2 = await db.yt_jobs.find_one({"article_id": "a2"})
+    assert j2["privacy"] == "unlisted" and not j2["first_validation"], j2
     print("OK: cola, reanudación tras corte, verificación, enlace en la noticia y videoteca TV pendiente")
     await client.drop_database("yt_mock_test")
 

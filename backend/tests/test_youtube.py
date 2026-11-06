@@ -18,6 +18,12 @@ ADMIN = {"email": "admin@nexodum.com", "password": "Martina2013"}
 EDITOR = {"email": "editor@nexodum.com", "password": "editor123"}
 CREATED_USERS, CREATED_ARTICLES = [], []
 
+_tok = requests.post(f"{API}/auth/login", json=ADMIN, timeout=20).json().get("token", "")
+_st = requests.get(f"{API}/admin/youtube/status", headers={"Authorization": f"Bearer {_tok}"}, timeout=20).json()
+# Con el canal real conectado esta suite subiría videos reales y cambiaría la configuración: se omite.
+pytestmark = pytest.mark.skipif((_st.get("auth") or {}).get("state") == "connected",
+                                reason="YouTube real conectado: usar tests/yt_mock_pipeline.py")
+
 
 def login(creds):
     r = requests.post(f"{API}/auth/login", json=creds, timeout=20)

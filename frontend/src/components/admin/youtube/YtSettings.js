@@ -26,8 +26,8 @@ export default function YtSettings({ status, reload }) {
   return (
     <section className="bg-white border rounded-lg p-6" data-testid="yt-settings">
       <h2 className="font-bold mb-2">Configuración</h2>
-      <Row title="Publicación automática" hint={f.test_ok ? "Al publicar una noticia con video propio autorizado, se sube sola a YouTube" : "Se habilita después de una prueba privada satisfactoria"}>
-        <Switch checked={!!f.auto_publish} disabled={!f.test_ok && !f.auto_publish} onCheckedChange={(v) => save({ auto_publish: v })} data-testid="yt-auto-publish-switch" />
+      <Row title="Publicación automática" hint={f.test_ok ? "Al publicar una noticia con video propio autorizado, se sube sola a YouTube" : "Sin validación en este entorno: el primer video se sube en privado y, al verificarse, los siguientes usan la visibilidad predeterminada"}>
+        <Switch checked={!!f.auto_publish} disabled={status.auth?.state !== "connected" && !f.auto_publish} onCheckedChange={(v) => save({ auto_publish: v })} data-testid="yt-auto-publish-switch" />
       </Row>
       <Row title="Visibilidad predeterminada" hint="Las pruebas siempre se suben en privado">
         <Select value={f.default_privacy} onValueChange={(v) => save({ default_privacy: v })}>

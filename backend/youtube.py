@@ -339,8 +339,6 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
         if data["auto_publish"] and not s.get("auto_publish"):
             if not auth or auth.get("state") != "connected":
                 raise HTTPException(status_code=400, detail="Conectá YouTube antes de activar la publicación automática")
-            if not s.get("test_ok"):
-                raise HTTPException(status_code=400, detail="Primero completá una prueba privada satisfactoria")
         if auth and data["expected_channel_id"] and data["expected_channel_id"] != auth.get("channel_id"):
             raise HTTPException(status_code=400, detail="El canal oficial no coincide con el canal conectado")
         await db.yt_settings.update_one({"key": "main"}, {"$set": data})
@@ -360,6 +358,7 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
         if existing:
             return existing
         is_short = classify_short(vf, s.get("shorts_auto", True))
+        first = not test and not s.get("test_ok")
         meta = build_metadata(article, is_short)
         status, note = "pending", ""
         other = await db.yt_jobs.find_one({"file_path": vf.get("path"), "article_id": {"$ne": article["id"]}, "test": {"$ne": True}})
@@ -371,7 +370,8 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
                "article_link": meta["link"], "file_path": vf.get("path"), "file_size": int(vf.get("size") or 0),
                "duration": int(vf.get("duration") or 0), "width": int(vf.get("width") or 0), "height": int(vf.get("height") or 0),
                "title": meta["title"], "description": meta["description"], "tags": meta["tags"], "author": meta["author"],
-               "privacy": "private" if test else privacy, "is_short": is_short, "test": test, "status": status,
+               "privacy": "private" if (test or first) else privacy, "is_short": is_short, "test": test,
+               "first_validation": first, "status": status,
                "review_note": note, "attempts": 0, "next_attempt_at": iso(now_utc()), "last_error": "",
                "youtube_id": "", "youtube_url": "", "verified": False, "yt_upload_status": "", "tv_video_id": "",
                "created_by": created_by, "created_at": iso(now_utc()), "updated_at": iso(now_utc()), "log": []}
@@ -379,7 +379,8 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
             await db.yt_jobs.insert_one(dict(job))
         except Exception:  # duplicate key race
             return await db.yt_jobs.find_one({"dedupe_key": dedupe}, {"_id": 0})
-        await log_job(job["id"], "Trabajo creado" + (" (prueba privada)" if test else "") + (f" — {note}" if note else ""))
+        await log_job(job["id"], "Trabajo creado" + (" (prueba privada)" if test else "")
+                      + (" (primera publicación: se sube en privado como validación de este entorno)" if first else "") + (f" — {note}" if note else ""))
         await db.articles.update_one({"id": article["id"]}, {"$set": {"youtube.job_id": job["id"], "youtube.status": status}})
         return job
 
@@ -439,8 +440,6 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
     async def publish_now(article_id: str, user: dict = Depends(need_admin())):
         a = await load_eligible(article_id)
         s = await get_settings()
-        if not s.get("test_ok"):
-            raise HTTPException(status_code=400, detail="Primero completá una prueba privada satisfactoria")
         return job_out(await enqueue(a, s.get("default_privacy", "unlisted"), False, user.get("name", "")))
 
     @router.post("/admin/youtube/jobs/{job_id}/retry")
@@ -600,7 +599,7 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
             upd.update({"verified": True, "verified_at": iso(now_utc()), "attempts": 0})
             await db.yt_jobs.update_one({"id": job["id"]}, {"$set": upd})
             await log_job(job["id"], f"Verificado en YouTube: procesado ({st.get('privacyStatus', '')})")
-            if job.get("test"):
+            if job.get("test") or job.get("first_validation"):
                 await db.yt_settings.update_one({"key": "main"}, {"$set": {"test_ok": True, "test_ok_at": iso(now_utc())}})
             return
         if up in ("rejected", "failed", "deleted"):
