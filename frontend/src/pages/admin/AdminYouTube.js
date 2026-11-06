@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import api from "@/lib/api";
@@ -11,21 +11,35 @@ import { YT_STATES } from "@/lib/youtube";
 
 export default function AdminYouTube() {
   const [status, setStatus] = useState(null);
+  const [denied, setDenied] = useState(false);
   const [tick, setTick] = useState(0);
   const [params, setParams] = useSearchParams();
+  const shown = useRef("");
   const reload = useCallback(() => {
-    api.get("/admin/youtube/status").then((r) => setStatus(r.data)).catch(() => toast.error("No se pudo cargar YouTube"));
+    api.get("/admin/youtube/status").then((r) => setStatus(r.data)).catch((e) => {
+      if (e.response?.status === 403) setDenied(true); else toast.error("No se pudo cargar YouTube");
+    });
     setTick((t) => t + 1);
   }, []);
 
-  useEffect(() => { reload(); const t = setInterval(reload, 20000); return () => clearInterval(t); }, [reload]);
+  useEffect(() => {
+    if (denied) return undefined;
+    reload(); const t = setInterval(reload, 20000); return () => clearInterval(t);
+  }, [reload, denied]);
   useEffect(() => {
     const r = params.get("yt");
     if (!r) return;
     const msg = params.get("msg") || "";
-    if (r === "ok") toast.success(msg); else toast.error(msg);
+    if (shown.current !== r + msg) {
+      shown.current = r + msg;
+      if (r === "ok") toast.success(msg); else toast.error(msg);
+    }
     setParams({}, { replace: true });
   }, [params, setParams]);
+
+  if (denied) {
+    return <AdminLayout title="YouTube — Publicación automática"><p className="text-gray-500" data-testid="yt-no-permission">Solo el Administrador puede gestionar la publicación en YouTube.</p></AdminLayout>;
+  }
 
   return (
     <AdminLayout title="YouTube — Publicación automática">

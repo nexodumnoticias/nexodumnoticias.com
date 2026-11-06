@@ -226,13 +226,19 @@ def compute_reading_time(content: List[dict]) -> int:
     return max(2, round(words / 180) + 2)
 
 
-async def clean_video_file(vf: dict) -> dict:
+async def clean_video_file(vf: dict, user: dict, existing: Optional[dict] = None) -> dict:
     """Video propio de la nota: solo archivos subidos al almacenamiento del sitio."""
     path = str((vf or {}).get("path") or "").strip()
     if not path:
         return {}
-    if not await db.files.find_one({"storage_path": path, "is_deleted": False, "kind": "tv_video"}):
+    prev = (existing or {}).get("video_file") or {}
+    if path == prev.get("path"):
+        return prev
+    f = await db.files.find_one({"storage_path": path, "is_deleted": False, "kind": "tv_video"})
+    if not f:
         raise HTTPException(status_code=400, detail="El archivo de video no existe en el almacenamiento del sitio")
+    if f.get("uploaded_by") != user["id"] and "publish" not in ROLE_PERMISSIONS.get(user["role"], set()):
+        raise HTTPException(status_code=403, detail="Solo podés adjuntar videos que subiste vos")
 
     def num(k):
         try:
@@ -405,7 +411,7 @@ async def admin_create(payload: ArticleIn, user: dict = Depends(require_permissi
         status = "in_review" if "submit" in perms else "draft"
     now = datetime.now(timezone.utc).isoformat()
     doc = payload.model_dump()
-    doc["video_file"] = await clean_video_file(payload.video_file)
+    doc["video_file"] = await clean_video_file(payload.video_file, user)
     doc.update({
         "id": str(uuid.uuid4()),
         "slug": slugify(payload.title) or str(uuid.uuid4())[:8],
@@ -445,7 +451,7 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
     if status == "approved" and existing.get("status") != "approved" and "approve" not in perms:
         status = existing.get("status", "draft")
     update = payload.model_dump()
-    update["video_file"] = await clean_video_file(payload.video_file)
+    update["video_file"] = await clean_video_file(payload.video_file, user, existing)
     update.update({
         "status": status,
         "updated_at": datetime.now(timezone.utc).isoformat(),

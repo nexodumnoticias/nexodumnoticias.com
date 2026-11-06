@@ -284,6 +284,9 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
             await revoke(refresh)
             token_cache["access"] = None
             return back(False, f"La cuenta elegida corresponde al canal «{ch['snippet'].get('title', '')}», que no es el canal oficial de NEXODUM. No se guardó la conexión.")
+        prev_auth = await get_auth()
+        if not prev_auth or prev_auth.get("channel_id") != ch["id"]:
+            await db.yt_settings.update_one({"key": "main"}, {"$set": {"test_ok": False, "auto_publish": False}})
         await db.yt_auth.update_one({"key": "auth"}, {"$set": {
             "key": "auth", "state": "connected", "refresh_token_enc": fernet().encrypt(refresh.encode()).decode(),
             "channel_id": ch["id"], "channel_title": ch["snippet"].get("title", ""),
@@ -311,7 +314,7 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
             except InvalidToken:
                 pass
         await db.yt_auth.delete_one({"key": "auth"})
-        await db.yt_settings.update_one({"key": "main"}, {"$set": {"auto_publish": False}})
+        await db.yt_settings.update_one({"key": "main"}, {"$set": {"auto_publish": False, "test_ok": False}})
         token_cache["access"] = None
         return {"ok": True}
 
@@ -352,14 +355,14 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
     async def enqueue(article: dict, privacy: str, test: bool, created_by: str) -> dict:
         s = await get_settings()
         vf = article.get("video_file") or {}
-        dedupe = f"{article['id']}:{vf.get('path')}"
+        dedupe = f"{article['id']}:{vf.get('path')}:{'test' if test else 'pub'}"
         existing = await db.yt_jobs.find_one({"dedupe_key": dedupe}, {"_id": 0})
         if existing:
             return existing
         is_short = classify_short(vf, s.get("shorts_auto", True))
         meta = build_metadata(article, is_short)
         status, note = "pending", ""
-        other = await db.yt_jobs.find_one({"file_path": vf.get("path"), "article_id": {"$ne": article["id"]}})
+        other = await db.yt_jobs.find_one({"file_path": vf.get("path"), "article_id": {"$ne": article["id"]}, "test": {"$ne": True}})
         if other:
             status, note = "review", "Este archivo ya se usó en otra noticia: revisá antes de publicar para evitar duplicados"
         if not vf.get("width") or not vf.get("height"):
@@ -403,11 +406,13 @@ def build_youtube_router(db, get_current_user, ROLE_PERMISSIONS, get_object, log
         q = {"status": "published", "video_file.path": {"$nin": [None, ""]}, "video_rights": True}
         arts = await db.articles.find(q, {"_id": 0, "id": 1, "title": 1, "category": 1, "slug": 1, "video_file": 1,
                                           "published_at": 1, "author": 1}).sort("published_at", -1).to_list(200)
-        jobs = {j["article_id"] for j in await db.yt_jobs.find({}, {"article_id": 1}).to_list(5000)}
+        jobs = {j["article_id"] for j in await db.yt_jobs.find({"test": {"$ne": True}}, {"article_id": 1}).to_list(5000)}
+        tests = {j["article_id"] for j in await db.yt_jobs.find({"test": True}, {"article_id": 1}).to_list(5000)}
         s = await get_settings()
         out = []
         for a in arts:
             a["queued"] = a["id"] in jobs
+            a["tested"] = a["id"] in tests
             a["is_short"] = classify_short(a.get("video_file") or {}, s.get("shorts_auto", True))
             out.append(a)
         return {"items": out}

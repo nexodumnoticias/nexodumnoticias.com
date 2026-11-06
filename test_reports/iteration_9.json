@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 9: tested the 'YouTube — Publicación automática' feature on backend and frontend, plus regression checks. Real Google OAuth and uploads were not tested (no credentials). Backend: the new tests/test_youtube.py passes 17/17. The regression suites test_tv.py, test_security_playout.py and test_rss_feed.py pass 35/35. yt_mock_pipeline.py passes (queue, resume after a 503, verification, article link, TV library item set to pending). Verified: /admin/youtube/status returns 401 without a token, 403 for editor and journalist, and 200 for admin with configured=false, an https redirect_uri, auto_publish=false, default_privacy=unlisted and counts. PUT settings with auto_publish=true returns 400 and nothing is saved. default_privacy, shorts_auto and add_to_tv save and were restored afterwards. A bad privacy value returns 422. connect returns 400 'Faltan el ID de cliente...'. The callback with a bad state returns 302 to /redaccion-nexodum/youtube?yt=error. Articles: an invalid video_file path returns 400 on POST and on PUT. A valid tv_video path is saved sanitized (url forced to /api/tv/media/<path>, numbers coerced, extra keys dropped) and can be cleared. eligible lists only published articles with a video and rights=true, with is_short computed (the demo article shows as a Short). test-upload and publish return 400 when not connected and 404 for an unknown article. No job is created on publish while auto_publish is off. A journalist can use the TV chunked upload but gets 403 on POST /admin/tv/videos and on the YouTube endpoints. /api/articles, /api/rss.xml (valid RSS, including an article with a video) and /api/tv/now still work. Frontend: the YouTube nav appears only for admin; the editor role does not see it. The YouTube page shows the counts, connection card (Conectar disabled, setup guide with 2 redirect URIs), settings (auto-publish switch disabled and clicking does nothing; privacy options Privado/No listado/Público), eligible list (buttons disabled) and jobs filters (the active state works, empty state shown). The OAuth error redirect shows the error toast. Article editor: the video block, MP4 and WEBM uploads (preview, '0:04 · 360×640', 'Vertical · apto Shorts' label, Quitar returns to the uploader), the rights checkbox, holder and credit all work. Saving persists video_file and rights; they are still there after reopening the editor. Publishing works. The public article shows <video data-testid=article-video-file> (vertical styling, readyState 4) and the share buttons are present. Regression: home, /en-vivo, CMS dashboard filters and all 9 NEXODUM TV admin tabs load. No critical bugs. There are a few logic and UX issues for E1.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "youtube.enqueue (test-upload vs publish / auto-publish)", "issue": "The dedupe_key is article_id:video_path, the same for the private test job and the real job. After a private test of article X, POST /publish/X and the auto-publish hook return the existing private TEST job instead of creating an unlisted one. That job cannot be cancelled once it has a youtube_id. So the article used for the private test can never be published unlisted or public. Its eligible row also shows 'En la cola' for good. Fix: include the test flag (or privacy) in the dedupe_key, e.g. f\"{id}:{path}:{'test' if test else 'pub'}\", and in the eligible 'queued' check ignore test jobs."},
+      {"endpoint": "PUT /api/admin/articles/{id}", "issue": "clean_video_file re-validates on every save. If the stored video file is later deleted (is_deleted=true), every edit of that article fails with 400 until the editor removes the video. Consider keeping an unchanged existing path, or show a clear message in the UI."},
+      {"endpoint": "clean_video_file", "issue": "Any user with 'create'/'edit' can attach ANY tv_video file (from any uploader) to their article if they know the path. There is no uploaded_by or ownership check. Low risk because paths are UUIDs."},
+      {"endpoint": "POST /api/admin/youtube/disconnect", "issue": "Resets auto_publish but keeps test_ok=true. After reconnecting, the auto-publish switch can be turned on without a new private test. expected_channel_id limits the risk. Consider resetting test_ok when the channel changes."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "AdminYouTube (non-admin direct URL)", "issue": "An editor who opens /redaccion-nexodum/youtube directly sees 'Cargando…' forever, and the toast 'No se pudo cargar YouTube' repeats every 20 s because the polling keeps running. Show a 'Sin permiso' state or redirect, and stop polling on 403.", "selector": "[data-testid=admin-youtube-page]", "priority": "LOW"},
+      {"component": "AdminYouTube OAuth result toast", "issue": "After the callback redirect (?yt=error&msg=...) the toast appears twice (effect runs twice).", "selector": "sonner toast", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": ["/app/backend/tests/test_youtube.py", "/app/test_reports/pytest/pytest_yt.xml"],
+  "action_items": [
+    "Fix the shared dedupe_key between the private test job and the real publish job (see backend minor #1), otherwise the tested article can't be published unlisted.",
+    "Handle 403 on the YouTube page for non-admins (stop polling, show a no-permission message).",
+    "Deduplicate the OAuth result toast.",
+    "Optional: reset test_ok on disconnect or channel change; relax video_file re-validation for an unchanged path; check ownership of the tv_video file."
+  ],
+  "critical_code_review_comments": [
+    "youtube.py is 666 lines, close to the 700-line limit. Consider splitting the worker/upload part from the router.",
+    "admin_update calls yt_on_published on every save of a published article. The dedupe makes this safe, but replacing the video on a published article queues a second upload (the old YouTube video stays). Confirm this is intended.",
+    "on_article_published runs inline in the request (DB queries only); fine. The worker exits cleanly because of try/except.",
+    "Good: no tokens in the status response, the refresh token is Fernet-encrypted, OAuth state has a TTL, the session_url is stripped from job output."
+  ],
+  "updated_files": ["/app/backend/tests/test_youtube.py"],
+  "success_rate": {"backend": "100% (17/17 new + 35/35 regression + mock pipeline)", "frontend": "~95% (all flows work; 2 low-priority UX issues)"},
+  "seed_data_creation": "Created and then deleted: 3 TEST_YT articles (pytest) + 1 TEST_YT article from the UI (deleted via API), and 1 TEST journalist user (deleted). Not removable (no endpoint): about 6 small TEST_clip.mp4 / TEST_vertical.* tv_video files remain in storage and db.files, not linked to any article or TV video. YouTube settings were changed and restored to the originals (unlisted, shorts on, add_to_tv on). The demo article 'PRUEBA YT' was not modified.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run: cd /app/backend && python -m pytest tests/test_youtube.py -p no:xdist -o addopts=''. A small valid vertical video can be generated with the imageio-ffmpeg static binary (pip download imageio-ffmpeg; unzip; ffmpeg -f lavfi -i testsrc=size=360x640 -t 4). Playwright Chromium decodes both the MP4 (h264) and the WEBM for readMeta. Real OAuth and upload are still untested. Once credentials exist, test connect → private test → test_ok → auto-publish, and the dedupe issue.",
+  "rca of the issue": "Dedupe bug: enqueue() builds dedupe = f\"{article['id']}:{vf.get('path')}\" for both test=True and test=False. The unique index on dedupe_key makes the second enqueue return the first (private test) job."
+}
