@@ -139,6 +139,8 @@ async def get_current_user(request: Request) -> dict:
         user = await db.users.find_one({"id": payload["sub"]}, {"_id": 0, "password_hash": 0})
         if not user:
             raise HTTPException(status_code=401, detail="Usuario no encontrado")
+        if user.get("active") is False:
+            raise HTTPException(status_code=401, detail="Cuenta desactivada")
         return user
     except jwt.ExpiredSignatureError:
         raise HTTPException(status_code=401, detail="Sesión expirada")
@@ -447,6 +449,8 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
     if not existing:
         raise HTTPException(status_code=404, detail="Nota no encontrada")
     perms = ROLE_PERMISSIONS.get(user["role"], set())
+    if "review" not in perms and existing.get("author_id") != user["id"]:
+        raise HTTPException(status_code=403, detail="Solo podés editar tus propias notas")
     status = payload.status if payload.status in ARTICLE_STATES else existing.get("status", "draft")
     was_published = existing.get("status") == "published"
     if status == "published" and not was_published and "publish" not in perms:
@@ -487,6 +491,14 @@ async def _transition(article_id: str, new_status: str, user: dict, note: str = 
 
 @api_router.post("/admin/articles/{article_id}/submit")
 async def admin_submit(article_id: str, user: dict = Depends(require_permission("submit"))):
+    existing = await db.articles.find_one({"id": article_id}, {"_id": 0, "author_id": 1, "status": 1})
+    if not existing:
+        raise HTTPException(status_code=404, detail="Nota no encontrada")
+    if "review" not in ROLE_PERMISSIONS.get(user["role"], set()):
+        if existing.get("author_id") != user["id"]:
+            raise HTTPException(status_code=403, detail="Solo podés enviar a revisión tus propias notas")
+        if existing.get("status") not in ("draft", "rejected", "in_review"):
+            raise HTTPException(status_code=400, detail="Esta nota ya fue aprobada o publicada")
     return await _transition(article_id, "in_review", user)
 
 

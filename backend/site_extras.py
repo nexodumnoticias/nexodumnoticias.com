@@ -63,7 +63,16 @@ def wiki_thumb(u: str, w: int) -> Optional[str]:
 
 
 def fetch_bytes(url: str) -> bytes:
-    r = requests.get(url, headers={"User-Agent": UA, "Accept": "image/*"}, timeout=25, stream=True)
+    for _ in range(4):
+        safe_public_url(url)
+        r = requests.get(url, headers={"User-Agent": UA, "Accept": "image/*"}, timeout=25, stream=True, allow_redirects=False)
+        if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
+            url = requests.compat.urljoin(url, r.headers["location"])
+            r.close()
+            continue
+        break
+    else:
+        raise ValueError("demasiadas redirecciones")
     if r.status_code != 200:
         raise ValueError(f"HTTP {r.status_code}")
     if not r.headers.get("content-type", "").startswith("image/"):
