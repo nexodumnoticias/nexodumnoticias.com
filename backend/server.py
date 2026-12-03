@@ -24,6 +24,7 @@ from datetime import datetime, timezone, timedelta
 
 from tv import build_tv_router, seed_tv
 from youtube import build_youtube_router
+from site_extras import build_site_router
 from seed_data import generate_articles, AUTHORS, OPINION_AUTHORS, slugify
 
 mongo_url = os.environ['MONGO_URL']
@@ -79,9 +80,9 @@ def get_object(path: str):
 # Role -> permissions architecture
 ROLE_PERMISSIONS = {
     "admin": {"create", "edit", "review", "approve", "publish", "unpublish", "delete", "archive", "submit", "upload", "manage_users", "manage_sections", "read_contacts",
-              "tv_admin", "tv_manage", "tv_prepare", "tv_view", "youtube_admin"},
+              "tv_admin", "tv_manage", "tv_prepare", "tv_view", "youtube_admin", "ads_manage", "ads_admin"},
     "editor": {"create", "edit", "review", "approve", "publish", "unpublish", "archive", "submit", "upload", "read_contacts",
-               "tv_manage", "tv_prepare", "tv_view"},
+               "tv_manage", "tv_prepare", "tv_view", "ads_manage"},
     "producer": {"create", "submit", "upload", "tv_prepare", "tv_view"},
     "journalist": {"create", "edit", "submit", "upload", "tv_view"},
     "contributor": {"create", "submit", "tv_view"},
@@ -298,7 +299,7 @@ async def logout(response: Response, user: dict = Depends(get_current_user)):
 @api_router.get("/home")
 async def home():
     pub = {"status": "published"}
-    all_pub = await db.articles.find(pub, {"_id": 0}).sort("date", -1).to_list(500)
+    all_pub = await db.articles.find(pub, {"_id": 0, "content": 0}).sort("date", -1).to_list(500)
 
     def by_cat(cat, n):
         return [a for a in all_pub if a["category"] == cat][:n]
@@ -312,6 +313,8 @@ async def home():
         "hero": hero,
         "secondary": secondary,
         "latest": latest,
+        "breaking": [a for a in all_pub if a.get("breaking")][:8],
+        "argentina": by_cat("argentina", 7),
         "actualidad": by_cat("actualidad", 4),
         "culturas": by_cat("culturas", 4),
         "historias": by_cat("historias", 4),
@@ -342,7 +345,7 @@ async def list_articles(category: Optional[str] = None, type: Optional[str] = No
                         {"subtitle": {"$regex": qs, "$options": "i"}},
                         {"tags": {"$regex": qs, "$options": "i"}}]
     total = await db.articles.count_documents(query)
-    items = await db.articles.find(query, {"_id": 0}).sort("date", -1).skip(skip).limit(limit).to_list(limit)
+    items = await db.articles.find(query, {"_id": 0, "content": 0}).sort("date", -1).skip(skip).limit(limit).to_list(limit)
     return {"total": total, "items": items}
 
 
@@ -655,6 +658,10 @@ async def rss_feed_api():
 app.include_router(api_router)
 app.include_router(build_tv_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger))
 app.include_router(yt_router)
+SITE_CATEGORIES = ["argentina", "actualidad", "culturas", "historias", "sociedad", "mundo", "especiales", "multimedia", "opinion"]
+site_router, site_startup = build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger,
+                                              "https://nexodumnoticias.com", SITE_CATEGORIES)
+app.include_router(site_router)
 
 _cors_origins = [o.strip() for o in os.environ['CORS_ORIGINS'].split(',') if o.strip()]
 app.add_middleware(
@@ -779,6 +786,7 @@ async def startup():
     await db.tv_playout_log.create_index("created", expireAfterSeconds=30 * 86400)
     await seed_tv(db)
     await yt_startup()
+    await site_startup()
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})

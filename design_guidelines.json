@@ -1,105 +1,290 @@
 {
-  "project_name": "NEXODUM",
-  "theme": "Editorial High-Contrast (Light Body, Dark Header/Footer)",
+  "project_name": "NEXODUM Noticias",
+  "domain": "nexodumnoticias.com",
+  "theme": "Diseño híbrido premium internacional (Fondo claro en lectura, encabezado y módulos TV/Multimedia oscuros)",
+  "mottos": {
+    "nexodum": "Historias que nos conectan",
+    "nexodum_tv": "Una nueva manera de estar"
+  },
   "typography": {
     "headings": {
       "family": "'Playfair Display', serif",
-      "import_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap",
-      "weights": ["400", "700", "900"],
-      "usage": "Main article titles, section headers, hero text. Gives the international journalistic credibility.",
-      "tailwind_class": "font-serif"
+      "import_url": "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&display=swap",
+      "weights": ["400", "600", "700", "800", "900"],
+      "usage": "Titular principal de gran impacto, titulares de columnas secundarias, títulos de secciones editoriales (Argentina, Mundo, Sociedad, etc.), cifras destacadas.",
+      "tailwind_class": "font-serif",
+      "rules": "H1 hero en desktop: text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.12]. H2 de secciones: text-2xl sm:text-3xl font-bold. Jamás usar Inter en titulares."
     },
     "body": {
-      "family": "'Chivo', sans-serif",
-      "import_url": "https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700&display=swap",
-      "weights": ["300", "400", "700"],
-      "usage": "UI elements, navigation, article body, metadata (author, date, tags).",
-      "tailwind_class": "font-sans"
+      "family": "'Chivo', system-ui, sans-serif",
+      "import_url": "https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&display=swap",
+      "weights": ["300", "400", "500", "700", "900"],
+      "usage": "Navegación principal, badges de categoría, bajadas/copetes, metadatos de autor y fecha, ticker de último momento, botones CTA, etiquetas de publicidad.",
+      "tailwind_class": "font-sans",
+      "rules": "Overlines y etiquetas siempre en mayúsculas: text-[10px] md:text-xs tracking-[0.2em] font-bold uppercase."
     }
   },
   "colors": {
     "primary": {
-      "dark": "#0A0F1D",
-      "black": "#050505",
-      "white": "#FFFFFF"
+      "header_dark": "#0A0F1D",
+      "pure_black": "#050505",
+      "reading_bg": "#FFFFFF",
+      "soft_gray_bg": "#F8F9FA",
+      "border_subtle": "#E5E7EB",
+      "border_dark": "rgba(255, 255, 255, 0.12)"
     },
     "accents": {
       "orange": "#FF6B35",
-      "electric_blue": "#0055FF",
-      "violet": "#8A2BE2"
-    },
-    "backgrounds": {
-      "body": "#FFFFFF",
-      "section_alt": "#F8F9FA",
-      "header_footer": "#0A0F1D",
-      "admin_bg": "#F4F5F7"
+      "blue": "#0055FF",
+      "violet": "#8A2BE2",
+      "cyan": "#00D2FF",
+      "magenta": "#E6007A",
+      "gold": "#D4AF37",
+      "live_red": "#E50914"
     },
     "text": {
       "primary": "#1A1A1A",
       "secondary": "#4A5568",
-      "inverse": "#FFFFFF"
+      "muted": "#718096",
+      "inverse_light": "#FFFFFF",
+      "inverse_muted": "#94A3B8"
+    },
+    "commercial": {
+      "ad_badge_bg": "#F1F5F9",
+      "ad_badge_text": "#64748B",
+      "ad_border": "#E2E8F0"
     }
   },
-  "surfaces": {
-    "header": "Solid dark background `bg-[#0A0F1D]`. MUST be sticky `sticky top-0 z-50`. No transparency.",
-    "cards": "Minimalist 'Cardless' approach. No heavy drop shadows. Rely on image and typography proximity. Bottom border or 1px subtle outline `border-gray-200` for separated lists.",
-    "badges": "Sharp edges `rounded-none` or `rounded-sm`. Vibrant background (orange `#FF6B35` or electric blue `#0055FF`) with white uppercase, tracking-widest text `text-[10px] md:text-xs font-bold tracking-widest uppercase`.",
-    "image_overlays": "For hero news with text on top, use `bg-gradient-to-t from-black/90 via-black/40 to-transparent`. Max overlay opacity `bg-black/50` for general images."
+  "brand_identity": {
+    "logo_spec": "Mantener LogoMark SVG con esfera geodésica y N en degradé naranja (#FF6B35) a azul (#0055FF). Letras NEXODUM con la O resaltada con clase .nx-gradient-text.",
+    "mottos_placement": "«Historias que nos conectan» en encabezado, banner y pie de página. «Una nueva manera de estar» exclusivamente en la franja oscura de NEXODUM TV.",
+    "reference_images": [
+      "https://customer-assets-agu9un31.emergentagent.net/job_c06b7410-9b88-4d83-be39-c35601b25c67/artifacts/ktxzbf80_image.png",
+      "https://customer-assets-agu9un31.emergentagent.net/job_c06b7410-9b88-4d83-be39-c35601b25c67/artifacts/ril6oeoo_image.png"
+    ]
   },
-  "layouts": {
+  "layout_architecture": {
     "container": "max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8",
-    "home_hero_bento": "Grid `grid-cols-1 md:grid-cols-12 gap-6`. Main news takes `md:col-span-8` (large image, bottom-left text). 'Últimas noticias' takes `md:col-span-4` (vertical stack of dense news items with small or no images).",
-    "category_grid": "Grid of 3 or 4 columns `grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8`. Image on top, category badge overlapping or just below, then Playfair title, excerpt, and author line.",
-    "article_page": "Narrow reading column `max-w-3xl mx-auto`. Large Playfair H1 `text-4xl md:text-5xl lg:text-6xl+`. Generous line height `leading-relaxed` for body text. Blockquotes with orange left border.",
-    "admin_dashboard": "Sidebar layout (`w-64` fixed) + Main content. High density grid `gap-4`. Uses Shadcn UI tables for article list."
+    "header": {
+      "type": "Sticky solid dark background (NO transparent)",
+      "classes": "sticky top-0 z-50 bg-[#0A0F1D] border-b border-white/10",
+      "top_bar": "Fecha actual en español, cotización o clima sutil, botón rojo 'EN VIVO' con punto pulsante hacia /en-vivo, selector de redes oficiales.",
+      "main_bar": "Logo oficial NEXODUM con lema 'Historias que nos conectan', botón buscar con input desplegable, botón 'ANUNCIÁ' (acento dorado/outline elegante hacia /anuncia), botón menú móvil.",
+      "nav_bar": "Barra horizontal con categorías: INICIO, ARGENTINA, ACTUALIDAD, CULTURAS, HISTORIAS, SOCIEDAD, MUNDO, ESPECIALES, MULTIMEDIA, OPINIÓN, QUIÉNES SOMOS. Subrayado activo en naranja #FF6B35."
+    },
+    "breaking_news_ticker": {
+      "name": "Ticker de Último Momento",
+      "classes": "bg-[#050505] border-b border-white/10 text-white py-2 px-4 flex items-center gap-3",
+      "badge": "bg-[#E50914] text-white font-bold text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-none",
+      "motion": "Transición suave de titulares de última hora con enlace directo al artículo."
+    },
+    "ad_slots_spec": {
+      "guideline": "La publicidad debe integrarse de manera elegante, sin saturar la portada ni tapar la lectura. Todos los banners deben contar con el rótulo visible 'PUBLICIDAD' o 'ESPACIO PUBLICITARIO' en tipografía diminuta (text-[10px] tracking-wider uppercase text-slate-400).",
+      "slots": [
+        {
+          "id": "leaderboard_top",
+          "name": "Leaderboard Superior",
+          "desktop": "970x90 o 728x90",
+          "mobile": "320x100 o 320x50",
+          "location": "Justo debajo del ticker de último momento / antes de la portada principal."
+        },
+        {
+          "id": "sidebar_top",
+          "name": "Robapáginas / Half Page Lateral",
+          "desktop": "300x250 o 300x600",
+          "mobile": "300x250 centrado entre bloques",
+          "location": "En la columna lateral derecha junto a las columnas secundarias."
+        },
+        {
+          "id": "mid_billboard",
+          "name": "Billboard Central",
+          "desktop": "970x250",
+          "mobile": "320x100",
+          "location": "Entre la sección Argentina y el bloque oscuro de NEXODUM TV."
+        },
+        {
+          "id": "in_article",
+          "name": "Banner In-Feed / In-Article",
+          "desktop": "728x90 o 300x250",
+          "mobile": "300x250",
+          "location": "Insertado armónicamente entre filas de noticias o dentro del cuerpo de lectura."
+        }
+      ],
+      "adsense_readiness": "Cada slot de banner admite modo 'anuncio propio' (imagen + enlace cargado desde el panel de publicidad) o código de contenedor para Google AdSense (actualmente inactivo hasta disponer de cuenta aprobada, mostrando anuncio institucional de autopromoción 'Anunciá en NEXODUM')."
+    },
+    "homepage_structure": [
+      {
+        "section_id": "portada_principal",
+        "name": "Portada Principal (Hero + Columnas)",
+        "layout": "Grid de 12 columnas (lg:grid-cols-12 gap-8). Columna principal izquierda de gran tamaño (lg:col-span-8) con fotografía editorial dominante, sobretítulo de categoría, titular grande en Playfair Display, bajada y firma. Columna derecha (lg:col-span-4) con 3 noticias secundarias con jerarquía decreciente + widget 'Lo más reciente' con numeración y timestamp + slot publicitario 300x250."
+      },
+      {
+        "section_id": "seccion_argentina",
+        "name": "Argentina (Nueva Sección Prioritaria)",
+        "path": "/argentina",
+        "layout": "Bloque destacado con franja celeste/dorada sutil. Titular principal nacional + grilla de 3 columnas de impacto regional, política y sociedad nacional."
+      },
+      {
+        "section_id": "seccion_nexodum_tv",
+        "name": "NEXODUM TV (Franja Oscura Premium)",
+        "theme": "Dark background bg-[#0A0F1D] con bordes cian #00D2FF y magenta #E6007A",
+        "motto": "«Una nueva manera de estar»",
+        "components": [
+          "Insignia de estado EN VIVO / EN DIRECTO / PROGRAMACIÓN GRABADA / FUERA DEL AIRE",
+          "Reproductor o teaser de transmisión actual con botón 'VER TRANSMISIÓN COMPLETA'",
+          "Fila de 'En emisión ahora' y 'A continuación'",
+          "Grilla de últimos programas, clips informativos y coberturas en video"
+        ]
+      },
+      {
+        "section_id": "seccion_mundo_sociedad",
+        "name": "Mundo y Sociedad (Columnas Asimétricas)",
+        "layout": "Grid dividido 60/40 para contrastar cobertura internacional profunda con hechos de la comunidad y derechos humanos."
+      },
+      {
+        "section_id": "seccion_culturas_historias",
+        "name": "Culturas e Historias que Conectan",
+        "layout": "Fondo suave bg-[#F8F9FA]. Formato visual estilo revista con retratos de colectividades, testimonios y crónicas de vida."
+      },
+      {
+        "section_id": "seccion_especiales_investiga",
+        "name": "Especiales y NEXODUM Investiga",
+        "layout": "Diseño editorial de fondo oscuro o acento en naranja #FF6B35 y dorado #D4AF37. Informes especiales, análisis y periodismo de datos."
+      },
+      {
+        "section_id": "seccion_multimedia_dark",
+        "name": "Multimedia y Documentales",
+        "theme": "Dark background con tarjetas de video aspect-video y miniaturas cinematográficas."
+      }
+    ],
+    "new_pages_spec": {
+      "anuncia": {
+        "path": "/anuncia",
+        "title": "Anunciá en NEXODUM",
+        "subtitle": "Conectá tu marca con una audiencia comprometida, informada y de alto valor cultural y social.",
+        "sections": [
+          "Pitch editorial y propuesta de valor: alcance, independencia, credibilidad, segmentación temática (Argentina, Mundo, Culturas, Negocios, Sociedad, NEXODUM TV).",
+          "Formatos publicitarios: Leaderboard (970x90 / 728x90), Billboard (970x250), Robapáginas (300x250), Half Page (300x600), Branded Content / Notas Patrocinadas, Menciones en NEXODUM TV.",
+          "Grilla visual interactiva con especificaciones técnicas (dimensiones, peso, formatos admitidos PNG/JPG/HTML5/Script).",
+          "Formulario comercial sin precios: Nombre, Empresa/Agencia, Email, Teléfono, Formato de interés, Mensaje de campaña. Mensaje de éxito con notificación inmediata."
+        ]
+      },
+      "admin_publicidad": {
+        "path": "/redaccion-nexodum/publicidad",
+        "title": "Administración de Publicidad y Banners",
+        "theme": "CMS Light theme institucional",
+        "features": [
+          "Listado y conmutador por slot: Leaderboard Superior, Sidebar 300x250, Billboard Medio, In-Article.",
+          "Formulario para subir/editar banner propio: imagen URL o archivo, enlace de destino, fecha de inicio y vencimiento, estado activo/inactivo.",
+          "Configuración de Google AdSense: switch activado/desactivado, código de cliente ca-pub y slot-id (queda inactivo por defecto mostrando anuncio institucional)."
+        ]
+      }
+    }
   },
-  "components_needed": [
-    "Header (Sticky, Logo, Menu, Search, Socials, EN VIVO badge)",
-    "MobileMenu (Drawer or Sheet for responsive navigation)",
-    "NewsCard (Standard representation of an article in grids)",
-    "HeroArticle (Large scale, image background, gradient overlay)",
-    "OpinionCard (Features circular author avatar prominently)",
-    "SectionHeader (Playfair text with an orange or electric blue accent line)",
-    "Footer (Dark bg, full links list, logo, newsletter signup)",
-    "AdminSidebar (Navigation for CMS)",
-    "ArticleEditor (Form with rich text area placeholder, category select, tags)"
-  ],
   "image_urls": {
-    "hero_news_world": [
-      "https://images.unsplash.com/photo-1561491432-82f2b22a263e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHw0fHxnbG9iYWwlMjBwb2xpdGljYWwlMjBzdW1taXR8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1561489396-888724a1543d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwzfHxnbG9iYWwlMjBwb2xpdGljYWwlMjBzdW1taXR8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85"
+    "argentina_news": [
+      {
+        "url": "https://images.unsplash.com/photo-1589909634237-717751180967?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHw0fHxhcmdlbnRpbmElMjBuZXdzJTIwYnVlbm9zJTIwYWlyZXN8ZW58MHx8fHwxNzk0OTMyMjU5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Congreso de la Nación y Avenida de Mayo en Buenos Aires, Argentina",
+        "category": "argentina"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1676036633197-d37b327e25ca?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzZ8MHwxfHNlYXJjaHwyfHxhcmdlbnRpbmElMjBuZXdzJTIwYnVlbm9zJTIwYWlyZXN8ZW58MHx8fHwxNzk0OTMyMjU5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Vista aérea del Obelisco y Avenida 9 de Julio en Buenos Aires",
+        "category": "argentina"
+      },
+      {
+        "url": "https://images.pexels.com/photos/31139509/pexels-photo-31139509.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Arquitectura institucional e histórica de Buenos Aires",
+        "category": "argentina"
+      }
+    ],
+    "nexodum_tv_studio": [
+      {
+        "url": "https://images.unsplash.com/photo-1490971588422-52f6262a237a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwyfHx0ZWxldmlzaW9uJTIwc3R1ZGlvJTIwYnJvYWRjYXN0JTIwbmV3cyUyMGNhbWVyYXxlbnwwfHx8fDE3OTQ5MzIyNzR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cámara profesional de televisión y luces de estudio en vivo",
+        "category": "tv_studio"
+      },
+      {
+        "url": "https://images.pexels.com/photos/7865064/pexels-photo-7865064.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Estudio de noticias y producción audiovisual de televisión",
+        "category": "tv_studio"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1575507479993-7bb702d5e966?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODl8MHwxfHNlYXJjaHwzfHx0ZWxldmlzaW9uJTIwc3R1ZGlvJTIwYnJvYWRjYXN0JTIwbmV3cyUyMGNhbWVyYXxlbnwwfHx8fDE3OTQ5MzIyNzR8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Cámara de transmisión periodística en directo",
+        "category": "tv_studio"
+      }
+    ],
+    "advertising_corporate": [
+      {
+        "url": "https://images.pexels.com/photos/34002297/pexels-photo-34002297.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Estudio de producción multimedia y edición de contenidos comerciales",
+        "category": "advertising"
+      },
+      {
+        "url": "https://images.pexels.com/photos/11901222/pexels-photo-11901222.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Estudio de podcast, audio y comunicación estratégica de marcas",
+        "category": "advertising"
+      }
+    ],
+    "world_news": [
+      {
+        "url": "https://images.unsplash.com/photo-1561491432-82f2b22a263e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHw0fHxnbG9iYWwlMjBwb2xpdGljYWwlMjBzdW1taXR8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Cumbre internacional de diplomacia y política global",
+        "category": "mundo"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1561489396-888724a1543d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwzfHxnbG9iYWwlMjBwb2xpdGljYWwlMjBzdW1taXR8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Reunión de líderes mundiales y relaciones multilaterales",
+        "category": "mundo"
+      }
     ],
     "culture_diversity": [
-      "https://images.unsplash.com/photo-1775817647097-04b0cfad5cd2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwyfHxjdWx0dXJhbCUyMGRpdmVyc2l0eSUyMHBvcnRyYWl0fGVufDB8fHx8MTc4ODE4NzA3NXww&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1778605503600-3135410912a6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxjdWx0dXJhbCUyMGRpdmVyc2l0eSUyMHBvcnRyYWl0fGVufDB8fHx8MTc4ODE4NzA3NXww&ixlib=rb-4.1.0&q=85"
+      {
+        "url": "https://images.unsplash.com/photo-1775817647097-04b0cfad5cd2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwyfHxjdWx0dXJhbCUyMGRpdmVyc2l0eSUyMHBvcnRyYWl0fGVufDB8fHx8MTc4ODE4NzA3NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Retrato de diversidad comunitaria y colectividades",
+        "category": "culturas"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1778605503600-3135410912a6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxjdWx0dXJhbCUyMGRpdmVyc2l0eSUyMHBvcnRyYWl0fGVufDB8fHx8MTc4ODE4NzA3NXww&ixlib=rb-4.1.0&q=85",
+        "description": "Expresiones culturales tradicionales y memoria colectiva",
+        "category": "historias"
+      }
     ],
     "investigation_multimedia": [
-      "https://images.unsplash.com/photo-1711439858551-c96a3c310075?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxqb3VybmFsaXN0JTIwcmVwb3J0ZXJ8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
-      "https://images.unsplash.com/photo-1569016832321-084c128adeb8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxqb3VybmFsaXN0JTIwcmVwb3J0ZXJ8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85"
+      {
+        "url": "https://images.unsplash.com/photo-1711439858551-c96a3c310075?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwzfHxqb3VybmFsaXN0JTIwcmVwb3J0ZXJ8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Periodista de investigación en trabajo de campo",
+        "category": "especiales"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1569016832321-084c128adeb8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxqb3VybmFsaXN0JTIwcmVwb3J0ZXJ8ZW58MHx8fHwxNzg4MTg3MDc1fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Reporte audiovisual y cobertura de noticias",
+        "category": "multimedia"
+      }
     ]
   },
   "instructions_to_main_agent": [
-    "You are building 'NEXODUM', an independent journalistic portal. It must look like a high-end global news site (BBC/Reuters/El País style), NOT a blog.",
-    "Create a solid dark header using `bg-[#0A0F1D]` with the logo. The logo 'NEXODUM' uses an 'N' with a gradient: `bg-gradient-to-r from-[#FF6B35] to-[#0055FF] bg-clip-text text-transparent`.",
-    "Add 'EN VIVO' space in the header (a pulsing red or orange dot next to it).",
-    "Include `data-testid` on all buttons, links, and forms for testing.",
-    "Categories to include in nav: INICIO, ACTUALIDAD, CULTURAS, HISTORIAS, SOCIEDAD, MUNDO, ESPECIALES, MULTIMEDIA, OPINIÓN, QUIÉNES SOMOS.",
-    "Use Semantic HTML: `<article>`, `<section>`, `<nav>`, `<aside>`, `<header>`, `<footer>`.",
-    "The CMS Admin Panel should be routed under `/admin` and must feature a login view, a dashboard with a list of articles (Shadcn Table), and an article editor view.",
-    "Images should scale subtly on hover `hover:scale-105 transition-transform duration-500`. Ensure image wrappers have `overflow-hidden`.",
-    "Ensure the fonts `Playfair Display` and `Chivo` are imported in the main CSS or via next/font (if Next.js) or standard link tags (if Vite/React). Apply `font-serif` to Playfair and `font-sans` to Chivo in tailwind config.",
-    "Include Spanish UI text as requested in the problem statement.",
-    "Generate modular React components using `.jsx` / `.js` files. DO NOT USE `.tsx` or `.ts` extensions.",
-    "For icons, use `lucide-react`."
+    "REGLA DE EXTENSIÓN: Utilizar archivos .js o .jsx (NUNCA .ts o .tsx) ya que el proyecto está configurado en React JSX estándar.",
+    "NO ALTERAR LA IDENTIDAD: Conservar el componente Logo oficial intacto con su LogoMark SVG con el gradiente característico.",
+    "ENCABEZADO PROFESIONAL: El header debe tener fondo sólido #0A0F1D (NUNCA transparente), ser sticky con z-50, incluir la fecha actual en español, el botón pulsante 'EN VIVO' hacia /en-vivo, la navegación horizontal completa y el botón 'Anunciá' hacia /anuncia.",
+    "NUEVA SECCIÓN ARGENTINA: Añadir 'ARGENTINA' al arreglo NAV_ITEMS (/argentina) y a CATEGORIES para contar con su página de sección y bloque destacado en portada.",
+    "NOTICIA PRINCIPAL GIGANTE (HERO): En portada debe destacar una noticia principal de gran porte (lg:col-span-8) con fotografía nítida, sobretítulo, titular en Playfair Display (text-3xl a 5xl), bajada explicativa y autor.",
+    "COLUMNAS SECUNDARIAS ASIMÉTRICAS: En la columna lateral derecha (lg:col-span-4) desplegar secundarias destacadas, bloque 'Lo más reciente' con horas relativas y un banner 300x250 elegante.",
+    "TICKER DE ÚLTIMO MOMENTO: Crear un ticker con fondo negro profundo #050505 y etiqueta roja 'ÚLTIMO MOMENTO' rotando las noticias más recientes.",
+    "BLOQUE OSCURO NEXODUM TV: Diseñar una franja nocturna profunda (#0A0F1D) para NEXODUM TV con el lema 'Una nueva manera de estar', botón rojo EN DIRECTO, estado de transmisión (EN DIRECTO / PROGRAMACIÓN GRABADA / FUERA DEL AIRE), video destacado y fila 'A continuación'.",
+    "SISTEMA DE PUBLICIDAD: Crear el componente AdSlot.js con soporte para tamaños estándar (leaderboard 970x90/728x90 -> mobile 320x100, billboard 970x250, sidebar 300x250/300x600). Todos con rótulo 'PUBLICIDAD' en gris discreto. Si no hay anuncio activo, mostrar invitación estética para 'Anunciá en NEXODUM' sin saturar.",
+    "PÁGINA 'ANUNCIÁ EN NEXODUM' (/anuncia): Crear una página comercial sin precios que detalle las ventajas del medio, formatos comerciales y formulario de contacto comercial para anunciantes.",
+    "PANEL ADMIN DE PUBLICIDAD: Añadir ruta protegida /redaccion-nexodum/publicidad dentro del CMS para administrar los banners y el toggle de Google AdSense.",
+    "RESPONSIVE PERFECTO: Garantizar lectura impecable en celulares (<640px), tablets (768px-1024px) y computadoras (>1280px). Las imágenes en móvil no deben superar el 80vh.",
+    "TESTING: Agregar data-testid en formato kebab-case en todos los botones, enlaces, formularios y elementos de noticias clave."
   ],
   "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
-    "NEVER use generic, uniform styling. Embrace the 'Editorial Future' aesthetic: high contrast, strict grids, distinct typography.",
-    "DO NOT use transparent backgrounds for elements that scroll over other content (like the header or dropdowns). Use solid `#0A0F1D` or `#FFFFFF`.",
-    "Left-align body text and news titles to respect editorial readability. Do not center-align paragraphs.",
-    "Create depth via z-index hierarchy and subtle overlays, NOT heavy drop shadows.",
-    "NEVER use AI assistant emojis in the UI.",
-    "Do not use generic placeholder images. Map the provided Unsplash URLs to the appropriate news blocks.",
-    "Add transition effects only to specific properties (e.g., `transition-colors`, `transition-transform`), avoid `transition-all`.",
-    "Ensure contrast ratios are high, especially for category badges and text over images. Use `bg-black/40` or text shadows if necessary."
+    "Evitar la monotonía visual: Usar contraste radical entre la claridad de lectura del cuerpo (#FFFFFF / #F8F9FA) y la sofisticación nocturna de NEXODUM TV (#0A0F1D).",
+    "PROHIBIDO el fondo transparente en menús desplegables, encabezados o modales. Todo fondo flotante debe ser opaco o con blur pesado y fondo con al menos 90% de opacidad.",
+    "PROHIBIDO usar imágenes generadas por IA en lugar de fotos periodísticas reales. Usar solo las URLs provistas de Unsplash/Pexels con temática periodística y urbana real.",
+    "No usar 'transition: all' ya que perjudica la performance en React. Usar 'transition-colors' o 'transition-transform' selectivos.",
+    "Mantener la jerarquía tipográfica estricta: Playfair Display para titulares con personalidad y Chivo para la funcionalidad y lectura continua."
   ]
 }

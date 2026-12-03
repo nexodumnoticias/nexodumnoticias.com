@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SmartImage from "@/components/SmartImage";
 import { Link } from "react-router-dom";
 import api from "@/lib/api";
 import useSeo from "@/hooks/useSeo";
@@ -48,7 +49,7 @@ export default function CategoryPage({ category }) {
             {items.map((a, idx) => (
               <Link key={a.id} to={`/${a.category}/${a.slug}`} data-testid={`especial-${a.slug}`}
                 className={`group relative overflow-hidden rounded-md ${idx % 3 === 0 ? "md:col-span-2 h-96" : "h-72"}`}>
-                <img src={a.image} alt={a.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <SmartImage src={a.image} alt={a.title} w={960} sizes="(min-width: 1024px) 50vw, 100vw" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
                 <div className="absolute bottom-0 p-6 md:p-8 text-white max-w-3xl">
                   <span className="text-[10px] font-bold tracking-widest uppercase px-2 py-1" style={{ backgroundColor: meta.color }}>{a.subcategory || "Especial"}</span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SmartImage from "@/components/SmartImage";
 import { Link } from "react-router-dom";
 import { Info } from "lucide-react";
 import api from "@/lib/api";
@@ -41,7 +42,7 @@ export default function Opinion() {
               <h2 className="font-serif font-bold text-2xl md:text-3xl leading-tight mt-3 text-nx-dark group-hover:text-nx-blue transition-colors">{a.title}</h2>
               <p className="mt-3 text-gray-600 line-clamp-2">{a.subtitle}</p>
               <div className="mt-6 flex items-center gap-3 pt-5 border-t border-gray-100">
-                {a.author_avatar && <img src={a.author_avatar} alt={a.author} className="w-12 h-12 rounded-full object-cover" />}
+                {a.author_avatar && <SmartImage src={a.author_avatar} alt={a.author} w={320} sizes="48px" className="w-12 h-12 rounded-full object-cover" />}
                 <div>
                   <p className="font-bold text-nx-dark text-sm">{a.author}</p>
                   <p className="text-xs text-gray-500">{a.author_role}</p>

@@ -1,5 +1,6 @@
 export const NAV_ITEMS = [
   { label: "INICIO", path: "/" },
+  { label: "ARGENTINA", path: "/argentina" },
   { label: "ACTUALIDAD", path: "/actualidad" },
   { label: "CULTURAS", path: "/culturas" },
   { label: "HISTORIAS", path: "/historias" },
@@ -12,6 +13,8 @@ export const NAV_ITEMS = [
 ];
 
 export const CATEGORY_META = {
+  argentina: { label: "Argentina", color: "#0091D5", tagline: "El país, sus provincias y su gente.",
+    desc: "Política, economía, sociedad y vida de las provincias argentinas." },
   actualidad: { label: "Actualidad", color: "#FF6B35", tagline: "Lo que pasa, cuando y donde pasa.",
     desc: "Acontecimientos, instituciones, derechos y vida comunitaria." },
   culturas: { label: "Culturas", color: "#0055FF", tagline: "Identidades, tradiciones y diversidad.",

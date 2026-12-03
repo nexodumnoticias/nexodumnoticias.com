@@ -60,6 +60,8 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/quienes-somos" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-quienes">Quiénes somos</Link></li>
               <li><Link to="/contacto" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-contacto">Contacto</Link></li>
+              <li><Link to="/anuncia" className="text-[#D4AF37] hover:text-white transition-colors" data-testid="footer-link-anuncia">Anunciá en NEXODUM</Link></li>
+              <li><Link to="/en-vivo" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-tv">NEXODUM TV</Link></li>
             </ul>
           </div>
 

@@ -8,6 +8,8 @@ import { CATEGORY_META, TYPE_LABELS, formatDate, formatTime } from "@/lib/consta
 import { toYoutubeEmbed } from "@/lib/media";
 import { toast } from "sonner";
 import { mediaSrc } from "@/lib/tv";
+import SmartImage from "@/components/SmartImage";
+import AdSlot from "@/components/AdSlot";
 
 function Block({ block }) {
   if (block.type === "subtitle") return <h2>{block.text}</h2>;
@@ -16,14 +18,14 @@ function Block({ block }) {
   if (block.type === "image" && block.url)
     return (
       <figure className="my-8">
-        <img src={block.url} alt={block.alt || ""} className="w-full rounded-md" loading="lazy" />
+        <SmartImage src={block.url} alt={block.alt || ""} w={960} sizes="(min-width: 768px) 768px, 100vw" className="w-full rounded-md" />
         {(block.caption || block.credit) && <figcaption className="mt-2 text-xs text-gray-500 italic">{block.caption}{block.credit ? ` · ${block.credit}` : ""}</figcaption>}
       </figure>
     );
   if (block.type === "video") {
     const embed = toYoutubeEmbed(block.url);
     if (!embed) return null;
-    return <div className="my-8 aspect-video rounded-md overflow-hidden bg-black"><iframe className="w-full h-full" src={embed} title="video" allowFullScreen /></div>;
+    return <div className="my-8 aspect-video rounded-md overflow-hidden bg-black"><iframe className="w-full h-full" src={embed} title="video" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /></div>;
   }
   if (block.type === "demo")
     return <div className="my-8 bg-nx-soft border border-gray-200 rounded-md p-4 text-sm text-gray-500 flex gap-2"><Info /> <span>{block.text}</span></div>;
@@ -49,8 +51,9 @@ export default function ArticleDetail() {
     jsonLd: {
       "@context": "https://schema.org", "@type": "NewsArticle", headline: article.title,
       description: article.subtitle, image: [article.image], datePublished: article.date,
-      author: [{ "@type": "Person", name: article.author }],
-      publisher: { "@type": "Organization", name: "NEXODUM" },
+      dateModified: article.updated_at || article.date, mainEntityOfPage: `https://nexodumnoticias.com/${article.category}/${article.slug}`,
+      articleSection: meta?.label, author: [{ "@type": "Person", name: article.author }],
+      publisher: { "@type": "NewsMediaOrganization", name: "NEXODUM Noticias", url: "https://nexodumnoticias.com" },
     },
   } : {});
 
@@ -92,7 +95,7 @@ export default function ArticleDetail() {
 
         <div className="mt-6 flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-gray-200">
           <div className="flex items-center gap-3">
-            {article.author_avatar && <img src={article.author_avatar} alt={article.author} className="w-11 h-11 rounded-full object-cover" />}
+            {article.author_avatar && <SmartImage src={article.author_avatar} alt={article.author} w={320} sizes="44px" className="w-11 h-11 rounded-full object-cover" />}
             <div className="text-sm">
               <p className="font-bold text-nx-dark">{article.author}</p>
               <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
@@ -114,20 +117,25 @@ export default function ArticleDetail() {
       <figure className="max-w-4xl mx-auto px-4 sm:px-6 mb-8">
         {toYoutubeEmbed(article.video) ? (
           <div className="aspect-video rounded-md overflow-hidden bg-black">
-            <iframe className="w-full h-full" src={toYoutubeEmbed(article.video)} title={article.title} allowFullScreen data-testid="article-video" />
+            <iframe className="w-full h-full" src={toYoutubeEmbed(article.video)} title={article.title} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen data-testid="article-video" />
           </div>
         ) : article.video_file?.url ? (
           <video src={mediaSrc(article.video_file.url)} poster={article.image || undefined} controls playsInline preload="metadata"
             className={`rounded-md bg-black ${article.video_file.height > article.video_file.width ? "max-h-[80vh] mx-auto" : "w-full"}`} data-testid="article-video-file" />
         ) : (
-          <img src={article.image} alt={article.image_alt || article.title} className="w-full rounded-md" />
+          <SmartImage src={article.image} alt={article.image_alt || article.title} eager w={1280} sizes="(min-width: 896px) 896px, 100vw" className="w-full rounded-md" testid="article-main-image" />
         )}
         {article.image_caption && <figcaption className="mt-2 text-xs text-gray-500 italic">{article.image_caption}{article.image_credit ? ` · ${article.image_credit}` : ""}</figcaption>}
       </figure>
 
       {/* body */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 nx-article-body" data-testid="article-body">
-        {(article.content || []).map((b, i) => <Block key={i} block={b} />)}
+        {(article.content || []).map((b, i) => (
+          <React.Fragment key={i}>
+            <Block block={b} />
+            {i === 2 && (article.content || []).length > 5 && <AdSlot slot="in_article" className="my-10 not-prose" />}
+          </React.Fragment>
+        ))}
 
         {/* gallery */}
         {article.gallery && article.gallery.length > 0 && (
@@ -139,7 +147,7 @@ export default function ArticleDetail() {
                 if (!item.url) return null;
                 return (
                   <figure key={i}>
-                    <img src={item.url} alt={item.alt || ""} className="w-full rounded-md aspect-video object-cover" loading="lazy" />
+                    <SmartImage src={item.url} alt={item.alt || ""} w={640} sizes="(min-width: 768px) 384px, 100vw" className="w-full rounded-md aspect-video object-cover" />
                     {(item.caption || item.credit) && <figcaption className="mt-1.5 text-xs text-gray-500 italic">{item.caption}{item.credit ? ` · ${item.credit}` : ""}</figcaption>}
                   </figure>
                 );
@@ -171,7 +179,7 @@ export default function ArticleDetail() {
         {/* author box */}
         {article.author_bio && (
           <div className="my-8 bg-nx-soft rounded-md p-5 flex gap-4">
-            {article.author_avatar && <img src={article.author_avatar} alt={article.author} className="w-14 h-14 rounded-full object-cover shrink-0" />}
+            {article.author_avatar && <SmartImage src={article.author_avatar} alt={article.author} w={320} sizes="56px" className="w-14 h-14 rounded-full object-cover shrink-0" />}
             <div>
               <p className="font-bold text-nx-dark">{article.author}</p>
               <p className="text-xs text-nx-blue mb-1">{article.author_role}</p>

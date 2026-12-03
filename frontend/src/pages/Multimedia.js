@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SmartImage from "@/components/SmartImage";
 import { Link } from "react-router-dom";
 import { PlayCircle } from "lucide-react";
 import api from "@/lib/api";
@@ -20,7 +21,7 @@ function MediaCard({ a }) {
   return (
     <Link to={`/multimedia/${a.slug}`} data-testid={`media-${a.slug}`} className="group">
       <div className="relative overflow-hidden rounded-md aspect-video mb-3">
-        <img src={a.image} alt={a.title} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+        <SmartImage src={a.image} alt={a.title} w={640} sizes="(min-width: 1024px) 33vw, 100vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
           <PlayCircle size={48} className="text-white/90" strokeWidth={1.2} />
         </div>

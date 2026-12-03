@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /redaccion-nexodum
 
-Sitemap: /sitemap.xml
+Sitemap: https://nexodumnoticias.com/api/sitemap.xml
+Sitemap: https://nexodumnoticias.com/api/news-sitemap.xml

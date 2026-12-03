@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { CATEGORY_META, formatDate } from "@/lib/constants";
+import SmartImage from "@/components/SmartImage";
 
 export function CategoryBadge({ category, className = "" }) {
   const meta = CATEGORY_META[category];
@@ -36,7 +37,7 @@ export default function NewsCard({ article, variant = "grid" }) {
         </div>
         {article.image && (
           <div className="w-20 h-20 shrink-0 overflow-hidden rounded-sm">
-            <img src={article.image} alt={article.title} loading="lazy"
+            <SmartImage src={article.image} alt={article.title} w={320} sizes="80px"
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
           </div>
         )}
@@ -48,7 +49,7 @@ export default function NewsCard({ article, variant = "grid" }) {
     return (
       <Link to={to} data-testid={`card-hero-${article.slug}`}
         className="group relative block h-[420px] md:h-[560px] overflow-hidden rounded-md">
-        <img src={article.image} alt={article.title} loading="eager"
+        <SmartImage src={article.image} alt={article.title} eager w={1280} sizes="(min-width: 1024px) 66vw, 100vw"
           className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/45 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-10">
@@ -77,7 +78,7 @@ export default function NewsCard({ article, variant = "grid" }) {
       <Link to={to} data-testid={`card-list-${article.slug}`}
         className="group grid grid-cols-1 sm:grid-cols-[280px_1fr] gap-5 py-7 border-b border-gray-200">
         <div className="overflow-hidden rounded-sm h-48 sm:h-44">
-          <img src={article.image} alt={article.title} loading="lazy"
+          <SmartImage src={article.image} alt={article.title} w={640} sizes="(min-width: 640px) 280px, 100vw"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         </div>
         <div>
@@ -102,7 +103,7 @@ export default function NewsCard({ article, variant = "grid" }) {
     <Link to={to} data-testid={`card-grid-${article.slug}`} className="group block">
       <article>
         <div className="overflow-hidden rounded-sm aspect-[16/10] mb-4">
-          <img src={article.image} alt={article.title} loading="lazy"
+          <SmartImage src={article.image} alt={article.title} w={640} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         </div>
         <CategoryBadge category={article.category} className="mb-2.5" />

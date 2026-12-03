@@ -5,6 +5,8 @@ import { Toaster } from "sonner";
 import { AuthProvider } from "@/context/AuthContext";
 import Layout from "@/components/Layout";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import Anuncia from "@/pages/Anuncia";
+import AdminAds from "@/pages/admin/AdminAds";
 import EnVivo from "@/pages/EnVivo";
 import TvAdmin from "@/pages/admin/TvAdmin";
 import AdminYouTube from "@/pages/admin/AdminYouTube";
@@ -25,7 +27,7 @@ import ArticleEditor from "@/pages/admin/ArticleEditor";
 import AdminContacts from "@/pages/admin/AdminContacts";
 import AdminUsers from "@/pages/admin/AdminUsers";
 
-const CATEGORIES = ["actualidad", "culturas", "historias", "sociedad", "mundo", "especiales"];
+const CATEGORIES = ["argentina", "actualidad", "culturas", "historias", "sociedad", "mundo", "especiales"];
 
 function App() {
   return (
@@ -42,6 +44,7 @@ function App() {
             <Route path="/redaccion-nexodum/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/tv" element={<ProtectedRoute><TvAdmin /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/youtube" element={<ProtectedRoute><AdminYouTube /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/publicidad" element={<ProtectedRoute><AdminAds /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 
             {/* Public site */}
@@ -60,6 +63,7 @@ function App() {
               <Route path="/opinion/:slug" element={<ArticleDetail />} />
               <Route path="/quienes-somos" element={<QuienesSomos />} />
               <Route path="/contacto" element={<Contacto />} />
+              <Route path="/anuncia" element={<Anuncia />} />
               <Route path="/buscar" element={<SearchResults />} />
               <Route path="*" element={<NotFound />} />
             </Route>

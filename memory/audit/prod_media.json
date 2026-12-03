@@ -1,0 +1,730 @@
+{
+ "base": "https://nexodumnoticias.com",
+ "articles": 285,
+ "media_checked": 577,
+ "unique_urls": 330,
+ "problems": [
+  {
+   "slug": "desde-antalya-el-debate-de-la-cop31-sobre-el-futuro-de-los-oceanos",
+   "title": "Desde Antalya, el debate de la COP31 sobre el futuro de los océanos",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Konyaalt%C4%B1.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "nepal-lleva-a-la-cop31-el-reclamo-de-comunidades-devastadas-por-las-inundaciones",
+   "title": "Nepal lleva a la COP31 el reclamo de comunidades devastadas por las inundaciones",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Trishuli_Rive%2C_Nepal-3251.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "prematuridad-una-realidad-que-alcanza-a-uno-de-cada-diez-nacimientos",
+   "title": "Prematuridad, una realidad que alcanza a uno de cada diez nacimientos",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Infant-Incubator-wBaby-1978-USA.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-ejecutivo-dispuso-nuevas-concesiones-viales-en-15-provincias",
+   "title": "El Ejecutivo dispuso nuevas concesiones viales en 15 provincias",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Inicio_Ruta_Nacional_193.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-gobierno-fijo-la-tercera-licitacion-vinculada-a-creditos-hipotecarios",
+   "title": "El Gobierno fijó la tercera licitación vinculada a créditos hipotecarios",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Edificio_de_vivienda_colectiva_en_La_Plata_%28Av._11_entre_64_y_65%29_%281%29.JPG",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "economia-informo-un-superavit-financiero-de-158-billones-en-octubre",
+   "title": "Economía informó un superávit financiero de $1,58 billones en octubre",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/2018-10-19_Buenos_Aires_by_Sandro_Halank%E2%80%93023.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-cop31-entra-en-su-tramo-decisivo-con-diferencias-sobre-los-combustibles-fosil",
+   "title": "La COP31 entra en su tramo decisivo con diferencias sobre los combustibles fósiles",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Konyaalt%C4%B1.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-ss-united-states-fue-hundido-frente-a-florida-para-formar-un-arrecife-artific",
+   "title": "El SS United States fue hundido frente a Florida para formar un arrecife artificial",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/SS_United_States_stripped_interior_cropped.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "jetsmart-inauguro-una-ruta-directa-entre-buenos-aires-y-medellin",
+   "title": "JetSMART inauguró una ruta directa entre Buenos Aires y Medellín",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Panor%C3%A1mica_a%C3%A9rea_de_la_ciudad_de_Medell%C3%ADn.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-casa-blanca-anuncio-una-reunion-de-trump-xi-y-putin-en-shenzhen",
+   "title": "La Casa Blanca anunció una reunión de Trump, Xi y Putin en Shenzhen",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/86/The_sky_line_of_ShenZhen_%E6%B7%B1%E5%9C%B3%E5%A4%A9%E9%99%85%E7%BA%BF.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "estados-unidos-reanuda-los-vuelos-tras-una-falla-en-el-control-aereo",
+   "title": "Estados Unidos reanuda los vuelos tras una falla en el control aéreo",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/FAA_Washington_D.C..jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "argentina-cayo-2-1-ante-uruguay-en-la-bombonera",
+   "title": "Argentina cayó 2-1 ante Uruguay en La Bombonera",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Bombonera.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "microsoft-365-se-recupera-tras-una-caida-global-de-outlook-y-teams",
+   "title": "Microsoft 365 se recupera tras una caída global de Outlook y Teams",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Microsoft_sign_closeup.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-gobierno-dispuso-licitar-nuevos-tramos-de-rutas-nacionales-por-peaje",
+   "title": "El Gobierno dispuso licitar nuevos tramos de rutas nacionales por peaje",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Inicio_Ruta_Nacional_193.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "un-ataque-israeli-contra-un-hospital-de-gaza-dejo-seis-muertos-segun-autoridades",
+   "title": "Un ataque israelí contra un hospital de Gaza dejó seis muertos, según autoridades sanitarias",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Gaza_Strip-CIA_WFB_Map.png",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "cop31-en-turquia-los-paises-insulares-reclaman-medidas-urgentes-frente-al-cambio",
+   "title": "COP31 en Turquía: los países insulares reclaman medidas urgentes frente al cambio climático",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Konyaalt%C4%B1.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "zarate-como-cambia-la-recoleccion-de-residuos-este-martes-y-miercoles",
+   "title": "Zárate: cómo cambia la recolección de residuos este martes y miércoles",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Puente_Mitre_desde_la_costanera_de_Z%C3%A1rate.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "estados-unidos-el-avance-democrata-en-las-elecciones-legislativas-refleja-cambio",
+   "title": "Estados Unidos: el avance demócrata en las elecciones legislativas refleja cambios en el voto latino",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://img.mdzol.com/kgbX7qTv4W40XGeii-h3eG4-gtvditOoz4beX4DJoic/rs%3Afit%3A1280%3A0%3A0/q%3A65/aHR0cHM6Ly9hc3NldHMubWR6b2wuY29tL2ltZy9iYmMvYTczODNhYTAtZDkwNS0xMWYxLTk2MGUtN2RkNTlmNTliMjliLmpwZw",
+   "ok": false,
+   "status": 403,
+   "type": "text/plain"
+  },
+  {
+   "slug": "una-alerta-sirve-cuando-la-informacion-llega-a-tiempo",
+   "title": "Una alerta sirve cuando la información llega a tiempo",
+   "category": "opinion",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/08-30-2020_Cumululonimbus_cloud.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "boletin-internacional-donde-ver-la-edicion-matutina-de-euronews-de-hoy",
+   "title": "Boletín internacional: dónde ver la edición matutina de Euronews de hoy",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/United_States_Capitol_-_west_front.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "sudafrica-vota-hoy-en-elecciones-municipales-con-los-servicios-publicos-en-debat",
+   "title": "Sudáfrica vota hoy en elecciones municipales con los servicios públicos en debate",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/The_Union_Buildings%2C_Pretoria%2C_South_Africa.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "conicet-y-sanyta-acordaron-una-agenda-de-trabajo-sobre-neurodesarrollo",
+   "title": "CONICET y SANyTA acordaron una agenda de trabajo sobre neurodesarrollo",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Scientist_working_in_laboratory.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "tormentas-el-smn-preve-lluvias-intensas-en-sectores-de-corrientes-y-misiones",
+   "title": "Tormentas: el SMN prevé lluvias intensas en sectores de Corrientes y Misiones",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/08-30-2020_Cumululonimbus_cloud.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "ezequiel-martinez-estrada-una-mirada-argentina-que-sigue-interpelando",
+   "title": "Ezequiel Martínez Estrada: una mirada argentina que sigue interpelando",
+   "category": "historias",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Biblioteca_Nacional_Buenos_Aires.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "tutankamon-el-escalon-encontrado-un-4-de-noviembre-que-cambio-la-arqueologia",
+   "title": "Tutankamón: el escalón encontrado un 4 de noviembre que cambió la arqueología",
+   "category": "historias",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Howard_Carter_in_the_King_Tutankhamen%27s_tomb.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "guillermo-martinez-participa-hoy-de-conversaciones-en-la-biblioteca",
+   "title": "Guillermo Martínez participa hoy de Conversaciones en la Biblioteca",
+   "category": "culturas",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Biblioteca_Nacional_Buenos_Aires.JPG?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "en-video-el-boletin-internacional-de-euronews-de-este-28-de-octubre",
+   "title": "En video: el boletín internacional de Euronews de este 28 de octubre",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://images.euronews.com/articles/stories/09/96/99/30/1536x864_cmsv2_6b45bc38-9561-510d-ab1e-6a31c257b6de-9969930.jpg",
+   "ok": false,
+   "status": 406,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-corte-penal-internacional-y-sus-funcionarios-recibieron-el-premio-sajarov-202",
+   "title": "La Corte Penal Internacional y sus funcionarios recibieron el Premio Sájarov 2026",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/International_Criminal_Court_The_Hague_2020.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-arn-habilito-clases-teoricas-a-distancia-para-la-formacion-en-proteccion-radi",
+   "title": "La ARN habilitó clases teóricas a distancia para la formación en protección radiológica",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Atucha_Nuclear_Power_Plant_in_Argentina_%2839043803782%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-nino-la-autoridad-regulatoria-nuclear-pidio-planes-de-contingencia-a-las-inst",
+   "title": "El Niño: la Autoridad Regulatoria Nuclear pidió planes de contingencia a las instalaciones bajo su control",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Atucha_Nuclear_Power_Plant_in_Argentina_%2839043803782%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "paro-docente-bonaerense-la-feb-realiza-hoy-la-primera-jornada-de-una-medida-de-4",
+   "title": "Paro docente bonaerense: la FEB realiza hoy la primera jornada de una medida de 48 horas",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Escuela_en_la_Plata_N%2A_11.JPG",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "deudas-familiares-diputados-no-logro-un-acuerdo-y-el-proyecto-vuelve-a-comision",
+   "title": "Deudas familiares: Diputados no logró un acuerdo y el proyecto vuelve a comisión",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Sesi%C3%B3n_Diputados_20-11-2019.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "inundaciones-en-el-cono-sur-miles-de-personas-debieron-dejar-sus-hogares",
+   "title": "Inundaciones en el Cono Sur: miles de personas debieron dejar sus hogares",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Parana_River_seen_from_Corrientes_riverside_path.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "kuching-que-se-confirmo-sobre-la-agresion-a-un-docente-en-una-escuela",
+   "title": "Kuching: qué se confirmó sobre la agresión a un docente en una escuela",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Kuching_Sarawak.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "abyei-una-autoridad-local-elevo-a-153-el-balance-de-muertos-en-un-mercado",
+   "title": "Abyei: una autoridad local elevó a 153 el balance de muertos en un mercado",
+   "category": "especiales",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Sudan_Envoy_-_Abyei.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "ucrania-el-gobernador-de-jarkiv-informo-dos-muertos-tras-un-ataque-con-drones",
+   "title": "Ucrania: el gobernador de Járkiv informó dos muertos tras un ataque con drones",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Kharkiv_aerial.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "nigeria-confirmo-un-caso-importado-de-ebola-y-activo-el-seguimiento-de-contactos",
+   "title": "Nigeria confirmó un caso importado de ébola y activó el seguimiento de contactos",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/CDC_worker_exposed_to_Ebola_virus.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "doce-migrantes-murieron-en-dos-naufragios-frente-a-islas-griegas",
+   "title": "Doce migrantes murieron en dos naufragios frente a islas griegas",
+   "category": "historias",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Kolpos_Kallonis_from_the_air%2C_Lesbos%2C_Greece.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "colombia-un-juez-ordeno-conservar-las-piezas-retiradas-del-museo-nacional",
+   "title": "Colombia: un juez ordenó conservar las piezas retiradas del Museo Nacional",
+   "category": "culturas",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Museo_Nacional_de_Colombia.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-pobreza-alcanzo-al-323-en-el-primer-semestre-que-mide-el-informe-del-indec",
+   "title": "La pobreza alcanzó al 32,3% en el primer semestre: qué mide el informe del INDEC",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/INDEC_edificio_1.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "burgos-una-acusacion-falsa-se-viralizo-y-golpeo-la-vida-de-dos-jovenes",
+   "title": "Burgos: una acusación falsa se viralizó y golpeó la vida de dos jóvenes",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://i0.wp.com/verifica.efe.com/wp-content/uploads/2026/10/GRAF4179-ESPANA-AGRICULTURA-PROTESTAS-1.jpg?fit=800%2C532&ssl=1",
+   "ok": false,
+   "status": 404,
+   "type": "text/html"
+  },
+  {
+   "slug": "zarate-una-ronda-de-negocios-convoco-a-300-empresas-y-genero-mas-de-1200-reunion",
+   "title": "Zárate: una ronda de negocios convocó a 300 empresas y generó más de 1.200 reuniones",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://infolaplata.com/wp-content/uploads/2026/10/PYMES-La-Provincia-organizo-una-Ronda-de-Negocios-Multisectorial-en-Zarate-con-300-empresas-inscriptas-02.jpg",
+   "ok": false,
+   "status": 200,
+   "type": "text/html",
+   "detail": "devuelve una página web, no un archivo"
+  },
+  {
+   "slug": "europa-y-la-onu-recordaron-a-las-victimas-del-7-de-octubre-y-reclamaron-una-paz",
+   "title": "Europa y la ONU recordaron a las víctimas del 7 de octubre y reclamaron una paz duradera",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://i0.wp.com/efe.com/wp-content/uploads/2026/10/La-UE-recuerda-el-terror-del-7-de-octubre-y-dice-que-no-debe-volver-a-ocurrir-1.webp?fit=900%2C599&ssl=1",
+   "ok": false,
+   "status": 404,
+   "type": "text/html"
+  },
+  {
+   "slug": "trump-hablo-con-netanyahu-y-reafirmo-su-respaldo-a-israel-en-el-aniversario-del",
+   "title": "Trump habló con Netanyahu y reafirmó su respaldo a Israel en el aniversario del atentado",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://images.jpost.com/image/upload/f_auto%2Cfl_lossy/c_fill%2Cg_faces%3Acenter%2Ch_537%2Cw_822/740883",
+   "ok": false,
+   "status": 403,
+   "type": "text/html"
+  },
+  {
+   "slug": "portavoz-de-hamas-califico-el-ataque-del-7-de-octubre-como-un-milagro-militar",
+   "title": "Hamás volvió a reivindicar el ataque del 7 de octubre al cumplirse tres años de la masacre",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://i0.wp.com/efe.com/wp-content/uploads/2026/10/ISRAEL-TERCER-ANIVERSARIO-7-0.webp?fit=900%2C599&ssl=1",
+   "ok": false,
+   "status": 404,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-tecnologia-necesita-criterio-humano",
+   "title": "La tecnología necesita criterio humano",
+   "category": "opinion",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Smartphone-mobile-hand-technology-internet-finger.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "una-ciudad-tambien-debe-cuidar",
+   "title": "Una ciudad también debe cuidar",
+   "category": "opinion",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tree-Lined_Philadelphia_Street_%2814760705328%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-infancia-merece-algo-mas-que-sobrevivir",
+   "title": "La infancia merece algo más que sobrevivir",
+   "category": "opinion",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/A_Sideview_of_an_Empty_Classroom.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "qeswachaka-en-video-el-puente-que-una-comunidad-vuelve-a-tejer",
+   "title": "Q’eswachaka en video: el puente que una comunidad vuelve a tejer",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Inka_suspension_bridge_Qeswachaka_DSC_2730.jpg/1280px-Inka_suspension_bridge_Qeswachaka_DSC_2730.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "machu-picchu-en-imagenes-arquitectura-y-terrazas-entre-montanas",
+   "title": "Machu Picchu en imágenes: arquitectura y terrazas entre montañas",
+   "category": "multimedia",
+   "kind": "galería",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Machu_Picchu_terrasses.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "venecia-en-imagenes-rialto-y-la-vida-alrededor-del-gran-canal",
+   "title": "Venecia en imágenes: Rialto y la vida alrededor del Gran Canal",
+   "category": "multimedia",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Venice%2C_Canal_Grande%2C_at_Rialto_Bridge_%28SM%29.jpg/1280px-Venice%2C_Canal_Grande%2C_at_Rialto_Bridge_%28SM%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "venecia-en-imagenes-rialto-y-la-vida-alrededor-del-gran-canal",
+   "title": "Venecia en imágenes: Rialto y la vida alrededor del Gran Canal",
+   "category": "multimedia",
+   "kind": "galería",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Venice%2C_Canal_Grande%2C_at_Rialto_Bridge_%28SM%29.jpg/1280px-Venice%2C_Canal_Grande%2C_at_Rialto_Bridge_%28SM%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "fushimi-inari-en-imagenes-los-senderos-de-torii-de-kioto",
+   "title": "Fushimi Inari en imágenes: los senderos de torii de Kioto",
+   "category": "multimedia",
+   "kind": "galería",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Fushimi_Inari-taisha%2C_Kyoto%2C_20240818_1448_4560.jpg/960px-Fushimi_Inari-taisha%2C_Kyoto%2C_20240818_1448_4560.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "estafas-con-inteligencia-artificial-cuando-una-voz-conocida-tambien-puede-engana",
+   "title": "Estafas con inteligencia artificial: cuando una voz conocida también puede engañar",
+   "category": "especiales",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Smartphone-mobile-hand-technology-internet-finger.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "ciudades-frente-al-calor-sombra-techos-frescos-y-espacios-para-cuidarse",
+   "title": "Ciudades frente al calor: sombra, techos frescos y espacios para cuidarse",
+   "category": "especiales",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Tree-Lined_Philadelphia_Street_%2814760705328%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "infancias-en-guerra-la-escuela-como-refugio-y-derecho",
+   "title": "Infancias en guerra: la escuela como refugio y derecho",
+   "category": "especiales",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/A_Sideview_of_an_Empty_Classroom.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "henri-kagan-y-kenso-soai-ganan-el-nobel-de-quimica-2026",
+   "title": "Henri Kagan y Kenso Soai ganan el Nobel de Química 2026",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Nobel_Museum_Stockholm.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "israel-recuerda-a-las-victimas-del-7-de-octubre-a-tres-anos-del-ataque",
+   "title": "Israel recordó a las víctimas del 7 de octubre con homenajes y reclamos de esclarecimiento",
+   "category": "mundo",
+   "kind": "imagen destacada",
+   "url": "https://www.president.gov.il/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-08.39.17-1.jpeg",
+   "ok": false,
+   "status": 403,
+   "type": "text/html"
+  },
+  {
+   "slug": "viena-una-ciudad-que-hace-de-la-accesibilidad-parte-de-la-vida-cotidiana",
+   "title": "Viena: una ciudad que hace de la accesibilidad parte de la vida cotidiana",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Tram%2C_Vienna_%28_1060366%29.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-soledad-tambien-es-un-desafio-social-recuperar-los-vinculos-cotidianos",
+   "title": "La soledad también es un desafío social: recuperar los vínculos cotidianos",
+   "category": "sociedad",
+   "kind": "imagen destacada",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Park_Bench_2025.jpg/1280px-Park_Bench_2025.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-ajedrez-la-historia-de-un-juego-que-aprendio-a-cruzar-fronteras",
+   "title": "El ajedrez: la historia de un juego que aprendió a cruzar fronteras",
+   "category": "historias",
+   "kind": "imagen destacada",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Chess_board_with_pieces.jpg/1280px-Chess_board_with_pieces.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "la-ruta-de-la-seda-los-caminos-por-donde-tambien-viajaban-las-ideas",
+   "title": "La Ruta de la Seda: los caminos por donde también viajaban las ideas",
+   "category": "historias",
+   "kind": "imagen destacada",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Registan_Samarkand.jpg/1280px-Registan_Samarkand.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "patrimonio-vivo-la-unesco-convoca-a-celebrar-las-tradiciones-el-17-de-octubre",
+   "title": "Patrimonio vivo: la UNESCO convoca a celebrar las tradiciones el 17 de octubre",
+   "category": "culturas",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Tango_in_San_Telmo.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "el-petroleo-bajo-mientras-europa-discutia-liberar-reservas",
+   "title": "El petróleo bajó mientras Europa discutía liberar reservas",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Sunniland_Oil_Field_preserved_pumpjack.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "villarruel-planteo-en-madrid-apoyo-a-las-pymes-ante-el-avance-de-la-inteligencia",
+   "title": "Villarruel planteó en Madrid apoyo a las pymes ante el avance de la inteligencia artificial",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/MadridSkyline2008.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "neuquen-figueroa-pidio-infraestructura-para-acompanar-el-crecimiento-poblacional",
+   "title": "Neuquén: Figueroa pidió infraestructura para acompañar el crecimiento poblacional",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Palais_elysee.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "alimentos-los-precios-internacionales-alcanzaron-su-mayor-nivel-desde-2022",
+   "title": "Alimentos: los precios internacionales alcanzaron su mayor nivel desde 2022",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Wheat_close-up.JPG",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "macron-recibio-a-milei-en-paris-junto-a-gobernadores-argentinos",
+   "title": "Macron recibió a Milei en París junto a gobernadores argentinos",
+   "category": "actualidad",
+   "kind": "imagen destacada",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Palais_elysee.jpg",
+   "ok": false,
+   "status": 429,
+   "type": "text/html"
+  },
+  {
+   "slug": "libertad-de-expresion-un-derecho-que-tambien-implica-responsabilidad",
+   "title": "Libertad de expresión: un derecho que también implica responsabilidad",
+   "category": "opinion",
+   "kind": "galería",
+   "url": "https://images.unsplash.com/photo-1661926966550-f6e801e445e7?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80",
+   "ok": false,
+   "status": 404,
+   "type": "text/html,text/html"
+  },
+  {
+   "slug": "el-periodismo-que-necesitamos-escucha-antes-de-opinar",
+   "title": "El periodismo que necesitamos escucha antes de opinar",
+   "category": "opinion",
+   "kind": "galería",
+   "url": "https://images.unsplash.com/photo-1661926966550-f6e801e445e7?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80",
+   "ok": false,
+   "status": 404,
+   "type": "text/html,text/html"
+  },
+  {
+   "slug": "la-memoria-como-antidoto-contra-el-prejuicio",
+   "title": "La memoria como antídoto contra el prejuicio",
+   "category": "opinion",
+   "kind": "imagen destacada",
+   "url": "https://images.unsplash.com/photo-1661926966550-f6e801e445e7?crop=entropy&cs=srgb&fm=jpg&w=1200&q=80",
+   "ok": false,
+   "status": 404,
+   "type": "text/html,text/html"
+  }
+ ],
+ "tv_problems": [],
+ "empty_image": [
+  "milei-afirmo-que-la-argentina-tiene-todo-para-convertirse-en-un-polo-tecnologico",
+  "chile-anuncia-una-rebaja-adicional-de-100-pesos-por-litro-de-diesel-tras-el-acue",
+  "argentina-rechazo-la-decision-de-iran-sobre-la-armada-y-la-fuerza-aerea",
+  "el-indec-dara-a-conocer-esta-tarde-la-inflacion-de-octubre",
+  "sudan-agencias-de-la-onu-advierten-que-154-millones-de-personas-necesitan-refugi",
+  "nexodum-internacional-informe-especial",
+  "milei-defendio-su-gestion-en-nueva-york-y-destaco-el-ingreso-de-dolares",
+  "el-nino-se-afianza-que-puede-significar-para-el-clima-en-argentina-durante-los-p"
+ ]
+}

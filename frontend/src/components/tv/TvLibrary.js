@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import SmartImage from "@/components/SmartImage";
 import { Play } from "lucide-react";
 import api from "@/lib/api";
 import { YouTubeFrame } from "@/components/tv/TvPlayer";
@@ -38,7 +39,7 @@ export default function TvLibrary() {
             return (
               <button key={v.id} onClick={() => setOpen(v)} className="group text-left" data-testid={`tv-library-item-${v.id}`}>
                 <div className="relative aspect-video bg-white/5 overflow-hidden">
-                  {thumb && <img src={thumb} alt={v.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+                  {thumb && <SmartImage src={thumb} alt={v.title} w={640} sizes="(min-width: 1024px) 25vw, 50vw" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
                   <span className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40">
                     <Play className="text-white" size={40} fill="white" />
                   </span>
