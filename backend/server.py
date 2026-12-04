@@ -458,7 +458,11 @@ async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends
         status = existing.get("status", "draft")
     if status == "approved" and existing.get("status") != "approved" and "approve" not in perms:
         status = existing.get("status", "draft")
+    if was_published and status != "published" and "unpublish" not in perms:
+        status = "published"
     update = payload.model_dump()
+    if "review" not in perms:
+        update["author_id"] = existing.get("author_id")
     update["video_file"] = await clean_video_file(payload.video_file, user, existing)
     update.update({
         "status": status,

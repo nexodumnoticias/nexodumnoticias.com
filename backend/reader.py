@@ -10,6 +10,8 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict
 
+from site_extras import safe_public_url
+
 SOCIAL_KEYS = ("youtube", "instagram", "facebook", "tiktok", "x")
 SOCIAL_HOSTS = {"youtube": ("youtube.com", "youtu.be"), "instagram": ("instagram.com",), "facebook": ("facebook.com", "fb.com"),
                 "tiktok": ("tiktok.com",), "x": ("x.com", "twitter.com")}
@@ -37,7 +39,15 @@ def check_url(url: str, base: str) -> dict:
             r = requests.get("https://www.youtube.com/oembed?format=json&url=" + quote(f"https://www.youtube.com/watch?v={m.group(1)}"), timeout=15)
             msg = {401: "El propietario no permite insertarlo", 403: "Video privado o restringido", 404: "Video eliminado o inexistente"}
             return {"ok": r.status_code == 200, "detail": msg.get(r.status_code, f"YouTube respondió {r.status_code}")}
-        r = requests.get(full, headers={"User-Agent": UA, "Range": "bytes=0-1023"}, timeout=20, stream=True)
+        r = None
+        for _ in range(4):
+            safe_public_url(full)
+            r = requests.get(full, headers={"User-Agent": UA, "Range": "bytes=0-1023"}, timeout=20, stream=True, allow_redirects=False)
+            if r.status_code in (301, 302, 303, 307, 308) and r.headers.get("location"):
+                full = requests.compat.urljoin(full, r.headers["location"])
+                r.close()
+                continue
+            break
         ct = r.headers.get("content-type", "")
         r.close()
         if r.status_code == 429:
@@ -49,6 +59,8 @@ def check_url(url: str, base: str) -> dict:
         return {"ok": True, "detail": ""}
     except requests.RequestException as e:
         return {"ok": False, "detail": f"No responde ({type(e).__name__})"}
+    except HTTPException:
+        return {"ok": False, "detail": "Dirección no permitida (interna o inexistente)"}
 
 
 def build_reader_router(db, get_current_user, ROLE_PERMISSIONS, logger):
@@ -135,7 +147,7 @@ def build_reader_router(db, get_current_user, ROLE_PERMISSIONS, logger):
     @router.get("/most-read")
     async def most_read(days: int = 7, limit: int = 5):
         days, limit = max(1, min(days, 30)), max(1, min(limit, 10))
-        since = (datetime.now(timezone.utc) - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+        since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
         rows = await db.article_views.aggregate([
             {"$match": {"day": {"$gte": since}}}, {"$group": {"_id": "$article_id", "views": {"$sum": "$n"}}},
             {"$sort": {"views": -1}}, {"$limit": limit * 3}]).to_list(limit * 3)
