@@ -7,6 +7,8 @@ import Layout from "@/components/Layout";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Anuncia from "@/pages/Anuncia";
 import AdminAds from "@/pages/admin/AdminAds";
+import AdminSocials from "@/pages/admin/AdminSocials";
+import AdminMediaReview from "@/pages/admin/AdminMediaReview";
 import EnVivo from "@/pages/EnVivo";
 import TvAdmin from "@/pages/admin/TvAdmin";
 import AdminYouTube from "@/pages/admin/AdminYouTube";
@@ -44,6 +46,8 @@ function App() {
             <Route path="/redaccion-nexodum/mensajes" element={<ProtectedRoute><AdminContacts /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/tv" element={<ProtectedRoute><TvAdmin /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/youtube" element={<ProtectedRoute><AdminYouTube /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/redes" element={<ProtectedRoute><AdminSocials /></ProtectedRoute>} />
+            <Route path="/redaccion-nexodum/revision-multimedia" element={<ProtectedRoute><AdminMediaReview /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/publicidad" element={<ProtectedRoute><AdminAds /></ProtectedRoute>} />
             <Route path="/redaccion-nexodum/usuarios" element={<ProtectedRoute><AdminUsers /></ProtectedRoute>} />
 

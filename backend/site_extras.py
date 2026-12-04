@@ -85,7 +85,7 @@ def fetch_bytes(url: str) -> bytes:
     return data
 
 
-def to_webp(data: bytes, w: int) -> bytes:
+def to_webp(data: bytes, w: int, fmt: str = "webp") -> bytes:
     im = Image.open(io.BytesIO(data))
     im = ImageOps.exif_transpose(im)
     if im.mode not in ("RGB", "RGBA"):
@@ -93,7 +93,10 @@ def to_webp(data: bytes, w: int) -> bytes:
     if im.width > w:
         im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     out = io.BytesIO()
-    im.save(out, "WEBP", quality=80, method=4)
+    if fmt == "jpg":
+        im.convert("RGB").save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    else:
+        im.save(out, "WEBP", quality=80, method=4)
     return out.getvalue()
 
 
@@ -144,13 +147,15 @@ def build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_ob
 
     # ---------- Proxy de imágenes (optimiza y evita bloqueos por hotlink) ----------
     @router.get("/img")
-    async def image_proxy(u: str, w: int = 960):
+    async def image_proxy(u: str, w: int = 960, f: str = "webp"):
+        fmt = "jpg" if f == "jpg" else "webp"
+        mime = "image/jpeg" if fmt == "jpg" else "image/webp"
         u = u.strip()
         w = min(WIDTHS, key=lambda x: abs(x - w))
-        key = hashlib.sha256(u.encode()).hexdigest()[:40] + f"_{w}"
+        key = hashlib.sha256(u.encode()).hexdigest()[:40] + f"_{w}" + ("_jpg" if fmt == "jpg" else "")
         headers = {"Cache-Control": "public, max-age=2592000, immutable"}
         if key in mem:
-            return Response(content=mem[key], media_type="image/webp", headers=headers)
+            return Response(content=mem[key], media_type=mime, headers=headers)
         rec = await db.img_cache.find_one({"key": key})
         if rec and rec.get("status") == "ok":
             try:
@@ -158,7 +163,7 @@ def build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_ob
                 if len(mem) > 300:
                     mem.clear()
                 mem[key] = data
-                return Response(content=data, media_type="image/webp", headers=headers)
+                return Response(content=data, media_type=mime, headers=headers)
             except Exception as e:  # noqa: BLE001
                 logger.warning("img cache read failed %s: %s", key, e)
         if rec and rec.get("status") == "fail" and rec.get("retry_at", "") > now_iso():
@@ -167,7 +172,7 @@ def build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_ob
         lock = locks.setdefault(key, asyncio.Lock())
         async with lock:
             if key in mem:
-                return Response(content=mem[key], media_type="image/webp", headers=headers)
+                return Response(content=mem[key], media_type=mime, headers=headers)
             try:
                 raw = None
                 thumb = wiki_thumb(u, 1280 if w > 960 else 960)
@@ -179,13 +184,13 @@ def build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_ob
                         err = str(e)
                 if raw is None:
                     raise ValueError(err)
-                data = await asyncio.to_thread(to_webp, raw, w)
-                path = f"nexodum/imgcache/{key}.webp"
-                await asyncio.to_thread(put_object, path, data, "image/webp")
+                data = await asyncio.to_thread(to_webp, raw, w, fmt)
+                path = f"nexodum/imgcache/{key}.{fmt}"
+                await asyncio.to_thread(put_object, path, data, mime)
                 await db.img_cache.update_one({"key": key}, {"$set": {"key": key, "url": u, "w": w, "path": path, "status": "ok",
                                                                        "size": len(data), "updated_at": now_iso()}}, upsert=True)
                 mem[key] = data
-                return Response(content=data, media_type="image/webp", headers=headers)
+                return Response(content=data, media_type=mime, headers=headers)
             except Exception as e:  # noqa: BLE001
                 retry = (datetime.now(timezone.utc) + timedelta(hours=6)).isoformat()
                 await db.img_cache.update_one({"key": key}, {"$set": {"key": key, "url": u, "w": w, "status": "fail", "error": str(e)[:200],

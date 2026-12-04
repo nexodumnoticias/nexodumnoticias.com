@@ -25,6 +25,7 @@ from datetime import datetime, timezone, timedelta
 from tv import build_tv_router, seed_tv
 from youtube import build_youtube_router
 from site_extras import build_site_router
+from reader import build_reader_router
 from seed_data import generate_articles, AUTHORS, OPINION_AUTHORS, slugify
 
 mongo_url = os.environ['MONGO_URL']
@@ -358,9 +359,9 @@ async def get_article(slug: str):
         raise HTTPException(status_code=404, detail="Nota no encontrada")
     related = await db.articles.find(
         {"category": a["category"], "slug": {"$ne": slug}, "status": "published"},
-        {"_id": 0}).sort("date", -1).limit(3).to_list(3)
+        {"_id": 0, "content": 0}).sort("date", -1).limit(3).to_list(3)
     latest = await db.articles.find(
-        {"slug": {"$ne": slug}, "status": "published"}, {"_id": 0}).sort("date", -1).limit(5).to_list(5)
+        {"slug": {"$ne": slug}, "status": "published"}, {"_id": 0, "content": 0}).sort("date", -1).limit(5).to_list(5)
     return {"article": a, "related": related, "latest": latest}
 
 
@@ -674,6 +675,8 @@ SITE_CATEGORIES = ["argentina", "actualidad", "culturas", "historias", "sociedad
 site_router, site_startup = build_site_router(db, get_current_user, ROLE_PERMISSIONS, put_object, get_object, logger,
                                               "https://nexodumnoticias.com", SITE_CATEGORIES)
 app.include_router(site_router)
+reader_router, reader_startup = build_reader_router(db, get_current_user, ROLE_PERMISSIONS, logger)
+app.include_router(reader_router)
 
 _cors_origins = [o.strip() for o in os.environ['CORS_ORIGINS'].split(',') if o.strip()]
 app.add_middleware(
@@ -799,6 +802,7 @@ async def startup():
     await seed_tv(db)
     await yt_startup()
     await site_startup()
+    await reader_startup()
 
     # Seed demo articles (only if empty)
     count = await db.articles.count_documents({})

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Clock, Calendar, Facebook, Twitter, Linkedin, Link2, AlertTriangle, MessageSquareReply, Tag } from "lucide-react";
-import api from "@/lib/api";
+import { Clock, Calendar, Facebook, Twitter, Linkedin, Link2, AlertTriangle, MessageSquareReply, Tag, MessageCircle } from "lucide-react";
+import api, { API } from "@/lib/api";
 import useSeo from "@/hooks/useSeo";
 import NewsCard, { CategoryBadge } from "@/components/NewsCard";
 import { CATEGORY_META, TYPE_LABELS, formatDate, formatTime } from "@/lib/constants";
@@ -41,6 +41,8 @@ export default function ArticleDetail() {
   useEffect(() => {
     setData(null); setError(false);
     api.get(`/articles/${slug}`).then((r) => setData(r.data)).catch(() => setError(true));
+    const k = `nx-view-${slug}`;
+    if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); api.post(`/articles/${slug}/view`).catch(() => {}); }
   }, [slug]);
 
   const article = data?.article;
@@ -66,8 +68,9 @@ export default function ArticleDetail() {
   if (!data) return <div className="max-w-3xl mx-auto px-4 py-20 animate-pulse space-y-4"><div className="h-8 bg-gray-100 rounded w-1/3" /><div className="h-16 bg-gray-100 rounded" /><div className="h-96 bg-gray-100 rounded" /></div>;
 
   const share = (net) => {
-    const url = window.location.href;
+    const url = `${API}/share/${article.category}/${article.slug}`;
     const maps = {
+      whatsapp: `https://wa.me/?text=${encodeURIComponent(`${article.title} ${url}`)}`,
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`,
       x: `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(article.title)}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
@@ -105,9 +108,10 @@ export default function ArticleDetail() {
             </div>
           </div>
           <div className="flex items-center gap-2" data-testid="share-buttons">
-            <button onClick={() => share("facebook")} aria-label="Compartir en Facebook" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Facebook size={15} /></button>
-            <button onClick={() => share("x")} aria-label="Compartir en X" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Twitter size={15} /></button>
-            <button onClick={() => share("linkedin")} aria-label="Compartir en LinkedIn" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Linkedin size={15} /></button>
+            <button onClick={() => share("whatsapp")} data-testid="share-whatsapp" aria-label="Compartir en WhatsApp" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-[#25D366] hover:text-white transition-colors"><MessageCircle size={15} /></button>
+            <button onClick={() => share("facebook")} data-testid="share-facebook" aria-label="Compartir en Facebook" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Facebook size={15} /></button>
+            <button onClick={() => share("x")} data-testid="share-x" aria-label="Compartir en X" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Twitter size={15} /></button>
+            <button onClick={() => share("linkedin")} data-testid="share-linkedin" aria-label="Compartir en LinkedIn" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Linkedin size={15} /></button>
             <button onClick={() => share("copy")} data-testid="share-copy" aria-label="Copiar enlace" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Link2 size={15} /></button>
           </div>
         </div>

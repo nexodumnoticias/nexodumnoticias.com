@@ -2,16 +2,18 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, Search, X, Youtube, Instagram, Facebook, Twitter, Music2, Megaphone } from "lucide-react";
 import Logo from "@/components/Logo";
-import { NAV_ITEMS, SOCIALS } from "@/lib/constants";
+import { NAV_ITEMS } from "@/lib/constants";
+import { useSocials } from "@/lib/site";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const SOCIAL_ICONS = { youtube: Youtube, instagram: Instagram, facebook: Facebook, tiktok: Music2, x: Twitter };
 const today = () => new Date().toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "America/Argentina/Buenos_Aires" });
 
 function SocialRow({ className = "", prefix = "social" }) {
+  const socials = useSocials();
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      {SOCIALS.filter((s) => s.url).map((s) => {
+      {socials.map((s) => {
         const Icon = SOCIAL_ICONS[s.key];
         return (
           <a key={s.key} href={s.url} aria-label={s.name} data-testid={`${prefix}-${s.key}`} target="_blank" rel="noopener noreferrer"

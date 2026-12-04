@@ -2,7 +2,8 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Youtube, Instagram, Facebook, Twitter, Music2 } from "lucide-react";
 import Logo from "@/components/Logo";
-import { NAV_ITEMS, SOCIALS } from "@/lib/constants";
+import { NAV_ITEMS } from "@/lib/constants";
+import { useSocials } from "@/lib/site";
 
 const SOCIAL_ICONS = { youtube: Youtube, instagram: Instagram, facebook: Facebook, tiktok: Music2, x: Twitter };
 
@@ -15,6 +16,7 @@ const LEGAL = [
 ];
 
 export default function Footer() {
+  const socials = useSocials();
   return (
     <footer className="bg-nx-dark text-slate-300 mt-20" data-testid="site-footer">
       <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -26,13 +28,11 @@ export default function Footer() {
               Medio de comunicación independiente dedicado al periodismo, la información y la producción de contenidos sobre sociedad, culturas, comunidades y actualidad.
             </p>
             <div className="flex items-center gap-4 mt-6">
-              {SOCIALS.map((s) => {
+              {socials.map((s) => {
                 const Icon = SOCIAL_ICONS[s.key];
-                const hasUrl = !!s.url;
                 return (
-                  <a key={s.key} href={hasUrl ? s.url : "#"} aria-label={s.name} data-testid={`footer-social-${s.key}`}
-                    target={hasUrl ? "_blank" : undefined} rel={hasUrl ? "noopener noreferrer" : undefined}
-                    onClick={(e) => { if (!hasUrl) e.preventDefault(); }}
+                  <a key={s.key} href={s.url} aria-label={s.name} data-testid={`footer-social-${s.key}`}
+                    target="_blank" rel="noopener noreferrer"
                     className="text-slate-400 hover:text-nx-orange transition-colors">
                     <Icon size={20} strokeWidth={1.7} />
                   </a>

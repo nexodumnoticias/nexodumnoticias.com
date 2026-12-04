@@ -6,6 +6,7 @@ import BreakingTicker from "@/components/home/BreakingTicker";
 import LeadSection from "@/components/home/LeadSection";
 import SectionBlock, { PairBlock } from "@/components/home/SectionBlock";
 import TvBand from "@/components/home/TvBand";
+import MostRead from "@/components/home/MostRead";
 import { EspecialesBand, VocesBand, MultimediaBand, OpinionRow } from "@/components/home/Bands";
 
 function Skeleton() {
@@ -38,6 +39,7 @@ export default function Home() {
       <BreakingTicker items={breaking.length ? breaking : latest.slice(0, 5)} />
       <Ad slot="leaderboard_top" soft />
       <LeadSection hero={hero} secondary={secondary} latest={latest} />
+      <MostRead />
       <SectionBlock cat={(data.argentina || []).length ? "argentina" : "actualidad"} items={argentina} layout="split" />
       {(data.argentina || []).length > 0 && <SectionBlock cat="actualidad" items={data.actualidad || []} soft />}
       <TvBand />
