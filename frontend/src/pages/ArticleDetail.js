@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Clock, Calendar, Facebook, Twitter, Linkedin, Link2, AlertTriangle, MessageSquareReply, Tag, MessageCircle } from "lucide-react";
+import { Facebook, Twitter, Linkedin, Link2, AlertTriangle, MessageSquareReply, Tag, MessageCircle } from "lucide-react";
 import api, { API } from "@/lib/api";
 import useSeo from "@/hooks/useSeo";
-import NewsCard, { CategoryBadge } from "@/components/NewsCard";
+import NewsCard from "@/components/NewsCard";
 import { CATEGORY_META, TYPE_LABELS, formatDate, formatTime } from "@/lib/constants";
 import { toYoutubeEmbed } from "@/lib/media";
 import { toast } from "sonner";
 import { mediaSrc } from "@/lib/tv";
 import SmartImage from "@/components/SmartImage";
+import BreakingBar from "@/components/home/BreakingBar";
+import { LogoMark } from "@/components/Logo";
 import AdSlot from "@/components/AdSlot";
 
 function Block({ block }) {
@@ -81,55 +83,54 @@ export default function ArticleDetail() {
 
   return (
     <div data-testid="article-detail">
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-8">
-        <nav className="text-xs text-gray-500 mb-5 flex items-center gap-2" aria-label="breadcrumb">
-          <Link to="/" className="hover:text-nx-orange">Inicio</Link><span>/</span>
-          <Link to={`/${article.category}`} className="hover:text-nx-orange capitalize">{meta?.label}</Link>
+      <BreakingBar />
+      <article className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 md:pt-8 pb-6">
+        <nav className="text-xs text-gray-500 mb-4 flex items-center gap-2" aria-label="breadcrumb">
+          <Link to="/" className="hover:text-[#D7141A]">Inicio</Link><span>/</span>
+          <Link to={`/${article.category}`} className="hover:text-[#D7141A]">{meta?.label}</Link>
         </nav>
-
-        <div className="flex items-center gap-2 mb-4">
-          <CategoryBadge category={article.category} />
-          <span className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold">{TYPE_LABELS[article.type]}</span>
-          {article.breaking && <span className="text-[10px] font-bold tracking-widest uppercase bg-red-600 text-white px-2 py-1">Última hora</span>}
+        <div className="flex items-center gap-3 mb-3 border-b border-gray-200 pb-2">
+          <Link to={`/${article.category}`} className="text-[12px] font-black uppercase tracking-[0.14em] text-[#D7141A]" data-testid="article-category">{meta?.label}</Link>
+          {article.type && article.type !== "noticia" && <span className="text-[11px] uppercase tracking-widest text-gray-500 font-semibold">{TYPE_LABELS[article.type]}</span>}
+          {article.breaking && <span className="text-[10px] font-bold tracking-widest uppercase bg-[#D7141A] text-white px-2 py-0.5">Último momento</span>}
         </div>
+        <h1 className="font-serif font-black text-[30px] leading-[1.1] md:text-5xl md:leading-[1.06] tracking-tight text-nx-dark" data-testid="article-title">{article.title}</h1>
+        {article.subtitle && <p className="mt-3 md:mt-4 text-base md:text-xl text-gray-700 leading-relaxed">{article.subtitle}</p>}
 
-        <h1 className="font-serif font-black text-3xl md:text-5xl leading-[1.08] text-nx-dark">{article.title}</h1>
-        <p className="mt-4 text-lg md:text-xl text-gray-600 leading-relaxed font-light">{article.subtitle}</p>
-
-        <div className="mt-6 flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-gray-200">
-          <div className="flex items-center gap-3">
-            {article.author_avatar && <SmartImage src={article.author_avatar} alt={article.author} w={320} sizes="44px" className="w-11 h-11 rounded-full object-cover" />}
-            <div className="text-sm">
-              <p className="font-bold text-nx-dark">{article.author}</p>
-              <div className="flex items-center gap-2 text-xs text-gray-500 flex-wrap">
-                <span className="flex items-center gap-1"><Calendar size={12} />{formatDate(article.date)}, {formatTime(article.date)}</span>
-                <span className="flex items-center gap-1"><Clock size={12} />{article.reading_time} min de lectura</span>
-              </div>
-            </div>
+        <div className="mt-5 flex items-center justify-between flex-wrap gap-3 py-3 border-y border-gray-200">
+          <div className="flex items-center gap-3 text-sm">
+            {article.author_avatar
+              ? <SmartImage src={article.author_avatar} alt={article.author} w={320} sizes="36px" className="w-9 h-9 rounded-full object-cover" />
+              : <span className="w-9 h-9 rounded-full bg-nx-dark flex items-center justify-center"><LogoMark size={22} /></span>}
+            <span className="font-bold text-nx-dark" data-testid="article-author">{article.author || "Redacción NEXODUM"}</span>
+            <span className="hidden sm:block w-px h-4 bg-gray-300" />
+            <span className="text-xs text-gray-500 basis-full sm:basis-auto -mt-2 sm:mt-0 pl-12 sm:pl-0" data-testid="article-date">{formatDate(article.date)}, {formatTime(article.date)} · {article.reading_time} min</span>
           </div>
-          <div className="flex items-center gap-2" data-testid="share-buttons">
-            <button onClick={() => share("whatsapp")} data-testid="share-whatsapp" aria-label="Compartir en WhatsApp" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-[#25D366] hover:text-white transition-colors"><MessageCircle size={15} /></button>
-            <button onClick={() => share("facebook")} data-testid="share-facebook" aria-label="Compartir en Facebook" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Facebook size={15} /></button>
-            <button onClick={() => share("x")} data-testid="share-x" aria-label="Compartir en X" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Twitter size={15} /></button>
-            <button onClick={() => share("linkedin")} data-testid="share-linkedin" aria-label="Compartir en LinkedIn" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Linkedin size={15} /></button>
-            <button onClick={() => share("copy")} data-testid="share-copy" aria-label="Copiar enlace" className="p-2 rounded-full border border-gray-200 text-gray-600 hover:bg-nx-dark hover:text-white transition-colors"><Link2 size={15} /></button>
+          <div className="flex items-center gap-1" data-testid="share-buttons">
+            <span className="text-xs font-semibold text-gray-600 mr-1">Compartir</span>
+            <button onClick={() => share("whatsapp")} data-testid="share-whatsapp" aria-label="Compartir en WhatsApp" className="p-2 text-gray-700 hover:text-[#25D366] transition-colors"><MessageCircle size={17} /></button>
+            <button onClick={() => share("facebook")} data-testid="share-facebook" aria-label="Compartir en Facebook" className="p-2 text-gray-700 hover:text-[#1877F2] transition-colors"><Facebook size={17} /></button>
+            <button onClick={() => share("x")} data-testid="share-x" aria-label="Compartir en X" className="p-2 text-gray-700 hover:text-black transition-colors"><Twitter size={17} /></button>
+            <button onClick={() => share("linkedin")} data-testid="share-linkedin" aria-label="Compartir en LinkedIn" className="p-2 text-gray-700 hover:text-[#0A66C2] transition-colors"><Linkedin size={17} /></button>
+            <button onClick={() => share("copy")} data-testid="share-copy" aria-label="Copiar enlace" className="p-2 text-gray-700 hover:text-[#D7141A] transition-colors"><Link2 size={17} /></button>
           </div>
         </div>
       </article>
 
-      {/* main image */}
       <figure className="max-w-4xl mx-auto px-4 sm:px-6 mb-8">
         {toYoutubeEmbed(article.video) ? (
-          <div className="aspect-video rounded-md overflow-hidden bg-black">
+          <div className="aspect-video overflow-hidden bg-black">
             <iframe className="w-full h-full" src={toYoutubeEmbed(article.video)} title={article.title} referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen data-testid="article-video" />
           </div>
         ) : article.video_file?.url ? (
           <video src={mediaSrc(article.video_file.url)} poster={article.image || undefined} controls playsInline preload="metadata"
-            className={`rounded-md bg-black ${article.video_file.height > article.video_file.width ? "max-h-[80vh] mx-auto" : "w-full"}`} data-testid="article-video-file" />
+            className={`bg-black ${article.video_file.height > article.video_file.width ? "max-h-[80vh] mx-auto" : "w-full"}`} data-testid="article-video-file" />
         ) : (
-          <SmartImage src={article.image} alt={article.image_alt || article.title} eager w={1280} sizes="(min-width: 896px) 896px, 100vw" className="w-full rounded-md" testid="article-main-image" />
+          <SmartImage src={article.image} alt={article.image_alt || article.title} eager w={1280} sizes="(min-width: 896px) 896px, 100vw" className="w-full aspect-[16/9] object-cover" testid="article-main-image" />
         )}
-        {article.image_caption && <figcaption className="mt-2 text-xs text-gray-500 italic">{article.image_caption}{article.image_credit ? ` · ${article.image_credit}` : ""}</figcaption>}
+        {(article.image_caption || article.image_credit) && (
+          <figcaption className="mt-2 text-xs text-gray-500" data-testid="article-caption">{article.image_caption}{article.image_credit ? ` / Foto: ${article.image_credit}` : ""}</figcaption>
+        )}
       </figure>
 
       {/* body */}
