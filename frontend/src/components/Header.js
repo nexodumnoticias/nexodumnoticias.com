@@ -24,6 +24,29 @@ function SocialRow({ className = "", prefix = "social" }) {
   );
 }
 
+const MOBILE_ORDER = ["instagram", "facebook", "youtube", "tiktok", "x"];
+
+function SocialList() {
+  const socials = [...useSocials()].sort((a, b) => MOBILE_ORDER.indexOf(a.key) - MOBILE_ORDER.indexOf(b.key));
+  if (!socials.length) return null;
+  return (
+    <div className="px-5 py-4 border-b border-white/10" data-testid="mobile-socials">
+      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-3">Redes sociales</p>
+      <div className="flex flex-wrap gap-2">
+        {socials.map((s) => {
+          const Icon = SOCIAL_ICONS[s.key];
+          return (
+            <a key={s.key} href={s.url} target="_blank" rel="noopener noreferrer" data-testid={`mobile-social-${s.key}`}
+              className="inline-flex items-center gap-2 border border-white/15 hover:border-[#00D2FF] hover:text-[#00D2FF] text-slate-200 px-3 py-2 rounded-sm text-xs font-semibold transition-colors">
+              <Icon size={15} strokeWidth={1.8} />{s.name}
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function LiveButton({ compact = false }) {
   return (
     <Link to="/en-vivo" data-testid={compact ? "header-en-vivo-mobile" : "header-en-vivo-link"}
@@ -77,6 +100,7 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent side="right" className="bg-nx-dark border-white/10 text-white w-[300px] p-0 overflow-y-auto">
                 <div className="p-5 border-b border-white/10"><Logo /></div>
+                <SocialList />
                 <nav className="flex flex-col p-2">
                   {[...NAV_ITEMS, { label: "NEXODUM TV", path: "/en-vivo" }, { label: "ANUNCIÁ EN NEXODUM", path: "/anuncia" }, { label: "CONTACTO", path: "/contacto" }].map((item) => (
                     <Link key={item.path} to={item.path} onClick={() => setMobileOpen(false)} data-testid={`mobile-nav-${slug(item.path)}`}
@@ -85,7 +109,6 @@ export default function Header() {
                     </Link>
                   ))}
                 </nav>
-                <div className="p-5"><SocialRow prefix="mobile-social" /></div>
               </SheetContent>
             </Sheet>
           </div>

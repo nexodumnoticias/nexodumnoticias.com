@@ -15,7 +15,8 @@ from site_extras import safe_public_url
 SOCIAL_KEYS = ("youtube", "instagram", "facebook", "tiktok", "x")
 SOCIAL_HOSTS = {"youtube": ("youtube.com", "youtu.be"), "instagram": ("instagram.com",), "facebook": ("facebook.com", "fb.com"),
                 "tiktok": ("tiktok.com",), "x": ("x.com", "twitter.com")}
-DEFAULT_SOCIALS = {"youtube": "https://www.youtube.com/@NexodumNoticias"}
+DEFAULT_SOCIALS = {"youtube": "https://www.youtube.com/@NexodumNoticias", "instagram": "https://www.instagram.com/nexodumnoticias/",
+                   "facebook": "https://www.facebook.com/profile.php?id=61594591084284"}
 BOT_RE = re.compile(r"bot|crawl|spider|facebookexternalhit|whatsapp|telegram|slack|preview", re.I)
 UA = "NEXODUMNoticias/1.0 (https://nexodumnoticias.com; nexodumnoticias@gmail.com)"
 

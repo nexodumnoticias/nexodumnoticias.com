@@ -13,7 +13,7 @@ export function useSocials() {
     pending = pending || api.get("/site-settings").then((r) => r.data.socials).catch(() => ({}));
     pending.then((v) => { cache = v; setVals(v); });
   }, []);
-  return SOCIALS.map((s) => ({ ...s, url: (vals && vals[s.key]) || s.url || "" })).filter((s) => s.url);
+  return SOCIALS.map((s) => ({ ...s, url: vals ? vals[s.key] || "" : "" })).filter((s) => s.url);
 }
 
 export function resetSocialsCache() { cache = null; pending = null; }

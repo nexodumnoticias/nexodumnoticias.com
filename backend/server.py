@@ -445,11 +445,15 @@ async def admin_create(payload: ArticleIn, user: dict = Depends(require_permissi
 
 
 @api_router.put("/admin/articles/{article_id}")
-async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends(require_permission("edit"))):
+async def admin_update(article_id: str, payload: ArticleIn, user: dict = Depends(get_current_user)):
     existing = await db.articles.find_one({"id": article_id})
     if not existing:
         raise HTTPException(status_code=404, detail="Nota no encontrada")
     perms = ROLE_PERMISSIONS.get(user["role"], set())
+    if "edit" not in perms:
+        # Colaboradores y productores: solo sus propios borradores o notas devueltas
+        if "submit" not in perms or existing.get("author_id") != user["id"] or existing.get("status") not in ("draft", "rejected"):
+            raise HTTPException(status_code=403, detail="Solo podés editar tus propios borradores")
     if "review" not in perms and existing.get("author_id") != user["id"]:
         raise HTTPException(status_code=403, detail="Solo podés editar tus propias notas")
     status = payload.status if payload.status in ARTICLE_STATES else existing.get("status", "draft")
