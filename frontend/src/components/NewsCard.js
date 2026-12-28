@@ -1,4 +1,5 @@
 import React from "react";
+import { T } from "@/context/LanguageContext";
 import { Link } from "react-router-dom";
 import { Clock, ArrowUpRight } from "lucide-react";
 import { CATEGORY_META, formatDate } from "@/lib/constants";
@@ -56,13 +57,13 @@ export default function NewsCard({ article, variant = "grid" }) {
           <div className="flex items-center gap-2 mb-4">
             <CategoryBadge category={article.category} />
             {article.breaking && (
-              <span className="text-[10px] font-bold tracking-widest uppercase bg-red-600 text-white px-2 py-1">Última hora</span>
+              <span className="text-[10px] font-bold tracking-widest uppercase bg-red-600 text-white px-2 py-1"><T>Última hora</T></span>
             )}
           </div>
           <h2 className="font-serif font-black text-white text-3xl md:text-5xl leading-[1.05] max-w-4xl">
             {article.title}
           </h2>
-          <p className="mt-4 text-slate-200 text-sm md:text-lg max-w-2xl line-clamp-2">{article.subtitle}</p>
+          <p className="mt-4 text-slate-200 text-sm md:text-lg max-w-2xl line-clamp-2"><T>{article.subtitle}</T></p>
           <div className="mt-5 flex items-center gap-3 text-xs md:text-sm text-slate-300">
             <span className="font-semibold text-white">{article.author}</span>
             <span>·</span><span>{formatDate(article.date)}</span>
@@ -86,7 +87,7 @@ export default function NewsCard({ article, variant = "grid" }) {
           <h3 className="font-serif font-bold text-xl md:text-2xl leading-tight text-nx-dark group-hover:text-nx-blue transition-colors">
             {article.title}
           </h3>
-          <p className="mt-2 text-gray-600 text-sm md:text-[15px] line-clamp-2">{article.subtitle}</p>
+          <p className="mt-2 text-gray-600 text-sm md:text-[15px] line-clamp-2"><T>{article.subtitle}</T></p>
           <div className="mt-3 flex items-center gap-2.5 text-xs text-gray-500 flex-wrap">
             <span className="font-semibold text-gray-700">{article.author}</span>
             <span>·</span><span>{formatDate(article.date)}</span>
@@ -110,7 +111,7 @@ export default function NewsCard({ article, variant = "grid" }) {
         <h3 className="font-serif font-bold text-lg md:text-xl leading-snug text-nx-dark group-hover:text-nx-blue transition-colors line-clamp-3">
           {article.title}
         </h3>
-        <p className="mt-2 text-gray-600 text-sm line-clamp-2">{article.excerpt || article.subtitle}</p>
+        <p className="mt-2 text-gray-600 text-sm line-clamp-2"><T>{article.excerpt || article.subtitle}</T></p>
         <div className="mt-3 flex items-center gap-2 text-xs text-gray-500 flex-wrap">
           <span className="font-semibold text-gray-700">{article.author}</span>
           <span>·</span><span>{formatDate(article.date)}</span>
@@ -118,7 +119,7 @@ export default function NewsCard({ article, variant = "grid" }) {
         </div>
         <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold uppercase tracking-wider group-hover:gap-2 transition-all"
           style={{ color: meta?.color }}>
-          Leer más <ArrowUpRight size={15} />
+          <T>Leer más</T> <ArrowUpRight size={15} />
         </span>
       </article>
     </Link>

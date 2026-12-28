@@ -89,3 +89,100 @@ code {
 }
 
 .nx-tv-grain { background-image: radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px); background-size: 3px 3px; }
+
+/* NEXODUM's international editorial identity — shared by public routes. */
+.nx-public-site { --nx-editorial-navy: #071b2e; --nx-editorial-blue: #0079aa; --nx-editorial-cyan: #14c3e3; --nx-editorial-orange: #f2843d; }
+.nx-public-site :focus-visible { outline: 2px solid #0c9bc9; outline-offset: 3px; }
+.nx-news-container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.nx-topline { background: #081523; color: #b8c8d6; font-size: 11px; }
+.nx-topline-inner { min-height: 34px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nx-topline-inner time { text-transform: capitalize; font-weight: 500; }
+.nx-topline-right { display: flex; align-items: center; gap: 20px; }
+.nx-contact-link:hover { color: #fff; }
+.nx-language-switch { display: flex; align-items: center; gap: 5px; color: #adbed0; }
+.nx-language-switch button { color: inherit; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 3px; }
+.nx-language-switch button[aria-pressed="true"] { color: #09273d; background: #e8f5f8; }
+.nx-masthead { background: radial-gradient(ellipse at 72% 20%, #125374 0, transparent 50%), linear-gradient(108deg,#061625 0%,#0a2d47 78%,#071b2e 100%); border-bottom: 3px solid #16bddd; color: white; }
+.nx-masthead-inner { min-height: 134px; display: flex; gap: 22px; align-items: center; justify-content: space-between; }
+.nx-brand-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.nx-brand { display: flex; align-items: center; gap: 12px; min-width: 0; color: #fff; user-select: none; }
+.nx-logo-mark { object-fit: cover; border-radius: 50%; clip-path: circle(47% at 48% 46%); display: block; flex-shrink: 0; }
+.nx-brand-type { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nx-wordmark { font-weight: 900; font-size: 25px; line-height: 1; letter-spacing: -0.04em; color: #fff; }
+.nx-wordmark > span { color: #f38439; }
+.nx-brand-news { color: #e3f1f8; letter-spacing: .36em; font-size: 10px; font-weight: 800; line-height: 1; }
+.nx-brand-tagline { color: #b9d6e6; font-size: 9px; font-weight: 500; line-height: 1.25; }
+.nx-brand-masthead .nx-wordmark { font-size: clamp(34px,4.1vw,52px); }
+.nx-brand-masthead .nx-brand-news { font-size: 13px; letter-spacing: .44em; }
+.nx-brand-masthead .nx-brand-tagline { font-size: 12px; margin-top: 4px; }
+.nx-brand-masthead .nx-logo-mark { filter: drop-shadow(0 0 12px #14b6df40); }
+.nx-edition { display: flex; align-items: center; gap: 12px; color: #d6e8f2; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 11px; margin-left: auto; white-space: nowrap; }
+.nx-edition-line { display: block; height: 24px; width: 2px; background: #f38439; }
+.nx-tv-cta { display: inline-flex; align-items: center; gap: 8px; border-radius: 3px; padding: 12px 16px; color: #fff; background: #dc4f26; font-size: 12px; font-weight: 800; white-space: nowrap; }
+.nx-tv-cta:hover { background: #af3c1e; }
+.nx-menu-toggle { color: #e6f2f8; padding: 8px; flex-shrink: 0; }
+.nx-navshell { background: white; border-bottom: 1px solid #dce4ea; }
+.nx-nav-inner { display: flex; align-items: stretch; gap: 10px; justify-content: space-between; min-height: 54px; }
+.nx-main-nav { display: flex; align-items: stretch; gap: 3px; overflow-x: auto; scrollbar-width: thin; flex: 1; }
+.nx-main-nav > a, .nx-more { display: inline-flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; padding: 13px 12px 10px; border-bottom: 3px solid transparent; text-transform: uppercase; color: #31485b; font-size: 12px; font-weight: 750; }
+.nx-main-nav > a:hover, .nx-more:hover { color: #006d9b; background: #f2f7fa; }
+.nx-main-nav > a[aria-current="page"] { color: #0079aa; border-bottom-color: #0eafd8; }
+.nx-search-toggle { display: flex; align-items: center; justify-content: center; color: #153b55; width: 43px; flex-shrink: 0; border-left: 1px solid #dce4ea; }
+.nx-search-toggle:hover { background: #f2f7fa; }
+.nx-search-form { padding-top: 8px; padding-bottom: 12px; }
+.nx-search-form > div { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #f4f8fb; border: 1px solid #d3e1eb; color: #385f78; }
+.nx-search-form input { flex: 1; padding: 7px 3px; min-width: 0; background: transparent; color: #192d3c; }
+.nx-search-form button { color: #006d9b; font-weight: 700; font-size: 12px; padding: 7px; }
+.nx-language-notice { background: #eaf4f8; border-bottom: 1px solid #c9e4ef; color: #23495d; font-size: 12px; text-align: center; line-height: 1.5; padding: 9px 18px; }
+.nx-language-notice button { font-weight: 700; color: #006e9d; text-decoration: underline; }
+.nx-lead-card { position: relative; min-height: 430px; display: flex; flex-direction: column; justify-content: end; overflow: hidden; border-radius: 4px; background: #112a40; isolation: isolate; }
+.nx-lead-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 10%, rgba(4,20,34,.22) 32%, rgba(4,20,34,.9) 76%, #061827 100%); }
+.nx-lead-image { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.nx-lead-copy { color: white; padding: 25px; }
+.nx-lead-copy h1 { font-family: 'Playfair Display',Georgia,serif; font-weight: 800; font-size: clamp(26px,3.25vw,46px); line-height: 1.08; letter-spacing: -.02em; }
+.nx-lead-copy p { margin-top: 12px; font-size: 15px; line-height: 1.55; color: #e3edf5; max-width: 640px; }
+.nx-lead-copy .nx-lead-category { display: inline-flex; margin-bottom: 13px; background: #dd5129; color: white; font-weight: 800; font-size: 11px; letter-spacing: .06em; padding: 5px 8px; text-transform: uppercase; border-radius: 2px; }
+.nx-lead-card:focus-visible, .nx-lead-card:hover { box-shadow: 0 6px 18px #182b3e28; }
+.nx-lead-aside { padding-left: 24px; border-left: 1px solid #dbe3ea; }
+.nx-lead-aside h2 { border-bottom: 3px solid #0786b5; font-size: 22px; font-family: 'Playfair Display',Georgia,serif; font-weight: 800; padding-bottom: 9px; }
+.nx-public-site [data-testid^="category-page-"] > section:first-child,
+.nx-public-site [data-testid="multimedia-page"] > section:first-child,
+.nx-public-site [data-testid="opinion-page"] > section:first-child { background: linear-gradient(105deg,#071b2e,#0c3b57); border-bottom: 3px solid #13b9df; }
+.nx-listen-article { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #c1d2dd; color: #133c56; padding: 8px 13px; border-radius: 4px; font-size: 13px; font-weight: 700; background: #f3f8fb; line-height: 1.25; }
+.nx-listen-article:hover { background: #dceef6; }
+.nx-public-site [data-testid="site-footer"] { background: #071b2e; border-top: 3px solid #12b9df; }
+@media(max-width: 1023px) {
+  .nx-news-container { padding-left: 24px; padding-right: 24px; }
+  .nx-edition { display: none; }
+  .nx-masthead-inner { min-height: 112px; }
+  .nx-lead-aside { padding-left: 0; border-left: 0; }
+  .nx-brand-masthead .nx-logo-mark { width: 86px; height: 86px; }
+}
+@media(max-width: 640px) {
+  .nx-news-container { padding-left: 16px; padding-right: 16px; }
+  .nx-topline-right { gap: 8px; }
+  .nx-contact-link { display: none; }
+  .nx-masthead-inner { min-height: 91px; gap: 4px; padding-left: 11px; padding-right: 12px; }
+  .nx-brand-left { gap: 4px; }
+  .nx-brand { gap: 6px; }
+  .nx-brand-masthead .nx-logo-mark { width: 64px; height: 64px; }
+  .nx-brand-masthead .nx-wordmark { font-size: 27px; }
+  .nx-brand-masthead .nx-brand-news { font-size: 9px; letter-spacing: .34em; }
+  .nx-brand-masthead .nx-brand-tagline { font-size: 9px; margin-top: 1px; }
+  .nx-tv-cta { font-size: 10px; padding: 9px 7px; gap: 4px; }
+  .nx-tv-cta svg { width: 13px; height: 13px; }
+  .nx-menu-toggle { padding: 7px 3px; }
+  .nx-nav-inner { min-height: 45px; padding-right: 10px; }
+  .nx-main-nav > a, .nx-more { padding: 12px 10px 8px; font-size: 11px; }
+  .nx-search-toggle { width: 34px; }
+  .nx-lead-card { min-height: 362px; }
+  .nx-lead-copy { padding: 20px; }
+  .nx-lead-copy h1 { font-size: clamp(25px,6.1vw,34px); }
+  .nx-lead-copy p { font-size: 13px; line-height: 1.5; }
+}
+@media(max-width: 380px) {
+  .nx-brand-masthead .nx-logo-mark { width: 55px; height: 55px; }
+  .nx-brand-masthead .nx-wordmark { font-size: 23px; }
+  .nx-brand-masthead .nx-brand-tagline { font-size: 8px; }
+  .nx-tv-cta { padding: 8px 6px; }
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import { T } from "@/context/LanguageContext";
 import { Link } from "react-router-dom";
 import { PlayCircle } from "lucide-react";
 import SmartImage from "@/components/SmartImage";
@@ -12,8 +13,8 @@ function Overlay({ a, label, color, big, testid, h }) {
         className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent" />
       <div className="absolute bottom-0 p-5 md:p-6 text-white">
-        <span className="text-[10px] font-black tracking-[0.2em] uppercase px-2 py-1" style={{ background: color }}>{label}</span>
-        <h3 className={`font-serif font-bold mt-3 leading-tight group-hover:text-[#00D2FF] transition-colors ${big ? "text-2xl md:text-3xl" : "text-lg"}`}>{a.title}</h3>
+        <span className="text-[10px] font-black tracking-[0.2em] uppercase px-2 py-1" style={{ background: color }}><T>{label}</T></span>
+        <h3 className={`font-serif font-bold mt-3 leading-tight group-hover:text-[#00D2FF] transition-colors ${big ? "text-2xl md:text-3xl" : "text-lg"}`}><T>{a.title}</T></h3>
       </div>
     </Link>
   );
@@ -68,7 +69,7 @@ export function MultimediaBand({ items = [] }) {
                   <PlayCircle size={46} className="text-white/90 group-hover:text-[#00D2FF] transition-colors" strokeWidth={1.2} />
                 </div>
               </div>
-              <h3 className="font-serif font-bold text-base leading-snug text-white group-hover:text-[#00D2FF] transition-colors line-clamp-2">{a.title}</h3>
+              <h3 className="font-serif font-bold text-base leading-snug text-white group-hover:text-[#00D2FF] transition-colors line-clamp-2"><T>{a.title}</T></h3>
               <p className="text-xs text-slate-400 mt-1">{formatDate(a.date)}</p>
             </Link>
           ))}
@@ -90,10 +91,10 @@ export function OpinionRow({ items = [] }) {
               {a.author_avatar && <SmartImage src={a.author_avatar} alt={a.author} w={320} sizes="36px" className="w-9 h-9 rounded-full object-cover" />}
               <div>
                 <p className="text-xs font-bold text-nx-dark leading-tight">{a.author}</p>
-                <p className="text-[10px] uppercase tracking-wider text-nx-blue">Opinión</p>
+                <p className="text-[10px] uppercase tracking-wider text-nx-blue"><T>Opinión</T></p>
               </div>
             </div>
-            <h3 className="font-serif font-bold text-lg leading-snug text-nx-dark group-hover:text-nx-blue transition-colors italic">{a.title}</h3>
+            <h3 className="font-serif font-bold text-lg leading-snug text-nx-dark group-hover:text-nx-blue transition-colors italic"><T>{a.title}</T></h3>
           </Link>
         ))}
       </div>

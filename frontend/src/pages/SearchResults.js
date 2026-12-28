@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { T } from "@/context/LanguageContext";
 import { useSearchParams, Link } from "react-router-dom";
 import { Search } from "lucide-react";
 import api from "@/lib/api";
@@ -20,14 +21,14 @@ export default function SearchResults() {
     <div data-testid="search-page" className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-12 min-h-[60vh]">
       <div className="flex items-center gap-3 mb-8">
         <Search className="text-nx-orange" size={26} />
-        <h1 className="font-serif font-black text-2xl md:text-4xl text-nx-dark">Resultados para “{q}”</h1>
+        <h1 className="font-serif font-black text-2xl md:text-4xl text-nx-dark"><T>Resultados para</T> “{q}”</h1>
       </div>
       {!items ? (
         <div className="animate-pulse grid gap-6">{[1, 2, 3].map((i) => <div key={i} className="h-32 bg-gray-100 rounded" />)}</div>
       ) : items.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-gray-500">No encontramos resultados para tu búsqueda.</p>
-          <Link to="/" className="mt-4 inline-block text-nx-orange font-bold">Volver al inicio</Link>
+          <p className="text-gray-500"><T>No encontramos resultados para tu búsqueda.</T></p>
+          <Link to="/" className="mt-4 inline-block text-nx-orange font-bold"><T>Volver al inicio</T></Link>
         </div>
       ) : (
         <>
