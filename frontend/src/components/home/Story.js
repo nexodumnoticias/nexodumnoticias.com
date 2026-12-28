@@ -2,7 +2,7 @@ import React from "react";
 import { T } from "@/context/LanguageContext";
 import { Link } from "react-router-dom";
 import { CategoryBadge } from "@/components/NewsCard";
-import SmartImage from "@/components/SmartImage";
+import HomeMedia from "@/components/home/HomeMedia";
 import { formatDate, formatTime } from "@/lib/constants";
 
 export const href = (a) => `/${a.category}/${a.slug}`;
@@ -20,10 +20,8 @@ export function StoryTile({ a, size = "md", dark = false, image = true, testid }
   return (
     <Link to={href(a)} className="group block" data-testid={testid || `story-${a.slug}`}>
       {image && (
-        <div className="overflow-hidden aspect-[16/10] mb-3">
-          <SmartImage src={a.image} alt={a.image_alt || a.title} w={size === "lg" ? 960 : 640} sizes="(min-width: 1024px) 33vw, 100vw"
-            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
-        </div>
+        <HomeMedia item={a} frame="overflow-hidden aspect-[16/10] mb-3" w={size === "lg" ? 960 : 640} sizes="(min-width: 1024px) 33vw, 100vw"
+          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
       )}
       <CategoryBadge category={a.category} className="mb-2" />
       <h3 className={`font-serif font-bold leading-[1.18] ${t} ${dark ? "text-white group-hover:text-[#00D2FF]" : "text-nx-dark group-hover:text-nx-blue"} transition-colors line-clamp-4`}><T>{a.title}</T></h3>

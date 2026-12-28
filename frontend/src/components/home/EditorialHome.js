@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Play, Radio } from "lucide-react";
 import api from "@/lib/api";
-import { useTvNow, youtubeThumb } from "@/lib/tv";
-import SmartImage from "@/components/SmartImage";
+import { useTvNow } from "@/lib/tv";
+import HomeMedia from "@/components/home/HomeMedia";
 import { LogoMark } from "@/components/Logo";
 import { T } from "@/context/LanguageContext";
 import { CATEGORY_META } from "@/lib/constants";
@@ -19,8 +19,8 @@ export function LeadEditorial({ hero, latest = [] }) {
       </div>
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-6">
         <Link to={href(hero)} className="group nx-lead-card" data-testid="home-lead-story">
-          <div className="nx-lead-image"><SmartImage src={hero.image} alt={hero.image_alt || hero.title} eager w={1280} sizes="(min-width: 1024px) 66vw, 100vw"
-            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" testid="home-lead-image" /></div>
+          <HomeMedia item={hero} frame="nx-lead-image" eager w={1280} sizes="(min-width: 1024px) 66vw, 100vw"
+            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700" testid="home-lead-image" />
           <div className="nx-lead-copy">
             <span className="nx-lead-category"><T>{CATEGORY_META[hero.category]?.label || "Noticias"}</T></span>
             <h1><T>{hero.title}</T></h1>
@@ -89,8 +89,8 @@ export function TvBanner() {
   useEffect(() => { api.get("/tv/videos").then((r) => setVideo((r.data.items || [])[0] || null)).catch(() => {}); }, []);
   const cur = data?.video || data?.live || data?.breaking;
   const live = data?.state === "live" || data?.state === "breaking";
-  const thumb = cur?.thumbnail || video?.thumbnail || (video?.source_type === "youtube" ? youtubeThumb(video.url) : "");
-  const title = cur?.title || video?.title || "Señal NEXODUM TV";
+  const item = cur || video;
+  const title = item?.title || "Señal NEXODUM TV";
   return (
     <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pb-12" data-testid="home-tv-band">
       <Link to="/en-vivo" className="group grid grid-cols-1 md:grid-cols-[1fr_1.15fr_1fr] items-center gap-5 md:gap-8 bg-nx-dark text-white p-5 md:p-6" data-testid="home-tv-watch-btn">
@@ -101,13 +101,13 @@ export function TvBanner() {
             <p className="text-sm text-slate-300 leading-snug"><T>Análisis, entrevistas y coberturas especiales en vivo.</T></p>
           </div>
         </div>
-        <div className="relative aspect-video overflow-hidden bg-nx-black">
-          <SmartImage src={thumb} alt={title} w={640} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
+        <HomeMedia item={item} frame="relative aspect-video overflow-hidden bg-nx-black"
+          w={640} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500">
           <span className="absolute inset-0 flex items-center justify-center">
             <span className="w-12 h-12 rounded-full border-2 border-white/80 bg-black/40 flex items-center justify-center group-hover:bg-[#D7141A] transition-colors"><Play size={20} className="ml-0.5" fill="currentColor" /></span>
           </span>
-        </div>
-        <div>
+        </HomeMedia>
+        <div className="md:[&:nth-child(2)]:col-span-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-black tracking-[0.12em] px-2.5 py-1 rounded-[3px]" style={{ background: live ? RED : "rgba(255,255,255,.12)" }} data-testid="home-tv-state">
             <Radio size={13} /> <T>{live ? "EN VIVO" : data?.state === "off_air" ? "FUERA DEL AIRE" : "PROGRAMACIÓN GRABADA"}</T>
           </span>
