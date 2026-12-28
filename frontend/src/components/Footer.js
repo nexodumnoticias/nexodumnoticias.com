@@ -1,4 +1,5 @@
 import React from "react";
+import { T } from "@/context/LanguageContext";
 import { Link } from "react-router-dom";
 import { Youtube, Instagram, Facebook, Twitter, Music2 } from "lucide-react";
 import Logo from "@/components/Logo";
@@ -24,8 +25,8 @@ export default function Footer() {
           <div className="md:col-span-4">
             <Logo variant="footer" />
             <p className="mt-5 text-sm leading-relaxed text-slate-400 max-w-xs">
-              <span className="text-white font-semibold">Historias que nos conectan.</span><br />
-              Medio de comunicación independiente dedicado al periodismo, la información y la producción de contenidos sobre sociedad, culturas, comunidades y actualidad.
+              <span className="text-white font-semibold"><T>Historias que nos conectan.</T></span><br />
+              <T>Medio de comunicación independiente dedicado al periodismo, la información y la producción de contenidos sobre sociedad, culturas, comunidades y actualidad.</T>
             </p>
             <div className="flex items-center gap-4 mt-6">
               {socials.map((s) => {
@@ -42,7 +43,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Secciones</h4>
+            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4"><T>Secciones</T></h4>
             <ul className="space-y-2.5 text-sm">
               {NAV_ITEMS.filter((n) => n.label !== "QUIÉNES SOMOS").map((n) => (
                 <li key={n.path}>
@@ -56,20 +57,20 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Institucional</h4>
+            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4"><T>Institucional</T></h4>
             <ul className="space-y-2.5 text-sm">
-              <li><Link to="/quienes-somos" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-quienes">Quiénes somos</Link></li>
-              <li><Link to="/contacto" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-contacto">Contacto</Link></li>
-              <li><Link to="/anuncia" className="text-[#D4AF37] hover:text-white transition-colors" data-testid="footer-link-anuncia">Anunciá en NEXODUM</Link></li>
+              <li><Link to="/quienes-somos" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-quienes"><T>Quiénes somos</T></Link></li>
+              <li><Link to="/contacto" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-contacto"><T>Contacto</T></Link></li>
+              <li><Link to="/anuncia" className="text-[#D4AF37] hover:text-white transition-colors" data-testid="footer-link-anuncia"><T>Anunciá en NEXODUM</T></Link></li>
               <li><Link to="/en-vivo" className="text-slate-400 hover:text-white transition-colors" data-testid="footer-link-tv">NEXODUM TV</Link></li>
             </ul>
           </div>
 
           <div className="md:col-span-3">
-            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4">Legales</h4>
+            <h4 className="text-white font-bold text-sm tracking-widest uppercase mb-4"><T>Legales</T></h4>
             <ul className="space-y-2.5 text-sm">
               {LEGAL.map((l, i) => (
-                <li key={i}><Link to={l.path} className="text-slate-400 hover:text-white transition-colors">{l.label}</Link></li>
+                <li key={i}><Link to={l.path} className="text-slate-400 hover:text-white transition-colors"><T>{l.label}</T></Link></li>
               ))}
             </ul>
           </div>
@@ -77,7 +78,7 @@ export default function Footer() {
 
         <div className="mt-12 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>© {new Date().getFullYear()} NEXODUM · Medio de comunicación independiente.</p>
-          <p className="text-slate-600">NEXODUM no representa a ninguna religión, iglesia, colectividad, partido político u organismo estatal.</p>
+          <p className="text-slate-600"><T>NEXODUM no representa a ninguna religión, iglesia, colectividad, partido político u organismo estatal.</T></p>
         </div>
       </div>
     </footer>

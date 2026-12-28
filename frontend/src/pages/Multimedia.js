@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { T } from "@/context/LanguageContext";
 import SmartImage from "@/components/SmartImage";
 import { Link } from "react-router-dom";
 import { PlayCircle } from "lucide-react";
@@ -25,10 +26,10 @@ function MediaCard({ a }) {
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
           <PlayCircle size={48} className="text-white/90" strokeWidth={1.2} />
         </div>
-        <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-nx-orange text-white px-2 py-1">{a.subcategory}</span>
+        <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-nx-orange text-white px-2 py-1"><T>{a.subcategory}</T></span>
       </div>
-      <h3 className="font-serif font-bold text-lg leading-snug text-nx-dark group-hover:text-nx-blue transition-colors">{a.title}</h3>
-      <p className="text-sm text-gray-600 mt-1 line-clamp-2">{a.subtitle}</p>
+      <h3 className="font-serif font-bold text-lg leading-snug text-nx-dark group-hover:text-nx-blue transition-colors"><T>{a.title}</T></h3>
+      <p className="text-sm text-gray-600 mt-1 line-clamp-2"><T>{a.subtitle}</T></p>
       <p className="text-xs text-gray-500 mt-2">{formatDate(a.date)}</p>
     </Link>
   );
@@ -51,10 +52,10 @@ export default function Multimedia() {
             <span className="w-2 h-10 rounded-sm bg-nx-orange" />
             <div>
               <p className="text-[11px] uppercase tracking-[0.3em] text-nx-orange">NEXODUM</p>
-              <h1 className="font-serif font-black text-4xl md:text-6xl tracking-tight">Multimedia</h1>
+              <h1 className="font-serif font-black text-4xl md:text-6xl tracking-tight"><T>Multimedia</T></h1>
             </div>
           </div>
-          <p className="mt-4 text-slate-300 max-w-2xl text-sm md:text-base">Videos, entrevistas, podcasts, documentales, galerías y transmisiones. Espacio preparado para integrar videos de YouTube.</p>
+          <p className="mt-4 text-slate-300 max-w-2xl text-sm md:text-base"><T>Videos, entrevistas, podcasts, documentales, galerías y transmisiones. Espacio preparado para integrar videos de YouTube.</T></p>
         </div>
       </section>
 
@@ -70,7 +71,7 @@ export default function Multimedia() {
           </TabsList>
           <TabsContent value={tab}>
             {filtered.length === 0 ? (
-              <p className="text-center text-gray-500 py-16">No hay contenidos en esta categoría todavía.</p>
+              <p className="text-center text-gray-500 py-16"><T>No hay contenidos en esta categoría todavía.</T></p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filtered.map((a) => <MediaCard key={a.id} a={a} />)}

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { T } from "@/context/LanguageContext";
 import { Radio, Clock, Info } from "lucide-react";
 import api from "@/lib/api";
 import TvPlayer from "@/components/tv/TvPlayer";
@@ -15,10 +16,10 @@ function NowInfo({ d }) {
     <div className="mt-5" data-testid="tv-now-info">
       <div className="flex items-center gap-3 flex-wrap">
         <StateBadge state={d.state} label={d.label} />
-        {d.continuity && <span className="text-[11px] uppercase tracking-widest text-slate-400">Continuidad NEXODUM TV</span>}
+        {d.continuity && <span className="text-[11px] uppercase tracking-widest text-slate-400"><T>Continuidad NEXODUM TV</T></span>}
       </div>
       {d.state === "breaking" && d.signal?.message && (
-        <p className="mt-4 bg-red-600/15 border-l-4 border-red-600 text-red-100 px-4 py-3 text-sm" data-testid="tv-breaking-message">{d.signal.message}</p>
+        <p className="mt-4 bg-red-600/15 border-l-4 border-red-600 text-red-100 px-4 py-3 text-sm" data-testid="tv-breaking-message"><T>{d.signal.message}</T></p>
       )}
       <h1 className="mt-4 font-serif font-black text-2xl sm:text-4xl text-white leading-tight" data-testid="tv-now-title">
         {title || "NEXODUM TV — Fuera del aire"}
@@ -32,19 +33,19 @@ function NextUp({ d }) {
   const { text } = useCountdown(d.next?.starts_at, d.skew);
   return (
     <aside className="bg-white/[0.03] border border-white/10 p-6" data-testid="tv-next-panel">
-      <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-nx-orange font-bold"><Clock size={14} />A continuación</p>
+      <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-nx-orange font-bold"><Clock size={14} /><T>A continuación</T></p>
       {d.next ? (<>
-        <p className="mt-3 text-xl text-white font-semibold" data-testid="tv-next-title">{d.next.title}</p>
+        <p className="mt-3 text-xl text-white font-semibold" data-testid="tv-next-title"><T>{d.next.title}</T></p>
         <p className="text-sm text-slate-400 capitalize">{fmtDay(d.next.starts_at)} · {fmtTime(d.next.starts_at)} h</p>
-        <p className="mt-4 text-[11px] uppercase tracking-widest text-slate-500">Comienza en</p>
+        <p className="mt-4 text-[11px] uppercase tracking-widest text-slate-500"><T>Comienza en</T></p>
         <p className="font-mono text-3xl text-white tabular-nums" data-testid="tv-next-countdown">{text}</p>
-      </>) : <p className="mt-3 text-sm text-slate-400">No hay programas próximos en grilla.</p>}
+      </>) : <p className="mt-3 text-sm text-slate-400"><T>No hay programas próximos en grilla.</T></p>}
       {d.upcoming?.length > 1 && (
         <ul className="mt-6 space-y-3 border-t border-white/10 pt-5">
           {d.upcoming.slice(1, 5).map((u) => (
             <li key={u.slot_id + u.starts_at} className="flex gap-3 text-sm">
               <span className="font-mono text-slate-400 tabular-nums w-12">{fmtTime(u.starts_at)}</span>
-              <span className="text-slate-200">{u.title}</span>
+              <span className="text-slate-200"><T>{u.title}</T></span>
             </li>
           ))}
         </ul>
@@ -59,14 +60,14 @@ function Programs() {
   if (!items.length) return null;
   return (
     <section data-testid="tv-programs">
-      <p className="text-[11px] uppercase tracking-[0.3em] text-nx-orange font-bold">Producciones originales</p>
-      <h2 className="font-serif font-black text-3xl text-white mt-1 mb-6">Programas</h2>
+      <p className="text-[11px] uppercase tracking-[0.3em] text-nx-orange font-bold"><T>Producciones originales</T></p>
+      <h2 className="font-serif font-black text-3xl text-white mt-1 mb-6"><T>Programas</T></h2>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/10">
         {items.map((p) => (
           <article key={p.id} className="bg-nx-dark p-6 hover:bg-white/[0.04] transition-colors" data-testid={`tv-program-${p.id}`}>
-            <p className="text-[10px] uppercase tracking-widest text-nx-orange font-bold">{GENRES[p.genre] || p.genre}</p>
+            <p className="text-[10px] uppercase tracking-widest text-nx-orange font-bold"><T>{GENRES[p.genre] || p.genre}</T></p>
             <h3 className="mt-2 text-white font-serif font-bold text-xl">{p.name}</h3>
-            <p className="mt-2 text-sm text-slate-400">{p.description}</p>
+            <p className="mt-2 text-sm text-slate-400"><T>{p.description}</T></p>
             {p.host && <p className="mt-3 text-xs text-slate-500">Conduce: {p.host}</p>}
           </article>
         ))}
@@ -87,7 +88,7 @@ export default function EnVivo() {
           <Radio className="text-nx-orange" size={20} />
           <p className="text-white font-black tracking-[0.2em] text-sm">NEXODUM <span className="text-nx-orange">TV</span></p>
           <span className="text-slate-600">·</span>
-          <p className="text-slate-400 text-sm">Historias que nos conectan</p>
+          <p className="text-slate-400 text-sm"><T>Historias que nos conectan</T></p>
         </div>
         <div className="grid lg:grid-cols-12 gap-8">
           <div className="lg:col-span-8">
